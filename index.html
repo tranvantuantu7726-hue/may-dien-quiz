@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ôn Thi Trắc Nghiệm Máy Điện HCMUTE — 6 Chuyên Đề (185 Câu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #f1f5f9; --surface: #ffffff; --surface-2: #f8fafc;
@@ -13,7 +16,10 @@
     --bad: #b91c1c; --bad-bg: #fee2e2;
     --flag: #d97706; --flag-bg: #fef3c7;
     --warn: #854d0e; --warn-bg: #fef9c3;
-    --shadow: 0 2px 8px rgba(15,23,42,.06);
+    --shadow: 0 2px 10px rgba(15,23,42,.06);
+    --font-ui: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+    --font-heading: 'Montserrat', 'Segoe UI', system-ui, sans-serif;
+    --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
   }
   [data-theme="dark"] {
     --bg: #0b1120; --surface: #111827; --surface-2: #1e293b;
@@ -27,7 +33,7 @@
   }
   * { box-sizing: border-box; }
   body {
-    margin: 0; font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+    margin: 0; font-family: var(--font-ui);
     background: var(--bg); color: var(--text); line-height: 1.55;
     transition: background .2s, color .2s;
   }
@@ -44,7 +50,7 @@
   .logo-btn {
     border: none; background: transparent; color: var(--text);
     display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 4px 6px;
-    border-radius: 8px; font-weight: 800; font-size: 16px; text-align: left;
+    border-radius: 8px; font-family: var(--font-heading); font-weight: 800; font-size: 15.5px; text-align: left;
   }
   .logo-btn:hover { background: var(--surface-2); }
   .logo-badge {
@@ -58,12 +64,15 @@
     border: 1px solid var(--border); background: var(--surface); color: var(--text);
     border-radius: 9px; padding: 7px 13px; font-weight: 600; font-size: 13.5px;
     cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
-    transition: .14s;
+    transition: .14s; font-family: var(--font-ui);
   }
   .btn:hover { background: var(--surface-2); }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
   .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
   [data-theme="dark"] .btn-primary { color: #0b1120; }
   .btn-primary:hover { filter: brightness(1.06); }
+  .btn-accent { background: linear-gradient(135deg, #1d4ed8, #0f766e); color: #fff; border: none; }
+  .btn-accent:hover { filter: brightness(1.08); }
   .btn-sm { padding: 5px 10px; font-size: 12.5px; border-radius: 8px; }
   .btn-active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
   .pill {
@@ -71,24 +80,78 @@
     padding: 5px 11px; border-radius: 999px; font-weight: 700; font-size: 12.5px;
     white-space: nowrap; flex-shrink: 0;
   }
+  .pill.urgent { background: var(--bad-bg); color: var(--bad); animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .65; } }
+
+  /* Home Typography: Montserrat (headings/buttons) + Lora (descriptions/reading) */
+  .home-view h1, .home-view h2, .home-view h3,
+  .home-view .btn, .home-view .stat-num, .home-view .pill,
+  .home-view .builder-label, .home-view .seg button {
+    font-family: var(--font-heading);
+  }
+  .home-view p, .home-view .exam-sub, .home-view .stat-lbl,
+  .home-view .chip, .home-view .chk-pill, .home-view .builder-hint {
+    font-family: var(--font-serif);
+  }
 
   /* Home Dashboard */
   .container { max-width: 1180px; margin: 22px auto; padding: 0 16px 60px; }
   .hero {
     background: linear-gradient(135deg, #1e3a8a, #0f766e);
-    color: #fff; border-radius: 16px; padding: 24px 26px; margin-bottom: 22px;
+    color: #fff; border-radius: 16px; padding: 24px 26px; margin-bottom: 20px;
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
     box-shadow: var(--shadow);
   }
-  .hero h1 { margin: 0 0 6px; font-size: 22px; }
-  .hero p { margin: 0; opacity: .92; font-size: 14px; max-width: 640px; }
-  .hero-stats { display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero h1 { margin: 0 0 8px; font-size: 22px; letter-spacing: -.01em; }
+  .hero p { margin: 0; opacity: .94; font-size: 14.5px; max-width: 640px; line-height: 1.6; }
+  .hero-stats { display: flex; gap: 12px; flex-wrap: wrap; }
   .stat-box {
     background: rgba(255,255,255,.15); backdrop-filter: blur(6px);
     padding: 10px 16px; border-radius: 12px; min-width: 112px; text-align: center;
   }
   .stat-num { font-size: 22px; font-weight: 800; line-height: 1.2; }
-  .stat-lbl { font-size: 12px; opacity: .9; }
+  .stat-lbl { font-size: 12.5px; opacity: .92; margin-top: 2px; }
+
+  /* Random Exam Builder Panel */
+  .builder-card {
+    background: var(--surface); border: 1.5px solid var(--primary);
+    border-radius: 16px; padding: 20px 22px; margin-bottom: 22px;
+    box-shadow: var(--shadow);
+  }
+  .builder-head {
+    display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
+    gap: 12px; margin-bottom: 14px;
+  }
+  .builder-title { margin: 0 0 4px; font-size: 17.5px; font-weight: 800; color: var(--primary); display: flex; align-items: center; gap: 8px; }
+  .builder-hint { margin: 0; font-size: 13.5px; color: var(--muted); }
+  .builder-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px; margin-bottom: 14px;
+  }
+  .builder-box {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px 14px;
+  }
+  .builder-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 8px; }
+  .chk-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chk-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 11px; border-radius: 999px; font-size: 13px; font-weight: 500;
+    border: 1px solid var(--border); background: var(--surface); cursor: pointer; user-select: none;
+    transition: .12s;
+  }
+  .chk-pill.checked { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+  .chk-pill input { accent-color: var(--primary); cursor: pointer; margin: 0; }
+  .builder-foot {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; padding-top: 12px; border-top: 1px solid var(--border);
+  }
+
+  .section-heading {
+    font-family: var(--font-heading); font-size: 15px; font-weight: 800;
+    color: var(--muted); text-transform: uppercase; letter-spacing: .05em;
+    margin: 4px 0 12px;
+  }
 
   .grid-exams { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
   .exam-card {
@@ -99,12 +162,12 @@
   }
   .exam-card:hover { transform: translateY(-2px); }
   .exam-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-  .exam-title { font-size: 16.5px; font-weight: 700; margin: 0 0 4px; }
-  .exam-sub { font-size: 13px; color: var(--muted); margin: 0; }
+  .exam-title { font-size: 15.5px; font-weight: 700; margin: 0 0 5px; line-height: 1.35; }
+  .exam-sub { font-size: 13.5px; color: var(--muted); margin: 0; line-height: 1.5; }
   .exam-meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12.5px; color: var(--muted); }
-  .chip { background: var(--surface-2); border: 1px solid var(--border); padding: 3px 9px; border-radius: 999px; font-weight: 600; }
-  .chip.best { background: var(--ok-bg); color: var(--ok); border-color: transparent; }
-  .chip.resume { background: var(--flag-bg); color: var(--flag); border-color: transparent; }
+  .chip { background: var(--surface-2); border: 1px solid var(--border); padding: 3px 10px; border-radius: 999px; font-weight: 500; }
+  .chip.best { background: var(--ok-bg); color: var(--ok); border-color: transparent; font-weight: 600; }
+  .chip.resume { background: var(--flag-bg); color: var(--flag); border-color: transparent; font-weight: 600; }
   .exam-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
   /* Exam Controls Ribbon */
@@ -117,7 +180,7 @@
   .ctrl-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .seg {
     display: inline-flex; background: var(--surface-2); border: 1px solid var(--border);
-    border-radius: 9px; padding: 3px; gap: 2px;
+    border-radius: 9px; padding: 3px; gap: 2px; flex-wrap: wrap;
   }
   .seg button {
     border: none; background: transparent; color: var(--muted);
@@ -159,6 +222,7 @@
   .q-tags { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .tag { font-size: 11.5px; background: var(--surface-2); color: var(--muted); padding: 2px 9px; border-radius: 999px; border: 1px solid var(--border); font-weight: 600; }
   .tag.rebuilt { background: var(--flag-bg); color: var(--flag); border-color: transparent; }
+  .tag.src { background: var(--primary-soft); color: var(--primary); border-color: transparent; }
   .flag-btn {
     border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);
     border-radius: 8px; padding: 3px 9px; font-size: 12px; font-weight: 600; cursor: pointer;
@@ -258,7 +322,7 @@
   <div class="topbar-left">
     <button class="logo-btn" onclick="goHome()">
       <span class="logo-badge">⚡</span>
-      <span>Máy Điện HCMUTE<span id="hdr-sub" style="font-weight:500;font-size:13px;color:var(--muted);margin-left:8px;"></span></span>
+      <span>Máy Điện HCMUTE<span id="hdr-sub" style="font-weight:600;font-size:13px;color:var(--muted);margin-left:8px;"></span></span>
     </button>
   </div>
   <div class="topbar-right" id="topbar-right">
@@ -273,6 +337,8 @@
 <script src="normalize.js"></script>
 <script>
 const STORAGE_KEY = "maydien_hcmute_hub_v1";
+const MIX_EXAM_ID = "mix_random";
+const DEFAULT_CHAPTER_IDS = ["wczd3t", "4bcddd", "jsja88", "dwapon", "i0krsw"];
 
 function loadStore() {
   try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { return {}; }
@@ -286,10 +352,11 @@ if (!store.theme) store.theme = "light";
 if (!store.best) store.best = {};
 if (!store.attempts) store.attempts = {};
 if (!store.drafts) store.drafts = {};
+if (!store.mixCfg) {
+  store.mixCfg = { count: 20, minutes: 30, topics: [...DEFAULT_CHAPTER_IDS] };
+}
 
-// Runtime state
-let currentExamId = null;
-let session = null; // { examId, mode:'instant'|'submit', view:'list'|'single', shuffleQ, shuffleOpt, rawAzota, order:[], optOrders:{}, ans:{}, flags:{}, submitted:false, sec:0, curIdx:0, filter:'all' }
+let session = null;
 let timerHandle = null;
 
 function applyTheme() {
@@ -308,9 +375,23 @@ function startTimer() {
   stopTimer();
   timerHandle = setInterval(() => {
     if (!session || session.submitted) return;
-    session.sec++;
-    const el = document.getElementById("timer-pill");
-    if (el) el.textContent = "⏱ " + fmtTime(session.sec);
+    if (session.limitSec > 0) {
+      session.remSec = Math.max(0, (session.remSec ?? session.limitSec) - 1);
+      session.sec++;
+      const el = document.getElementById("timer-pill");
+      if (el) {
+        el.textContent = "⏳ " + fmtTime(session.remSec);
+        el.classList.toggle("urgent", session.remSec <= 180);
+      }
+      if (session.remSec === 0) {
+        submitExam(true);
+        return;
+      }
+    } else {
+      session.sec++;
+      const el = document.getElementById("timer-pill");
+      if (el) el.textContent = "⏱ " + fmtTime(session.sec);
+    }
     if (session.sec % 5 === 0) persistDraft();
   }, 1000);
 }
@@ -320,9 +401,26 @@ function fmtTime(s) {
 
 function getExamById(id) { return window.EXAM_SETS.find(e => e.id === id); }
 
-// Resolve question respecting Chuẩn hóa vs Nguyên văn Azota
+function stripTextKey(html) {
+  return String(html || "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim().toLowerCase().slice(0, 110);
+}
+
+// Count unique pool size for selected mix topics
+function getMixPoolCount(topicIds) {
+  const seen = new Set();
+  topicIds.forEach(tid => {
+    const ex = getExamById(tid);
+    if (!ex) return;
+    ex.questions.forEach(q => seen.add(stripTextKey(q.q)));
+  });
+  return seen.size;
+}
+
+// Resolve a question (works for both fixed exam and random mix exam)
 function resolveQ(examId, q) {
-  const key = `${examId}:${q.id}`;
+  const srcId = q._srcExamId || examId;
+  const origId = q._origId || q.id;
+  const key = `${srcId}:${origId}`;
   const ov = window.AZOTA_OVERRIDES[key];
   const clone = { ...q };
   if (q.type === "mcq") {
@@ -354,23 +452,68 @@ function isPinnedLastOption(html) {
   return /cả\s*(2|3|hai|ba|câu|đáp án)|không có câu nào|tất cả đều/.test(t);
 }
 
-function buildOrders(exam, shuffleQ, shuffleOpt) {
-  const ids = exam.questions.map(q => q.id);
+function buildOptOrderForQ(q, shuffleOpt) {
+  if (q.type !== "mcq") return null;
+  const ks = q.opts.map(o => o.k);
+  if (!shuffleOpt) return ks;
+  const pinned = q.opts.filter(o => isPinnedLastOption(o.html)).map(o => o.k);
+  const movable = q.opts.filter(o => !isPinnedLastOption(o.html)).map(o => o.k);
+  return [...shuffleArr(movable), ...pinned];
+}
+
+function buildOrders(questions, shuffleQ, shuffleOpt) {
+  const ids = questions.map(q => q.id);
   const order = shuffleQ ? shuffleArr(ids) : ids;
   const optOrders = {};
-  exam.questions.forEach(q => {
-    if (q.type === "mcq") {
-      const ks = q.opts.map(o => o.k);
-      if (!shuffleOpt) {
-        optOrders[q.id] = ks;
-      } else {
-        const pinned = q.opts.filter(o => isPinnedLastOption(o.html)).map(o => o.k);
-        const movable = q.opts.filter(o => !isPinnedLastOption(o.html)).map(o => o.k);
-        optOrders[q.id] = [...shuffleArr(movable), ...pinned];
-      }
-    }
+  questions.forEach(q => {
+    if (q.type === "mcq") optOrders[q.id] = buildOptOrderForQ(q, shuffleOpt);
   });
   return { order, optOrders };
+}
+
+// Stratified random sampling across chosen chapters (deduped)
+function generateMixQuestions(cfg) {
+  const topicIds = cfg.topics.length ? cfg.topics : DEFAULT_CHAPTER_IDS;
+  const seen = new Set();
+  const buckets = [];
+  topicIds.forEach(tid => {
+    const ex = getExamById(tid);
+    if (!ex) return;
+    const items = [];
+    shuffleArr(ex.questions).forEach(q => {
+      const k = stripTextKey(q.q);
+      if (seen.has(k)) return;
+      seen.add(k);
+      items.push({ ...q, _srcExamId: ex.id, _srcTitle: ex.title, _origId: q.id });
+    });
+    if (items.length) buckets.push(items);
+  });
+
+  const target = Math.min(cfg.count, buckets.reduce((s, b) => s + b.length, 0));
+  const picked = [];
+  // Round-robin pick so chapters are evenly balanced
+  let round = 0;
+  while (picked.length < target) {
+    let added = false;
+    for (const b of shuffleArr(buckets)) {
+      if (picked.length >= target) break;
+      if (round < b.length) {
+        picked.push(b[round]);
+        added = true;
+      }
+    }
+    if (!added) break;
+    round++;
+  }
+
+  return shuffleArr(picked).map((q, idx) => ({ ...q, id: idx + 1 }));
+}
+
+function getSessionQuestions() {
+  if (!session) return [];
+  if (session.isMix) return session.mixQuestions || [];
+  const ex = getExamById(session.examId);
+  return ex ? ex.questions : [];
 }
 
 function persistDraft() {
@@ -379,10 +522,69 @@ function persistDraft() {
   saveStore(store);
 }
 
+// Mix builder UI controls
+function setMixCount(n) { store.mixCfg.count = n; saveStore(store); renderHome(); }
+function setMixMinutes(m) { store.mixCfg.minutes = m; saveStore(store); renderHome(); }
+function toggleMixTopic(tid) {
+  const cur = store.mixCfg.topics;
+  if (cur.includes(tid)) {
+    if (cur.length === 1) return; // keep at least 1 topic selected
+    store.mixCfg.topics = cur.filter(x => x !== tid);
+  } else {
+    store.mixCfg.topics = [...cur, tid];
+  }
+  saveStore(store);
+  renderHome();
+}
+
+function startMixExam(resume) {
+  if (resume && store.drafts[MIX_EXAM_ID] && store.drafts[MIX_EXAM_ID].mixQuestions?.length) {
+    session = store.drafts[MIX_EXAM_ID];
+  } else {
+    const qs = generateMixQuestions(store.mixCfg);
+    const { order, optOrders } = buildOrders(qs, false, true);
+    const limitSec = (store.mixCfg.minutes || 0) * 60;
+    session = {
+      examId: MIX_EXAM_ID, isMix: true,
+      title: `Đề Thực Chiến Xáo Ngẫu Nhiên (${qs.length} câu)`,
+      mixQuestions: qs,
+      mode: "submit", view: "list",
+      shuffleQ: true, shuffleOpt: true, rawAzota: false,
+      order, optOrders, ans: {}, flags: {},
+      submitted: false, autoSubmitted: false,
+      sec: 0, limitSec, remSec: limitSec, curIdx: 0, filter: "all"
+    };
+    persistDraft();
+  }
+  startTimer();
+  renderExam();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function openExam(examId, resume) {
+  const exam = getExamById(examId);
+  if (resume && store.drafts[examId]) {
+    session = store.drafts[examId];
+  } else {
+    const { order, optOrders } = buildOrders(exam.questions, false, false);
+    session = {
+      examId, isMix: false, title: exam.title,
+      mode: "submit", view: "list",
+      shuffleQ: false, shuffleOpt: false, rawAzota: false,
+      order, optOrders, ans: {}, flags: {},
+      submitted: false, autoSubmitted: false,
+      sec: 0, limitSec: 0, remSec: 0, curIdx: 0, filter: "all"
+    };
+    persistDraft();
+  }
+  startTimer();
+  renderExam();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
 function goHome() {
   stopTimer();
   persistDraft();
-  currentExamId = null;
   session = null;
   document.getElementById("mobile-fab").style.display = "none";
   renderHome();
@@ -399,6 +601,33 @@ function renderHome() {
   const avgBest = completedSets
     ? Math.round(window.EXAM_SETS.reduce((s, e) => s + (store.best[e.id]?.pct || 0), 0) / completedSets)
     : 0;
+
+  const mixCfg = store.mixCfg;
+  const poolSize = getMixPoolCount(mixCfg.topics);
+  const effectiveCount = Math.min(mixCfg.count, poolSize);
+  const mixBest = store.best[MIX_EXAM_ID];
+  const mixAtt = store.attempts[MIX_EXAM_ID] || 0;
+  const mixDraft = store.drafts[MIX_EXAM_ID];
+  const hasMixDraft = mixDraft && !mixDraft.submitted && Object.keys(mixDraft.ans || {}).length > 0;
+
+  const topicChecks = window.EXAM_SETS.map(e => {
+    const ck = mixCfg.topics.includes(e.id);
+    return `<label class="chk-pill ${ck ? "checked" : ""}">
+      <input type="checkbox" ${ck ? "checked" : ""} onchange="toggleMixTopic('${e.id}')">
+      <span>${e.title} (${e.questions.length})</span>
+    </label>`;
+  }).join("");
+
+  const countBtns = [15, 20, 30, 40, 50].map(n =>
+    `<button class="${mixCfg.count === n ? "active" : ""}" onclick="setMixCount(${n})">${n} câu</button>`
+  ).join("");
+
+  const timeBtns = [
+    { m: 0, lbl: "Không giới hạn" }, { m: 20, lbl: "20 phút" },
+    { m: 30, lbl: "30 phút" }, { m: 45, lbl: "45 phút" }
+  ].map(t =>
+    `<button class="${mixCfg.minutes === t.m ? "active" : ""}" onclick="setMixMinutes(${t.m})">${t.lbl}</button>`
+  ).join("");
 
   let cardsHtml = "";
   window.EXAM_SETS.forEach((e, idx) => {
@@ -417,7 +646,6 @@ function renderHome() {
             <span class="pill" style="background:${e.color}18;color:${e.color}">${e.questions.length} câu</span>
           </div>
           <div class="exam-meta" style="margin-top:12px;">
-            <span class="chip">Mã Azota: ${e.code}</span>
             <span class="chip">Đã thi: ${att} lượt</span>
             ${best ? `<span class="chip best">Cao nhất: ${best.score}/${best.total} (${best.pct}%)</span>` : `<span class="chip">Chưa làm</span>`}
             ${hasDraft ? `<span class="chip resume">Đang làm dở (${Object.keys(draft.ans).length}/${e.questions.length})</span>` : ""}
@@ -433,39 +661,60 @@ function renderHome() {
   });
 
   document.getElementById("app").innerHTML = `
-    <section class="hero">
-      <div>
-        <h1>Kho Trắc Nghiệm Máy Điện HCMUTE</h1>
-        <p>Trọn bộ 6 chuyên đề (${totalQs} câu) trích xuất từ Azota, hỗ trợ cả câu <strong>Chọn 1 đáp án</strong> &amp; <strong>Đúng / Sai</strong>, lời giải chi tiết chuẩn Giáo trình Máy Điện và tự động lưu tiến độ.</p>
-      </div>
-      <div class="hero-stats">
-        <div class="stat-box"><div class="stat-num">${totalQs}</div><div class="stat-lbl">Tổng câu hỏi</div></div>
-        <div class="stat-box"><div class="stat-num">${completedSets}/6</div><div class="stat-lbl">Chuyên đề đã làm</div></div>
-        <div class="stat-box"><div class="stat-num">${avgBest}%</div><div class="stat-lbl">TB điểm cao nhất</div></div>
-      </div>
-    </section>
-    <div class="grid-exams">${cardsHtml}</div>
-  `;
-}
+    <div class="home-view">
+      <section class="hero">
+        <div>
+          <h1>Kho Trắc Nghiệm Máy Điện HCMUTE</h1>
+          <p>Trọn bộ 6 chuyên đề (${totalQs} câu) chuẩn chương trình Máy Điện, hỗ trợ cả câu <strong>Chọn 1 đáp án</strong> &amp; <strong>Đúng / Sai</strong>, lời giải chi tiết và tự động lưu tiến độ.</p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-box"><div class="stat-num">${totalQs}</div><div class="stat-lbl">Tổng câu hỏi</div></div>
+          <div class="stat-box"><div class="stat-num">${completedSets}/6</div><div class="stat-lbl">Chuyên đề đã làm</div></div>
+          <div class="stat-box"><div class="stat-num">${avgBest}%</div><div class="stat-lbl">TB điểm cao nhất</div></div>
+        </div>
+      </section>
 
-function openExam(examId, resume) {
-  const exam = getExamById(examId);
-  currentExamId = examId;
-  if (resume && store.drafts[examId]) {
-    session = store.drafts[examId];
-  } else {
-    const { order, optOrders } = buildOrders(exam, false, false);
-    session = {
-      examId, mode: "instant", view: "list",
-      shuffleQ: false, shuffleOpt: false, rawAzota: false,
-      order, optOrders, ans: {}, flags: {},
-      submitted: false, sec: 0, curIdx: 0, filter: "all"
-    };
-    persistDraft();
-  }
-  startTimer();
-  renderExam();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+      <section class="builder-card">
+        <div class="builder-head">
+          <div>
+            <h2 class="builder-title">🎲 Đề Thực Chiến Xáo Ngẫu Nhiên</h2>
+            <p class="builder-hint">Bốc ngẫu nhiên câu hỏi chia đều các chuyên đề đã chọn (tự động lọc câu trùng), mặc định chấm như phòng thi thật kèm đồng hồ đếm ngược.</p>
+          </div>
+          <div class="exam-meta">
+            <span class="chip">Đã thi: ${mixAtt} lượt</span>
+            ${mixBest ? `<span class="chip best">Cao nhất: ${mixBest.score}/${mixBest.total} (${mixBest.pct}%)</span>` : ""}
+          </div>
+        </div>
+
+        <div class="builder-grid">
+          <div class="builder-box">
+            <div class="builder-label">Số lượng câu hỏi (Kho đang chọn: ${poolSize} câu)</div>
+            <div class="seg">${countBtns}</div>
+          </div>
+          <div class="builder-box">
+            <div class="builder-label">Thời gian đếm ngược (hết giờ tự nộp)</div>
+            <div class="seg">${timeBtns}</div>
+          </div>
+        </div>
+
+        <div class="builder-box" style="margin-bottom:14px;">
+          <div class="builder-label">Chọn các chuyên đề muốn trộn vào đề</div>
+          <div class="chk-grid">${topicChecks}</div>
+        </div>
+
+        <div class="builder-foot">
+          <div class="builder-hint">Sẽ tạo đề gồm <strong>${effectiveCount} câu</strong> · ${mixCfg.minutes ? `Đếm ngược <strong>${mixCfg.minutes} phút</strong>` : "<strong>Không giới hạn</strong> thời gian"} · Chế độ <strong>Nộp bài mới chấm</strong></div>
+          <div class="exam-actions">
+            ${hasMixDraft ? `<button class="btn" onclick="startMixExam(true)">▶ Tiếp tục đề xáo đang dở</button>` : ""}
+            <button class="btn btn-accent" onclick="startMixExam(false)">🎲 Tạo &amp; Vào Thi Ngay</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-heading">Luyện tập theo từng chuyên đề</div>
+      <div class="grid-exams">${cardsHtml}</div>
+    </div>
+  `;
 }
 
 function setMode(m) {
@@ -481,8 +730,8 @@ function setView(v) {
 }
 function toggleShuffleQ() {
   session.shuffleQ = !session.shuffleQ;
-  const exam = getExamById(session.examId);
-  const { order } = buildOrders(exam, session.shuffleQ, session.shuffleOpt);
+  const qs = getSessionQuestions();
+  const { order } = buildOrders(qs, session.shuffleQ, session.shuffleOpt);
   session.order = order;
   session.curIdx = 0;
   persistDraft();
@@ -490,8 +739,8 @@ function toggleShuffleQ() {
 }
 function toggleShuffleOpt() {
   session.shuffleOpt = !session.shuffleOpt;
-  const exam = getExamById(session.examId);
-  const { optOrders } = buildOrders(exam, session.shuffleQ, session.shuffleOpt);
+  const qs = getSessionQuestions();
+  const { optOrders } = buildOrders(qs, session.shuffleQ, session.shuffleOpt);
   session.optOrders = optOrders;
   persistDraft();
   renderExam();
@@ -543,18 +792,18 @@ function pickTf(qId, itemK, val) {
   renderExam();
 }
 
-function submitExam() {
+function submitExam(isAuto = false) {
   if (session.submitted) return;
-  const exam = getExamById(session.examId);
   session.submitted = true;
+  session.autoSubmitted = !!isAuto;
   stopTimer();
-  const resolved = exam.questions.map(q => resolveQ(exam.id, q));
+  const resolved = getSessionQuestions().map(q => resolveQ(session.examId, q));
   const ok = resolved.filter(isCorrect).length;
   const total = resolved.length;
   const pct = Math.round(ok / total * 100);
-  store.attempts[exam.id] = (store.attempts[exam.id] || 0) + 1;
-  if (!store.best[exam.id] || ok > store.best[exam.id].score) {
-    store.best[exam.id] = { score: ok, total, pct };
+  store.attempts[session.examId] = (store.attempts[session.examId] || 0) + 1;
+  if (!store.best[session.examId] || pct > store.best[session.examId].pct || (pct === store.best[session.examId].pct && ok > store.best[session.examId].score)) {
+    store.best[session.examId] = { score: ok, total, pct };
   }
   persistDraft();
   saveStore(store);
@@ -563,12 +812,16 @@ function submitExam() {
 }
 
 function resetExam() {
-  const exam = getExamById(session.examId);
-  const { order, optOrders } = buildOrders(exam, session.shuffleQ, session.shuffleOpt);
+  if (session.isMix) {
+    startMixExam(false);
+    return;
+  }
+  const qs = getSessionQuestions();
+  const { order, optOrders } = buildOrders(qs, session.shuffleQ, session.shuffleOpt);
   session = {
     ...session,
     order, optOrders, ans: {}, flags: {},
-    submitted: false, sec: 0, curIdx: 0, filter: "all"
+    submitted: false, autoSubmitted: false, sec: 0, remSec: session.limitSec || 0, curIdx: 0, filter: "all"
   };
   persistDraft();
   startTimer();
@@ -602,10 +855,11 @@ function renderQuestionCard(q, displayNum, totalCount) {
 
   let body = `
     <div class="q-head">
-      <div class="q-num">Câu ${displayNum} ${session.shuffleQ ? `<span style="font-size:12px;font-weight:500;color:var(--muted)">(Gốc #${q.id})</span>` : ""}</div>
+      <div class="q-num">Câu ${displayNum} ${(!session.isMix && session.shuffleQ) ? `<span style="font-size:12px;font-weight:500;color:var(--muted)">(Gốc #${q.id})</span>` : ""}</div>
       <div class="q-tags">
+        ${(session.isMix && revealed && q._srcTitle) ? `<span class="tag src">${q._srcTitle}</span>` : ""}
         ${q.rebuilt ? `<span class="tag rebuilt">Công thức chuẩn HCMUTE</span>` : ""}
-        ${q.hasAzotaDiff ? `<span class="tag" style="border-color:var(--primary);color:var(--primary)">${session.rawAzota ? "Nguyên văn Azota" : "Đã chuẩn hóa"}</span>` : ""}
+        ${q.hasAzotaDiff ? `<span class="tag" style="border-color:var(--primary);color:var(--primary)">${session.rawAzota ? "Bản đề gốc" : "Đã chuẩn hóa"}</span>` : ""}
         <span class="tag">${typeTag}</span>
         <button class="flag-btn ${flagged ? "flagged" : ""}" onclick="toggleFlag(${q.id})">${flagged ? "⚑ Đã gắn cờ" : "⚐ Gắn cờ"}</button>
       </div>
@@ -682,28 +936,32 @@ function stepSingle(delta) {
 }
 
 function getVisibleList() {
-  const exam = getExamById(session.examId);
-  const byId = Object.fromEntries(exam.questions.map(q => [q.id, resolveQ(exam.id, q)]));
-  const ordered = session.order.map(id => byId[id]);
+  const qs = getSessionQuestions();
+  const byId = Object.fromEntries(qs.map(q => [q.id, resolveQ(session.examId, q)]));
+  const ordered = session.order.map(id => byId[id]).filter(Boolean);
   if (session.filter === "flagged") return ordered.filter(q => session.flags[q.id]);
   if (session.filter === "wrong") return ordered.filter(q => isRevealed(q) && !isCorrect(q));
   return ordered;
 }
 
 function renderExam() {
-  const exam = getExamById(session.examId);
-  const byId = Object.fromEntries(exam.questions.map(q => [q.id, resolveQ(exam.id, q)]));
-  const allOrdered = session.order.map(id => byId[id]);
+  const qs = getSessionQuestions();
+  const byId = Object.fromEntries(qs.map(q => [q.id, resolveQ(session.examId, q)]));
+  const allOrdered = session.order.map(id => byId[id]).filter(Boolean);
   const doneCount = allOrdered.filter(isAnswered).length;
   const okCount = allOrdered.filter(q => isRevealed(q) && isCorrect(q)).length;
 
-  document.getElementById("hdr-sub").textContent = `· ${exam.title} (${exam.code})`;
+  const isCountdown = session.limitSec > 0;
+  const timeText = isCountdown ? ("⏳ " + fmtTime(session.remSec ?? session.limitSec)) : ("⏱ " + fmtTime(session.sec));
+  const urgentCls = (isCountdown && !session.submitted && (session.remSec ?? session.limitSec) <= 180) ? " urgent" : "";
+
+  document.getElementById("hdr-sub").textContent = `· ${session.title}`;
   document.getElementById("topbar-right").innerHTML = `
-    <span class="pill" id="timer-pill">⏱ ${fmtTime(session.sec)}</span>
+    <span class="pill${urgentCls}" id="timer-pill">${timeText}</span>
     <span class="pill">Đã làm: ${doneCount}/${allOrdered.length}</span>
-    <button class="btn btn-sm" onclick="goHome()">← 6 Chuyên đề</button>
-    <button class="btn btn-sm" onclick="resetExam()">↻ Làm lại</button>
-    ${!session.submitted ? `<button class="btn btn-sm btn-primary" onclick="submitExam()">✔ Nộp bài</button>` : ""}
+    <button class="btn btn-sm" onclick="goHome()">← Trang chủ</button>
+    <button class="btn btn-sm" onclick="resetExam()">${session.isMix ? "🎲 Xáo đề mới" : "↻ Làm lại"}</button>
+    ${!session.submitted ? `<button class="btn btn-sm btn-primary" onclick="submitExam(false)">✔ Gửi bài</button>` : ""}
     <button class="btn btn-sm" id="theme-btn" onclick="toggleTheme()">${store.theme === "dark" ? "☀️ Sáng" : "🌙 Tối"}</button>
   `;
 
@@ -739,8 +997,8 @@ function renderExam() {
     <div class="controls-bar">
       <div class="ctrl-group">
         <div class="seg" title="Chế độ chấm điểm">
+          <button class="${session.mode === "submit" ? "active" : ""}" onclick="setMode('submit')">📝 Gửi bài mới chấm</button>
           <button class="${session.mode === "instant" ? "active" : ""}" onclick="setMode('instant')">⚡ Xem đáp án ngay</button>
-          <button class="${session.mode === "submit" ? "active" : ""}" onclick="setMode('submit')">📝 Nộp bài mới chấm</button>
         </div>
         <div class="seg" title="Kiểu hiển thị">
           <button class="${session.view === "list" ? "active" : ""}" onclick="setView('list')">☰ Cuộn danh sách</button>
@@ -748,9 +1006,9 @@ function renderExam() {
         </div>
       </div>
       <div class="ctrl-group">
-        <label class="toggle-lbl"><input type="checkbox" ${session.shuffleQ ? "checked" : ""} onchange="toggleShuffleQ()"> Trộn câu hỏi</label>
+        ${!session.isMix ? `<label class="toggle-lbl"><input type="checkbox" ${session.shuffleQ ? "checked" : ""} onchange="toggleShuffleQ()"> Trộn câu hỏi</label>` : ""}
         <label class="toggle-lbl"><input type="checkbox" ${session.shuffleOpt ? "checked" : ""} onchange="toggleShuffleOpt()"> Trộn đáp án</label>
-        <label class="toggle-lbl" title="Bật để xem đúng chữ gốc Azota (kể cả câu bị lỗi trộn tham chiếu)"><input type="checkbox" ${session.rawAzota ? "checked" : ""} onchange="toggleRawAzota()"> Xem nguyên văn Azota</label>
+        <label class="toggle-lbl" title="Bật để đối chiếu nguyên văn bản đề gốc"><input type="checkbox" ${session.rawAzota ? "checked" : ""} onchange="toggleRawAzota()"> Xem bản đề gốc</label>
       </div>
     </div>
 
@@ -761,12 +1019,13 @@ function renderExam() {
     </div>
 
     <div class="exam-layout">
-      <main>${mainHtml}</main>
+      <main>${mainHtml}${(!session.submitted && visible.length > 0) ? `<div style="text-align:center;margin:18px 0 6px;"><button class="btn btn-accent" style="padding:11px 28px;font-size:15px;" onclick="submitExam(false)">✔ Gửi bài &amp; Xem đáp án (${doneCount}/${allOrdered.length})</button></div>` : ""}</main>
       <aside class="sidebar" id="exam-sidebar">
         ${session.submitted ? `
           <div class="score-banner">
+            ${session.autoSubmitted ? `<div style="font-size:12px;font-weight:700;color:var(--bad);margin-bottom:4px;">⏰ Hết giờ — Hệ thống đã tự động nộp bài</div>` : ""}
             <div class="score-big">${okCount} / ${allOrdered.length} (${score10} đ)</div>
-            <div style="font-size:13px;color:var(--muted)">Tỉ lệ đúng: ${pct}% · Thời gian: ${fmtTime(session.sec)}</div>
+            <div style="font-size:13px;color:var(--muted)">Tỉ lệ đúng: ${pct}% · Thời gian làm: ${fmtTime(session.sec)}</div>
           </div>` : ""}
         <div style="font-weight:700;font-size:14px;">Bảng câu hỏi (${allOrdered.length} câu)</div>
         <div style="font-size:12px;color:var(--muted);margin-top:2px;">Bấm số câu để nhảy nhanh</div>
@@ -779,7 +1038,6 @@ function renderExam() {
   `;
 }
 
-// Keyboard arrows for single-question mode
 document.addEventListener("keydown", e => {
   if (!session || session.view !== "single") return;
   if (e.key === "ArrowRight") stepSingle(1);
