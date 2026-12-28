@@ -225,6 +225,29 @@
   }
   .pop-foot .btn { flex: 1; justify-content: center; }
 
+  .sidebar-timer {
+    background: var(--primary-soft); border: 1px solid var(--primary); color: var(--primary);
+    border-radius: 12px; padding: 10px 14px; margin-bottom: 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .sidebar-timer.urgent { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); animation: pulse 1s infinite; }
+  .sidebar-timer-lbl { font-size: 12px; font-weight: 600; opacity: .85; }
+  .sidebar-timer-val {
+    font-family: var(--font-heading); font-size: 20px; font-weight: 800;
+    font-variant-numeric: tabular-nums; letter-spacing: .02em;
+  }
+  .mobile-timer-badge {
+    display: none; position: fixed; left: 16px; bottom: 22px; z-index: 84;
+    background: var(--surface); border: 1.5px solid var(--primary); color: var(--primary);
+    padding: 7px 13px; border-radius: 999px; font-family: var(--font-heading);
+    font-weight: 800; font-size: 13.5px; font-variant-numeric: tabular-nums;
+    box-shadow: 0 6px 18px rgba(0,0,0,.22);
+  }
+  .mobile-timer-badge.urgent { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); animation: pulse 1s infinite; }
+  @media (max-width: 920px) {
+    .mobile-timer-badge.show { display: inline-flex; align-items: center; gap: 5px; }
+  }
+
   .sidebar-filters {
     display: flex; gap: 5px; flex-wrap: wrap; margin: 10px 0 2px;
   }
@@ -383,6 +406,7 @@
 </header>
 
 <div class="container" id="app"></div>
+<div class="mobile-timer-badge" id="mobile-timer-badge"></div>
 <button class="mobile-fab" id="mobile-fab" onclick="toggleMobileSidebar()" title="Bảng câu hỏi">☰</button>
 
 <script src="data.js"></script>
@@ -451,10 +475,16 @@ function startTimer() {
     if (session.limitSec > 0) {
       session.remSec = Math.max(0, (session.remSec ?? session.limitSec) - 1);
       session.sec++;
-      const el = document.getElementById("timer-pill");
-      if (el) {
-        el.textContent = "⏳ " + fmtTime(session.remSec);
-        el.classList.toggle("urgent", session.remSec <= 180);
+      const tStr = fmtTime(session.remSec);
+      const isUrg = session.remSec <= 180;
+      const box = document.getElementById("sidebar-timer");
+      const val = document.getElementById("sidebar-timer-val");
+      if (val) val.textContent = tStr;
+      if (box) box.classList.toggle("urgent", isUrg);
+      const mob = document.getElementById("mobile-timer-badge");
+      if (mob) {
+        mob.textContent = "⏳ " + tStr;
+        mob.classList.toggle("urgent", isUrg);
       }
       if (session.remSec === 0) {
         submitExam(true);
@@ -462,8 +492,6 @@ function startTimer() {
       }
     } else {
       session.sec++;
-      const el = document.getElementById("timer-pill");
-      if (el) el.textContent = "⏱ " + fmtTime(session.sec);
     }
     if (session.sec % 5 === 0) persistDraft();
   }, 1000);
@@ -661,6 +689,8 @@ function goHome() {
   persistDraft();
   session = null;
   document.getElementById("mobile-fab").style.display = "none";
+  const mob = document.getElementById("mobile-timer-badge");
+  if (mob) { mob.className = "mobile-timer-badge"; mob.textContent = ""; }
   renderHome();
 }
 
@@ -1022,8 +1052,19 @@ function renderExam() {
   const okCount = allOrdered.filter(q => isRevealed(q) && isCorrect(q)).length;
 
   const isCountdown = session.limitSec > 0;
-  const timeText = isCountdown ? ("⏳ " + fmtTime(session.remSec ?? session.limitSec)) : ("⏱ " + fmtTime(session.sec));
+  const remText = fmtTime(session.remSec ?? session.limitSec);
   const urgentCls = (isCountdown && !session.submitted && (session.remSec ?? session.limitSec) <= 180) ? " urgent" : "";
+
+  const mob = document.getElementById("mobile-timer-badge");
+  if (mob) {
+    if (isCountdown && !session.submitted) {
+      mob.textContent = "⏳ " + remText;
+      mob.className = "mobile-timer-badge show" + urgentCls;
+    } else {
+      mob.className = "mobile-timer-badge";
+      mob.textContent = "";
+    }
+  }
 
   document.getElementById("topbar-left").innerHTML = `
     <div class="topbar-exam-left">
@@ -1032,7 +1073,6 @@ function renderExam() {
     </div>
   `;
   document.getElementById("topbar-right").innerHTML = `
-    <span class="pill${urgentCls}" id="timer-pill">${timeText}</span>
     <span class="pill">${doneCount}/${allOrdered.length}</span>
     <div class="settings-wrap">
       <button class="btn btn-sm ${settingsOpen ? "btn-active" : ""}" id="settings-btn" onclick="toggleSettings(event)" title="Tùy chỉnh đề thi">⚙ Tùy chỉnh</button>
@@ -1111,11 +1151,16 @@ function renderExam() {
         ${(!session.submitted && visible.length > 0) ? `<div style="text-align:center;margin:18px 0 6px;"><button class="btn btn-accent" style="padding:11px 28px;font-size:15px;" onclick="submitExam(false)">✔ Gửi bài &amp; Xem đáp án (${doneCount}/${allOrdered.length})</button></div>` : ""}
       </main>
       <aside class="sidebar" id="exam-sidebar">
+        ${(isCountdown && !session.submitted) ? `
+          <div class="sidebar-timer${urgentCls}" id="sidebar-timer">
+            <span class="sidebar-timer-lbl">⏳ Thời gian còn lại</span>
+            <span class="sidebar-timer-val" id="sidebar-timer-val">${remText}</span>
+          </div>` : ""}
         ${session.submitted ? `
           <div class="score-banner">
             ${session.autoSubmitted ? `<div style="font-size:12px;font-weight:700;color:var(--bad);margin-bottom:4px;">⏰ Hết giờ — Hệ thống đã tự động nộp bài</div>` : ""}
             <div class="score-big">${okCount} / ${allOrdered.length} (${score10} đ)</div>
-            <div style="font-size:13px;color:var(--muted)">Tỉ lệ đúng: ${pct}% · Thời gian: ${fmtTime(session.sec)}</div>
+            <div style="font-size:13px;color:var(--muted)">Tỉ lệ đúng: ${pct}%${isCountdown ? ` · Thời gian: ${fmtTime(session.sec)}` : ""}</div>
           </div>` : ""}
         <div style="font-weight:700;font-size:14px;">Bảng câu hỏi (${allOrdered.length})</div>
         <div class="sidebar-filters">
