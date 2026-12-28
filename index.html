@@ -170,14 +170,72 @@
   .chip.resume { background: var(--flag-bg); color: var(--flag); border-color: transparent; font-weight: 600; }
   .exam-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
-  /* Exam Controls Ribbon */
-  .controls-bar {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: 12px; padding: 12px 16px; margin-bottom: 16px;
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-    box-shadow: var(--shadow);
+  /* Compact Exam Topbar & Floating Settings Popover */
+  .topbar-exam-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+  .topbar-exam-title {
+    font-family: var(--font-heading); font-weight: 800; font-size: 15px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 420px;
   }
-  .ctrl-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  @media (max-width: 680px) {
+    .topbar { padding: 8px 12px; gap: 6px; }
+    .topbar-exam-title { font-size: 13.5px; max-width: 150px; }
+  }
+  .settings-wrap { position: relative; }
+  .settings-popover {
+    position: absolute; top: calc(100% + 8px); right: 0; z-index: 120;
+    width: 288px; max-width: calc(100vw - 24px);
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px;
+    box-shadow: 0 14px 36px rgba(15,23,42,.18);
+    display: none;
+  }
+  [data-theme="dark"] .settings-popover { box-shadow: 0 14px 36px rgba(0,0,0,.55); }
+  .settings-popover.open { display: block; }
+  .pop-sec { margin-bottom: 12px; }
+  .pop-sec:last-child { margin-bottom: 0; }
+  .pop-lbl {
+    font-family: var(--font-heading); font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .04em; color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .pop-seg {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 9px; padding: 3px;
+  }
+  .pop-seg button {
+    border: none; background: transparent; color: var(--muted);
+    padding: 6px 8px; border-radius: 7px; font-size: 12px; font-weight: 600;
+    cursor: pointer; font-family: var(--font-ui);
+  }
+  .pop-seg button.active {
+    background: var(--surface); color: var(--primary);
+    box-shadow: 0 1px 3px rgba(0,0,0,.1);
+  }
+  .pop-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 7px 2px; font-size: 13px; font-weight: 500; cursor: pointer;
+    user-select: none; border-bottom: 1px solid var(--border);
+  }
+  .pop-row:last-of-type { border-bottom: none; }
+  .pop-row input { width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer; }
+  .pop-foot {
+    margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border);
+    display: flex; gap: 8px;
+  }
+  .pop-foot .btn { flex: 1; justify-content: center; }
+
+  .sidebar-filters {
+    display: flex; gap: 5px; flex-wrap: wrap; margin: 10px 0 2px;
+  }
+  .sidebar-filters .btn { padding: 4px 8px; font-size: 11.5px; }
+  .filter-notice {
+    background: var(--primary-soft); border: 1px solid var(--primary); color: var(--primary);
+    border-radius: 10px; padding: 8px 14px; margin-bottom: 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    font-size: 13px; font-weight: 600;
+  }
+
   .seg {
     display: inline-flex; background: var(--surface-2); border: 1px solid var(--border);
     border-radius: 9px; padding: 3px; gap: 2px; flex-wrap: wrap;
@@ -187,12 +245,6 @@
     padding: 5px 11px; border-radius: 7px; font-size: 12.5px; font-weight: 600; cursor: pointer;
   }
   .seg button.active { background: var(--surface); color: var(--primary); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
-  .toggle-lbl {
-    display: inline-flex; align-items: center; gap: 6px; font-size: 13px;
-    font-weight: 600; cursor: pointer; user-select: none;
-    padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2);
-  }
-  .toggle-lbl input { accent-color: var(--primary); cursor: pointer; }
 
   /* Exam Workspace Layout */
   .exam-layout { display: grid; grid-template-columns: 1fr 275px; gap: 18px; align-items: start; }
@@ -319,7 +371,7 @@
 <body>
 
 <header class="topbar">
-  <div class="topbar-left">
+  <div class="topbar-left" id="topbar-left">
     <button class="logo-btn" onclick="goHome()">
       <span class="logo-badge">⚡</span>
       <span>Máy Điện HCMUTE<span id="hdr-sub" style="font-weight:600;font-size:13px;color:var(--muted);margin-left:8px;"></span></span>
@@ -358,11 +410,32 @@ if (!store.mixCfg) {
 
 let session = null;
 let timerHandle = null;
+let settingsOpen = false;
+
+function toggleSettings(ev) {
+  if (ev) ev.stopPropagation();
+  settingsOpen = !settingsOpen;
+  const pop = document.getElementById("settings-popover");
+  const btn = document.getElementById("settings-btn");
+  if (pop) pop.classList.toggle("open", settingsOpen);
+  if (btn) btn.classList.toggle("btn-active", settingsOpen);
+}
+function closeSettings() {
+  if (!settingsOpen) return;
+  settingsOpen = false;
+  const pop = document.getElementById("settings-popover");
+  const btn = document.getElementById("settings-btn");
+  if (pop) pop.classList.remove("open");
+  if (btn) btn.classList.remove("btn-active");
+}
+document.addEventListener("click", e => {
+  if (settingsOpen && !e.target.closest(".settings-wrap")) closeSettings();
+});
 
 function applyTheme() {
   document.documentElement.setAttribute("data-theme", store.theme);
   const tb = document.getElementById("theme-btn");
-  if (tb) tb.textContent = store.theme === "dark" ? "☀️ Sáng" : "🌙 Tối";
+  if (tb) tb.textContent = session ? (store.theme === "dark" ? "☀️" : "🌙") : (store.theme === "dark" ? "☀️ Sáng" : "🌙 Tối");
 }
 function toggleTheme() {
   store.theme = store.theme === "dark" ? "light" : "dark";
@@ -584,6 +657,7 @@ function openExam(examId, resume) {
 
 function goHome() {
   stopTimer();
+  settingsOpen = false;
   persistDraft();
   session = null;
   document.getElementById("mobile-fab").style.display = "none";
@@ -591,7 +665,12 @@ function goHome() {
 }
 
 function renderHome() {
-  document.getElementById("hdr-sub").textContent = "· 6 Chuyên đề (185 câu)";
+  document.getElementById("topbar-left").innerHTML = `
+    <button class="logo-btn" onclick="goHome()">
+      <span class="logo-badge">⚡</span>
+      <span>Máy Điện HCMUTE<span id="hdr-sub" style="font-weight:600;font-size:13px;color:var(--muted);margin-left:8px;">· 6 Chuyên đề (185 câu)</span></span>
+    </button>
+  `;
   document.getElementById("topbar-right").innerHTML = `
     <button class="btn btn-sm" id="theme-btn" onclick="toggleTheme()">${store.theme === "dark" ? "☀️ Sáng" : "🌙 Tối"}</button>
   `;
@@ -946,14 +1025,47 @@ function renderExam() {
   const timeText = isCountdown ? ("⏳ " + fmtTime(session.remSec ?? session.limitSec)) : ("⏱ " + fmtTime(session.sec));
   const urgentCls = (isCountdown && !session.submitted && (session.remSec ?? session.limitSec) <= 180) ? " urgent" : "";
 
-  document.getElementById("hdr-sub").textContent = `· ${session.title}`;
+  document.getElementById("topbar-left").innerHTML = `
+    <div class="topbar-exam-left">
+      <button class="btn btn-sm" onclick="goHome()" title="Về trang chủ">←</button>
+      <span class="topbar-exam-title" title="${session.title}">${session.title}</span>
+    </div>
+  `;
   document.getElementById("topbar-right").innerHTML = `
     <span class="pill${urgentCls}" id="timer-pill">${timeText}</span>
-    <span class="pill">Đã làm: ${doneCount}/${allOrdered.length}</span>
-    <button class="btn btn-sm" onclick="goHome()">← Trang chủ</button>
-    <button class="btn btn-sm" onclick="resetExam()">${session.isMix ? "🎲 Xáo đề mới" : "↻ Làm lại"}</button>
-    ${!session.submitted ? `<button class="btn btn-sm btn-primary" onclick="submitExam(false)">✔ Gửi bài</button>` : ""}
-    <button class="btn btn-sm" id="theme-btn" onclick="toggleTheme()">${store.theme === "dark" ? "☀️ Sáng" : "🌙 Tối"}</button>
+    <span class="pill">${doneCount}/${allOrdered.length}</span>
+    <div class="settings-wrap">
+      <button class="btn btn-sm ${settingsOpen ? "btn-active" : ""}" id="settings-btn" onclick="toggleSettings(event)" title="Tùy chỉnh đề thi">⚙ Tùy chỉnh</button>
+      <div class="settings-popover ${settingsOpen ? "open" : ""}" id="settings-popover" onclick="event.stopPropagation()">
+        <div class="pop-sec">
+          <div class="pop-lbl">Chế độ chấm điểm</div>
+          <div class="pop-seg">
+            <button class="${session.mode === "submit" ? "active" : ""}" onclick="setMode('submit')">📝 Gửi mới chấm</button>
+            <button class="${session.mode === "instant" ? "active" : ""}" onclick="setMode('instant')">⚡ Xem ngay</button>
+          </div>
+        </div>
+        <div class="pop-sec">
+          <div class="pop-lbl">Kiểu hiển thị</div>
+          <div class="pop-seg">
+            <button class="${session.view === "list" ? "active" : ""}" onclick="setView('list')">☰ Danh sách</button>
+            <button class="${session.view === "single" ? "active" : ""}" onclick="setView('single')">▤ Từng câu</button>
+          </div>
+        </div>
+        <div class="pop-sec">
+          <div class="pop-lbl">Tùy chọn câu hỏi</div>
+          ${!session.isMix ? `<label class="pop-row"><span>Trộn câu hỏi</span><input type="checkbox" ${session.shuffleQ ? "checked" : ""} onchange="toggleShuffleQ()"></label>` : ""}
+          <label class="pop-row"><span>Trộn đáp án</span><input type="checkbox" ${session.shuffleOpt ? "checked" : ""} onchange="toggleShuffleOpt()"></label>
+          <label class="pop-row"><span>Xem bản đề gốc</span><input type="checkbox" ${session.rawAzota ? "checked" : ""} onchange="toggleRawAzota()"></label>
+        </div>
+        <div class="pop-foot">
+          <button class="btn btn-sm" onclick="closeSettings(); resetExam()">${session.isMix ? "🎲 Xáo đề mới" : "↻ Làm lại đề"}</button>
+        </div>
+      </div>
+    </div>
+    ${!session.submitted
+      ? `<button class="btn btn-sm btn-primary" onclick="submitExam(false)">✔ Gửi bài</button>`
+      : `<button class="btn btn-sm btn-primary" onclick="resetExam()">${session.isMix ? "🎲 Đề mới" : "↻ Làm lại"}</button>`}
+    <button class="btn btn-sm" id="theme-btn" onclick="toggleTheme()" title="Đổi Sáng / Tối">${store.theme === "dark" ? "☀️" : "🌙"}</button>
   `;
 
   const visible = getVisibleList();
@@ -984,45 +1096,36 @@ function renderExam() {
   const score10 = (okCount / allOrdered.length * 10).toFixed(2);
   const pct = Math.round(okCount / allOrdered.length * 100);
 
+  const filterNotice = session.filter !== "all"
+    ? `<div class="filter-notice">
+        <span>Đang lọc: ${session.filter === "flagged" ? `⚑ Câu gắn cờ (${flaggedCount})` : `✘ Câu sai (${wrongCount})`}</span>
+        <button class="btn btn-sm" onclick="setFilter('all')">Hiện tất cả</button>
+       </div>`
+    : "";
+
   document.getElementById("app").innerHTML = `
-    <div class="controls-bar">
-      <div class="ctrl-group">
-        <div class="seg" title="Chế độ chấm điểm">
-          <button class="${session.mode === "submit" ? "active" : ""}" onclick="setMode('submit')">📝 Gửi bài mới chấm</button>
-          <button class="${session.mode === "instant" ? "active" : ""}" onclick="setMode('instant')">⚡ Xem đáp án ngay</button>
-        </div>
-        <div class="seg" title="Kiểu hiển thị">
-          <button class="${session.view === "list" ? "active" : ""}" onclick="setView('list')">☰ Cuộn danh sách</button>
-          <button class="${session.view === "single" ? "active" : ""}" onclick="setView('single')">▤ Từng câu một</button>
-        </div>
-      </div>
-      <div class="ctrl-group">
-        ${!session.isMix ? `<label class="toggle-lbl"><input type="checkbox" ${session.shuffleQ ? "checked" : ""} onchange="toggleShuffleQ()"> Trộn câu hỏi</label>` : ""}
-        <label class="toggle-lbl"><input type="checkbox" ${session.shuffleOpt ? "checked" : ""} onchange="toggleShuffleOpt()"> Trộn đáp án</label>
-        <label class="toggle-lbl" title="Bật để đối chiếu nguyên văn bản đề gốc"><input type="checkbox" ${session.rawAzota ? "checked" : ""} onchange="toggleRawAzota()"> Xem bản đề gốc</label>
-      </div>
-    </div>
-
-    <div class="filter-bar">
-      <button class="btn btn-sm ${session.filter === "all" ? "btn-active" : ""}" onclick="setFilter('all')">Tất cả (${allOrdered.length})</button>
-      <button class="btn btn-sm ${session.filter === "flagged" ? "btn-active" : ""}" onclick="setFilter('flagged')">⚑ Gắn cờ (${flaggedCount})</button>
-      <button class="btn btn-sm ${session.filter === "wrong" ? "btn-active" : ""}" onclick="setFilter('wrong')">✘ Câu sai (${wrongCount})</button>
-    </div>
-
     <div class="exam-layout">
-      <main>${mainHtml}${(!session.submitted && visible.length > 0) ? `<div style="text-align:center;margin:18px 0 6px;"><button class="btn btn-accent" style="padding:11px 28px;font-size:15px;" onclick="submitExam(false)">✔ Gửi bài &amp; Xem đáp án (${doneCount}/${allOrdered.length})</button></div>` : ""}</main>
+      <main>
+        ${filterNotice}
+        ${mainHtml}
+        ${(!session.submitted && visible.length > 0) ? `<div style="text-align:center;margin:18px 0 6px;"><button class="btn btn-accent" style="padding:11px 28px;font-size:15px;" onclick="submitExam(false)">✔ Gửi bài &amp; Xem đáp án (${doneCount}/${allOrdered.length})</button></div>` : ""}
+      </main>
       <aside class="sidebar" id="exam-sidebar">
         ${session.submitted ? `
           <div class="score-banner">
             ${session.autoSubmitted ? `<div style="font-size:12px;font-weight:700;color:var(--bad);margin-bottom:4px;">⏰ Hết giờ — Hệ thống đã tự động nộp bài</div>` : ""}
             <div class="score-big">${okCount} / ${allOrdered.length} (${score10} đ)</div>
-            <div style="font-size:13px;color:var(--muted)">Tỉ lệ đúng: ${pct}% · Thời gian làm: ${fmtTime(session.sec)}</div>
+            <div style="font-size:13px;color:var(--muted)">Tỉ lệ đúng: ${pct}% · Thời gian: ${fmtTime(session.sec)}</div>
           </div>` : ""}
-        <div style="font-weight:700;font-size:14px;">Bảng câu hỏi (${allOrdered.length} câu)</div>
-        <div style="font-size:12px;color:var(--muted);margin-top:2px;">Bấm số câu để nhảy nhanh</div>
+        <div style="font-weight:700;font-size:14px;">Bảng câu hỏi (${allOrdered.length})</div>
+        <div class="sidebar-filters">
+          <button class="btn btn-sm ${session.filter === "all" ? "btn-active" : ""}" onclick="setFilter('all')">Tất cả</button>
+          <button class="btn btn-sm ${session.filter === "flagged" ? "btn-active" : ""}" onclick="setFilter('flagged')">⚑ ${flaggedCount}</button>
+          ${(session.submitted || wrongCount > 0) ? `<button class="btn btn-sm ${session.filter === "wrong" ? "btn-active" : ""}" onclick="setFilter('wrong')">✘ ${wrongCount}</button>` : ""}
+        </div>
         <div class="nav-grid">${navBtns}</div>
         <div class="legend">
-          <span>🟦 Đã chọn</span><span>🟩 Đúng</span><span>🟥 Sai</span><span>🟡 Gắn cờ</span>
+          <span>🟦 Đã chọn</span><span>🟩 Đúng</span><span>🟥 Sai</span><span>🟡 Cờ</span>
         </div>
       </aside>
     </div>
@@ -1030,6 +1133,7 @@ function renderExam() {
 }
 
 document.addEventListener("keydown", e => {
+  if (e.key === "Escape") { closeSettings(); return; }
   if (!session || session.view !== "single") return;
   if (e.key === "ArrowRight") stepSingle(1);
   if (e.key === "ArrowLeft") stepSingle(-1);
