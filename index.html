@@ -191,6 +191,14 @@
   }
   [data-theme="dark"] .settings-popover { box-shadow: 0 14px 36px rgba(0,0,0,.55); }
   .settings-popover.open { display: block; }
+  @media (max-width: 680px) {
+    .settings-popover {
+      position: fixed; left: 12px; right: 12px; top: 60px;
+      width: auto; max-width: none;
+      max-height: calc(100dvh - 80px); overflow-y: auto;
+    }
+    .settings-btn-txt { display: none; }
+  }
   .pop-sec { margin-bottom: 12px; }
   .pop-sec:last-child { margin-bottom: 0; }
   .pop-lbl {
@@ -441,7 +449,15 @@ function toggleSettings(ev) {
   settingsOpen = !settingsOpen;
   const pop = document.getElementById("settings-popover");
   const btn = document.getElementById("settings-btn");
-  if (pop) pop.classList.toggle("open", settingsOpen);
+  if (pop) {
+    pop.classList.toggle("open", settingsOpen);
+    if (settingsOpen && window.innerWidth <= 680) {
+      const tb = document.querySelector(".topbar");
+      pop.style.top = ((tb ? tb.getBoundingClientRect().bottom : 56) + 8) + "px";
+    } else {
+      pop.style.top = "";
+    }
+  }
   if (btn) btn.classList.toggle("btn-active", settingsOpen);
 }
 function closeSettings() {
@@ -1075,8 +1091,8 @@ function renderExam() {
   document.getElementById("topbar-right").innerHTML = `
     <span class="pill">${doneCount}/${allOrdered.length}</span>
     <div class="settings-wrap">
-      <button class="btn btn-sm ${settingsOpen ? "btn-active" : ""}" id="settings-btn" onclick="toggleSettings(event)" title="Tùy chỉnh đề thi">⚙ Tùy chỉnh</button>
-      <div class="settings-popover ${settingsOpen ? "open" : ""}" id="settings-popover" onclick="event.stopPropagation()">
+      <button class="btn btn-sm ${settingsOpen ? "btn-active" : ""}" id="settings-btn" onclick="toggleSettings(event)" title="Tùy chỉnh đề thi">⚙<span class="settings-btn-txt"> Tùy chỉnh</span></button>
+      <div class="settings-popover ${settingsOpen ? "open" : ""}" id="settings-popover" style="${(settingsOpen && window.innerWidth <= 680) ? `top:${((document.querySelector(".topbar")?.getBoundingClientRect().bottom || 56) + 8)}px` : ""}" onclick="event.stopPropagation()">
         <div class="pop-sec">
           <div class="pop-lbl">Chế độ chấm điểm</div>
           <div class="pop-seg">
