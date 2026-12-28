@@ -6,7 +6,7 @@
 <title>Ôn Thi Trắc Nghiệm Máy Điện HCMUTE — 6 Chuyên Đề (185 Câu)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #f1f5f9; --surface: #ffffff; --surface-2: #f8fafc;
@@ -17,9 +17,9 @@
     --flag: #d97706; --flag-bg: #fef3c7;
     --warn: #854d0e; --warn-bg: #fef9c3;
     --shadow: 0 2px 10px rgba(15,23,42,.06);
-    --font-ui: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
-    --font-heading: 'Montserrat', 'Segoe UI', system-ui, sans-serif;
-    --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+    --font-ui: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+    --font-heading: 'Montserrat', 'Be Vietnam Pro', system-ui, sans-serif;
+    --font-body-home: 'Be Vietnam Pro', system-ui, sans-serif;
   }
   [data-theme="dark"] {
     --bg: #0b1120; --surface: #111827; --surface-2: #1e293b;
@@ -83,7 +83,7 @@
   .pill.urgent { background: var(--bad-bg); color: var(--bad); animation: pulse 1s infinite; }
   @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .65; } }
 
-  /* Home Typography: Montserrat (headings/buttons) + Lora (descriptions/reading) */
+  /* Home Typography: Montserrat (headings/buttons) + Be Vietnam Pro (clean modern body) */
   .home-view h1, .home-view h2, .home-view h3,
   .home-view .btn, .home-view .stat-num, .home-view .pill,
   .home-view .builder-label, .home-view .seg button {
@@ -91,18 +91,18 @@
   }
   .home-view p, .home-view .exam-sub, .home-view .stat-lbl,
   .home-view .chip, .home-view .chk-pill, .home-view .builder-hint {
-    font-family: var(--font-serif);
+    font-family: var(--font-body-home);
   }
 
   /* Home Dashboard */
   .container { max-width: 1180px; margin: 22px auto; padding: 0 16px 60px; }
   .hero {
     background: linear-gradient(135deg, #1e3a8a, #0f766e);
-    color: #fff; border-radius: 16px; padding: 24px 26px; margin-bottom: 20px;
+    color: #fff; border-radius: 16px; padding: 20px 24px; margin-bottom: 18px;
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
     box-shadow: var(--shadow);
   }
-  .hero h1 { margin: 0 0 8px; font-size: 22px; letter-spacing: -.01em; }
+  .hero h1 { margin: 0; font-size: 22px; letter-spacing: -.01em; }
   .hero p { margin: 0; opacity: .94; font-size: 14.5px; max-width: 640px; line-height: 1.6; }
   .hero-stats { display: flex; gap: 12px; flex-wrap: wrap; }
   .stat-box {
@@ -639,23 +639,20 @@ function renderHome() {
       <article class="exam-card" style="--accent:${e.color}">
         <div>
           <div class="exam-top">
-            <div>
-              <h2 class="exam-title">${idx + 1}. ${e.title}</h2>
-              <p class="exam-sub">${e.sub}</p>
-            </div>
+            <h2 class="exam-title">${idx + 1}. ${e.title}</h2>
             <span class="pill" style="background:${e.color}18;color:${e.color}">${e.questions.length} câu</span>
           </div>
           <div class="exam-meta" style="margin-top:12px;">
-            <span class="chip">Đã thi: ${att} lượt</span>
-            ${best ? `<span class="chip best">Cao nhất: ${best.score}/${best.total} (${best.pct}%)</span>` : `<span class="chip">Chưa làm</span>`}
-            ${hasDraft ? `<span class="chip resume">Đang làm dở (${Object.keys(draft.ans).length}/${e.questions.length})</span>` : ""}
+            <span class="chip">${att} lượt</span>
+            ${best ? `<span class="chip best">${best.score}/${best.total} (${best.pct}%)</span>` : `<span class="chip">Chưa làm</span>`}
+            ${hasDraft ? `<span class="chip resume">Dở ${Object.keys(draft.ans).length}/${e.questions.length}</span>` : ""}
           </div>
         </div>
         <div class="exam-actions">
           ${hasDraft
-            ? `<button class="btn btn-primary" onclick="openExam('${e.id}', true)">▶ Tiếp tục làm</button>
+            ? `<button class="btn btn-primary" onclick="openExam('${e.id}', true)">▶ Tiếp tục</button>
                <button class="btn" onclick="openExam('${e.id}', false)">↻ Làm mới</button>`
-            : `<button class="btn btn-primary" onclick="openExam('${e.id}', false)">▶ Bắt đầu luyện</button>`}
+            : `<button class="btn btn-primary" onclick="openExam('${e.id}', false)">▶ Bắt đầu</button>`}
         </div>
       </article>`;
   });
@@ -663,50 +660,44 @@ function renderHome() {
   document.getElementById("app").innerHTML = `
     <div class="home-view">
       <section class="hero">
-        <div>
-          <h1>Kho Trắc Nghiệm Máy Điện HCMUTE</h1>
-          <p>Trọn bộ 6 chuyên đề (${totalQs} câu) chuẩn chương trình Máy Điện, hỗ trợ cả câu <strong>Chọn 1 đáp án</strong> &amp; <strong>Đúng / Sai</strong>, lời giải chi tiết và tự động lưu tiến độ.</p>
-        </div>
+        <h1>Kho Trắc Nghiệm Máy Điện HCMUTE</h1>
         <div class="hero-stats">
-          <div class="stat-box"><div class="stat-num">${totalQs}</div><div class="stat-lbl">Tổng câu hỏi</div></div>
-          <div class="stat-box"><div class="stat-num">${completedSets}/6</div><div class="stat-lbl">Chuyên đề đã làm</div></div>
-          <div class="stat-box"><div class="stat-num">${avgBest}%</div><div class="stat-lbl">TB điểm cao nhất</div></div>
+          <div class="stat-box"><div class="stat-num">${totalQs}</div><div class="stat-lbl">Câu hỏi</div></div>
+          <div class="stat-box"><div class="stat-num">${completedSets}/6</div><div class="stat-lbl">Đã làm</div></div>
+          <div class="stat-box"><div class="stat-num">${avgBest}%</div><div class="stat-lbl">TB cao nhất</div></div>
         </div>
       </section>
 
       <section class="builder-card">
-        <div class="builder-head">
-          <div>
-            <h2 class="builder-title">🎲 Đề Thực Chiến Xáo Ngẫu Nhiên</h2>
-            <p class="builder-hint">Bốc ngẫu nhiên câu hỏi chia đều các chuyên đề đã chọn (tự động lọc câu trùng), mặc định chấm như phòng thi thật kèm đồng hồ đếm ngược.</p>
-          </div>
+        <div class="builder-head" style="align-items:center;">
+          <h2 class="builder-title" style="margin:0;">🎲 Đề Thực Chiến Xáo Ngẫu Nhiên</h2>
           <div class="exam-meta">
-            <span class="chip">Đã thi: ${mixAtt} lượt</span>
-            ${mixBest ? `<span class="chip best">Cao nhất: ${mixBest.score}/${mixBest.total} (${mixBest.pct}%)</span>` : ""}
+            <span class="chip">${mixAtt} lượt</span>
+            ${mixBest ? `<span class="chip best">${mixBest.score}/${mixBest.total} (${mixBest.pct}%)</span>` : ""}
           </div>
         </div>
 
         <div class="builder-grid">
           <div class="builder-box">
-            <div class="builder-label">Số lượng câu hỏi (Kho đang chọn: ${poolSize} câu)</div>
+            <div class="builder-label">Số câu (kho ${poolSize})</div>
             <div class="seg">${countBtns}</div>
           </div>
           <div class="builder-box">
-            <div class="builder-label">Thời gian đếm ngược (hết giờ tự nộp)</div>
+            <div class="builder-label">Thời gian</div>
             <div class="seg">${timeBtns}</div>
           </div>
         </div>
 
         <div class="builder-box" style="margin-bottom:14px;">
-          <div class="builder-label">Chọn các chuyên đề muốn trộn vào đề</div>
+          <div class="builder-label">Chuyên đề trộn</div>
           <div class="chk-grid">${topicChecks}</div>
         </div>
 
         <div class="builder-foot">
-          <div class="builder-hint">Sẽ tạo đề gồm <strong>${effectiveCount} câu</strong> · ${mixCfg.minutes ? `Đếm ngược <strong>${mixCfg.minutes} phút</strong>` : "<strong>Không giới hạn</strong> thời gian"} · Chế độ <strong>Nộp bài mới chấm</strong></div>
+          <div class="builder-hint"><strong>${effectiveCount} câu</strong> · ${mixCfg.minutes ? `<strong>${mixCfg.minutes} phút</strong>` : "<strong>Không giới hạn</strong>"}</div>
           <div class="exam-actions">
-            ${hasMixDraft ? `<button class="btn" onclick="startMixExam(true)">▶ Tiếp tục đề xáo đang dở</button>` : ""}
-            <button class="btn btn-accent" onclick="startMixExam(false)">🎲 Tạo &amp; Vào Thi Ngay</button>
+            ${hasMixDraft ? `<button class="btn" onclick="startMixExam(true)">▶ Tiếp tục đề dở</button>` : ""}
+            <button class="btn btn-accent" onclick="startMixExam(false)">🎲 Vào thi ngay</button>
           </div>
         </div>
       </section>
