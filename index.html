@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Kho Trắc Nghiệm HCMUTE — Máy Điện &amp; Đo Lường Cảm Biến</title>
-  <meta name="description" content="Cổng ôn thi trắc nghiệm HCMUTE gộp 2 môn: Máy Điện (185 câu) và Đo Lường & Cảm Biến SEME431744 (702 câu + Thi Giữa Kỳ C7–C10 Slide Thầy Hiền)." />
+  <title>Kho Trắc Nghiệm HCMUTE — Máy Điện · Đo Lường CB · Mạch Điện Tử 1</title>
+  <meta name="description" content="Cổng ôn thi trắc nghiệm HCMUTE gộp 3 môn trên 1 link duy nhất: Máy Điện (185 câu), Đo Lường & Cảm Biến SEME431744 (702 câu + GK Thầy Hiền), Mạch Điện Tử 1 ELEC230262 (9 đề CK thật + 111 câu Cô Ngà)." />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,7 +12,7 @@
   <style>
     :root {
       --bg: #f1f5f9;
-      --bar-bg: rgba(255, 255, 255, 0.92);
+      --bar-bg: rgba(255, 255, 255, 0.93);
       --bar-border: rgba(203, 213, 225, 0.9);
       --bar-shadow: 0 10px 30px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.06);
       --text: #0f172a;
@@ -25,7 +25,7 @@
     }
     [data-theme="dark"] {
       --bg: #0b1120;
-      --bar-bg: rgba(17, 24, 39, 0.92);
+      --bar-bg: rgba(17, 24, 39, 0.93);
       --bar-border: rgba(51, 65, 85, 0.85);
       --bar-shadow: 0 12px 34px rgba(0, 0, 0, 0.55);
       --text: #f1f5f9;
@@ -68,7 +68,7 @@
       display: block;
     }
 
-    /* Bottom Subject Switcher Toolbar */
+    /* Bottom 3-Subject Switcher Toolbar */
     .bottom-dock-wrap {
       position: fixed;
       left: 0;
@@ -89,10 +89,10 @@
     .bottom-dock {
       pointer-events: auto;
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 6px;
       width: 100%;
-      max-width: 520px;
+      max-width: 680px;
       padding: 6px;
       border-radius: 18px;
       background: var(--bar-bg);
@@ -108,11 +108,11 @@
       background: transparent;
       color: var(--text);
       border-radius: 13px;
-      padding: 8px 12px;
+      padding: 8px 10px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 9px;
       cursor: pointer;
       transition: background 0.16s, color 0.16s, transform 0.14s, box-shadow 0.16s;
       text-align: left;
@@ -131,12 +131,12 @@
     }
 
     .sub-ico {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
       display: grid;
       place-items: center;
-      font-size: 16px;
+      font-size: 15px;
       flex-shrink: 0;
       background: rgba(148, 163, 184, 0.16);
     }
@@ -150,7 +150,7 @@
     }
     .sub-name {
       font-family: "Montserrat", "Be Vietnam Pro", sans-serif;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 800;
       line-height: 1.2;
       white-space: nowrap;
@@ -158,7 +158,7 @@
       text-overflow: ellipsis;
     }
     .sub-desc {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 500;
       color: var(--muted);
       margin-top: 2px;
@@ -170,7 +170,7 @@
       color: var(--active-sub);
     }
 
-    @media (max-width: 520px) {
+    @media (max-width: 600px) {
       .bottom-dock-wrap {
         padding: 0;
       }
@@ -180,19 +180,24 @@
         border-left: none;
         border-right: none;
         border-bottom: none;
-        padding: 6px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+        gap: 4px;
+        padding: 6px 6px calc(8px + env(safe-area-inset-bottom, 0px));
       }
       .sub-tab {
-        padding: 7px 8px;
-        gap: 8px;
+        flex-direction: column;
+        gap: 3px;
+        padding: 6px 4px;
+        text-align: center;
       }
       .sub-ico {
-        width: 28px;
-        height: 28px;
+        width: 26px;
+        height: 26px;
         font-size: 14px;
+        border-radius: 8px;
       }
-      .sub-name { font-size: 12.5px; }
-      .sub-desc { font-size: 10.5px; }
+      .sub-meta { align-items: center; }
+      .sub-name { font-size: 11.5px; }
+      .sub-desc { font-size: 10px; }
     }
   </style>
 </head>
@@ -202,13 +207,19 @@
       id="frame-may-dien"
       class="subject-frame"
       title="Kho Trắc Nghiệm Máy Điện HCMUTE"
-      data-src="may-dien/index.html?v=20261229c"
+      data-src="may-dien/index.html?v=20261229d"
     ></iframe>
     <iframe
       id="frame-dlcb"
       class="subject-frame"
       title="Kho Trắc Nghiệm Đo Lường & Cảm Biến HCMUTE"
-      data-src="dlcb/index.html?v=20261229c"
+      data-src="dlcb/index.html?v=20261229d"
+    ></iframe>
+    <iframe
+      id="frame-mdt1"
+      class="subject-frame"
+      title="Kho Trắc Nghiệm Mạch Điện Tử 1 HCMUTE"
+      data-src="mdt1/index.html?v=20261229d"
     ></iframe>
   </div>
 
@@ -218,14 +229,21 @@
         <span class="sub-ico">⚡</span>
         <span class="sub-meta">
           <span class="sub-name">Máy Điện</span>
-          <span class="sub-desc">6 chuyên đề · 185 câu</span>
+          <span class="sub-desc">185 câu</span>
         </span>
       </button>
       <button type="button" class="sub-tab" data-subject="dlcb" id="tab-dlcb">
         <span class="sub-ico">∿</span>
         <span class="sub-meta">
-          <span class="sub-name">Đo Lường &amp; Cảm Biến</span>
-          <span class="sub-desc">702 câu · GK Thầy Hiền</span>
+          <span class="sub-name">Đo Lường CB</span>
+          <span class="sub-desc">702c · GK Hiền</span>
+        </span>
+      </button>
+      <button type="button" class="sub-tab" data-subject="mdt1" id="tab-mdt1">
+        <span class="sub-ico">🔌</span>
+        <span class="sub-meta">
+          <span class="sub-name">Mạch ĐT 1</span>
+          <span class="sub-desc">256c · 9 Đề CK</span>
         </span>
       </button>
     </nav>
@@ -245,26 +263,38 @@
           frame: document.getElementById("frame-dlcb"),
           tab: document.getElementById("tab-dlcb"),
         },
+        "mdt1": {
+          title: "Mạch Điện Tử 1 — Kho Trắc Nghiệm HCMUTE",
+          frame: document.getElementById("frame-mdt1"),
+          tab: document.getElementById("tab-mdt1"),
+        },
       };
 
-      const viewBySubject = { "may-dien": "home", "dlcb": "home" };
+      const viewBySubject = { "may-dien": "home", "dlcb": "home", "mdt1": "home" };
       let currentTheme = detectInitialTheme();
       let activeSubject = detectInitialSubject();
 
       function detectInitialTheme() {
         try {
-          const md = JSON.parse(localStorage.getItem("maydien_hcmute_hub_v1") || "null");
-          if (md && (md.theme === "dark" || md.theme === "light")) return md.theme;
-          const dl = JSON.parse(localStorage.getItem("dlcb_ute_quiz_v1") || "null");
-          if (dl && (dl.theme === "dark" || dl.theme === "light")) return dl.theme;
+          for (const k of ["maydien_hcmute_hub_v1", "dlcb_ute_quiz_v1", "mdt1_ute_quiz_v1"]) {
+            const o = JSON.parse(localStorage.getItem(k) || "null");
+            if (o && (o.theme === "dark" || o.theme === "light")) return o.theme;
+          }
         } catch {}
         return "light";
       }
 
+      function normalizeHash(h) {
+        const s = (h || "").replace(/^#/, "").trim().toLowerCase();
+        if (s === "dlcb" || s === "do-luong") return "dlcb";
+        if (s === "mdt1" || s === "mdt" || s === "mach-dien-tu") return "mdt1";
+        if (s === "may-dien" || s === "maydien") return "may-dien";
+        return null;
+      }
+
       function detectInitialSubject() {
-        const hash = (location.hash || "").replace(/^#/, "").trim().toLowerCase();
-        if (hash === "dlcb" || hash === "do-luong") return "dlcb";
-        if (hash === "may-dien" || hash === "maydien") return "may-dien";
+        const fromHash = normalizeHash(location.hash);
+        if (fromHash) return fromHash;
         try {
           const saved = localStorage.getItem(HUB_KEY);
           if (saved && SUBJECTS[saved]) return saved;
@@ -315,7 +345,6 @@
         applyTheme(currentTheme, true);
       }
 
-      // Listen for view & theme updates from subject iframes
       window.addEventListener("message", e => {
         const d = e.data;
         if (!d || d.type !== "ute-hub-state") return;
@@ -330,7 +359,6 @@
         }
       });
 
-      // Sync theme once an iframe finishes loading
       Object.values(SUBJECTS).forEach(cfg => {
         cfg.frame.addEventListener("load", () => {
           if (cfg.frame.contentWindow) {
@@ -341,16 +369,13 @@
         });
       });
 
-      // Tab clicks
       Object.entries(SUBJECTS).forEach(([key, cfg]) => {
         cfg.tab.addEventListener("click", () => switchSubject(key, true));
       });
 
-      // Hash navigation support
       window.addEventListener("hashchange", () => {
-        const hash = (location.hash || "").replace(/^#/, "").trim().toLowerCase();
-        if (hash === "dlcb" && activeSubject !== "dlcb") switchSubject("dlcb", false);
-        if (hash === "may-dien" && activeSubject !== "may-dien") switchSubject("may-dien", false);
+        const target = normalizeHash(location.hash);
+        if (target && target !== activeSubject) switchSubject(target, false);
       });
 
       applyTheme(currentTheme, false);
