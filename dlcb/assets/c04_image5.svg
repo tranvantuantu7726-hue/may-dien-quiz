@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 264" width="768" height="264">
+<desc>wmf2svg</desc>
+<line x1="157.298386" y1="132.626602" x2="247.417252" y2="132.626602" 
+	style="stroke-width:4.800619; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<line x1="264.972870" y1="128.557800" x2="274.101807" y2="122.047722" 
+	style="stroke-width:0.252664; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<line x1="274.101807" y1="122.047722" x2="295.870758" y2="168.432037" 
+	style="stroke-width:0.252664; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<line x1="295.870758" y1="168.432037" x2="319.746429" y2="45.825539" 
+	style="stroke-width:0.252664; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<line x1="319.746429" y1="45.825539" x2="686.776001" y2="45.825539" 
+	style="stroke-width:0.252664; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<polygon points="264.270660,127.201538 
+	276.676636,118.521431 295.870758,157.581909 318.107880,43.384258 686.776001,43.384258 
+	686.776001,48.538071 321.384949,48.538071 298.211517,168.432037 293.764099,168.432037 
+	271.761047,125.574013 265.675110,130.185318 "
+	style="fill-opacity:0.5; fill-rule:evenodd; fill:black; stroke:none" />
+<text x="0" y="0" style="font-family:Times; font-style:normal; font-weight:normal; font-size:60.218239; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 208.560806 46.368046)"
+	>2</text>
+<text x="0" y="0" style="font-family:Times; font-style:normal; font-weight:normal; font-size:60.218239; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 394.650421 112.011353)"
+	>2</text>
+<text x="0" y="0" style="font-family:Times; font-style:normal; font-weight:normal; font-size:60.218239; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 470.724792 112.011353)"
+	>2</text>
+<text x="0" y="0" style="font-family:Times; font-style:normal; font-weight:normal; font-size:60.218239; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 647.919556 112.011353)"
+	>2</text>
+<text x="0" y="0" style="font-family:Times; font-style:italic; font-weight:normal; font-size:104.161278; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 165.725082 93.023621)"
+	>I</text>
+<text x="0" y="0" style="font-family:Times; font-style:italic; font-weight:normal; font-size:104.161278; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 0.000000 158.666916)"
+	>C</text>
+<text x="0" y="0" style="font-family:Times; font-style:italic; font-weight:normal; font-size:104.161278; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 315.298981 158.666916)"
+	>U</text>
+<text x="0" y="0" style="font-family:Times; font-style:italic; font-weight:normal; font-size:104.161278; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 427.889069 158.666916)"
+	>I</text>
+<text x="0" y="0" style="font-family:Times; font-style:italic; font-weight:normal; font-size:104.161278; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 588.230408 158.666916)"
+	>P</text>
+<text x="0" y="0" style="font-family:'DejaVu Serif','Cambria Math','Times New Roman',serif; font-style:normal; font-weight:normal; font-size:104.161278; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 167.129532 240.042923)"
+	>ω</text>
+<text x="0" y="0" style="font-family:'DejaVu Serif','Cambria Math','Times New Roman',serif; font-style:normal; font-weight:normal; font-size:104.161278; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 85.671440 158.666916)"
+	>=</text>
+<text x="0" y="0" style="font-family:'DejaVu Serif','Cambria Math','Times New Roman',serif; font-style:normal; font-weight:normal; font-size:104.161278; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 520.816833 158.666916)"
+	>−</text>
+</svg>

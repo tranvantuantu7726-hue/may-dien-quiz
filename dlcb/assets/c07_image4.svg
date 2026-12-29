@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 512" width="720" height="512">
+<desc>wmf2svg</desc>
+<line x1="277.995453" y1="248.882660" x2="533.029602" y2="248.882660" 
+	style="stroke-width:8.711058; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<text x="0" y="0" style="font-family:Times; font-style:normal; font-weight:normal; font-size:144.982162; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 453.075165 372.573730)"
+	>2</text>
+<text x="0" y="0" style="font-family:Times; font-style:italic; font-weight:normal; font-size:227.104935; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 352.619598 174.870789)"
+	>R</text>
+<text x="0" y="0" style="font-family:Times; font-style:italic; font-weight:normal; font-size:227.104935; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 0.000000 297.548004)"
+	>L</text>
+<text x="0" y="0" style="font-family:Times; font-style:italic; font-weight:normal; font-size:227.104935; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 270.205017 459.765839)"
+	>W</text>
+<text x="0" y="0" style="font-family:'DejaVu Serif','Cambria Math','Times New Roman',serif; font-style:normal; font-weight:normal; font-size:227.104935; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 138.997726 297.548004)"
+	>=</text>
+</svg>

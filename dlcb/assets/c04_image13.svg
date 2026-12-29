@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 242" width="768" height="242">
+<desc>wmf2svg</desc>
+<line x1="141.188339" y1="115.428246" x2="254.923401" y2="115.428246" 
+	style="stroke-width:4.674371; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<line x1="272.225891" y1="111.508163" x2="281.223175" y2="105.236023" 
+	style="stroke-width:0.246020; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<line x1="281.223175" y1="105.236023" x2="302.678284" y2="149.925003" 
+	style="stroke-width:0.246020; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<line x1="302.678284" y1="149.925003" x2="326.209686" y2="31.799740" 
+	style="stroke-width:0.246020; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<line x1="326.209686" y1="31.799740" x2="687.947144" y2="31.799740" 
+	style="stroke-width:0.246020; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<polygon points="271.533783,110.201469 
+	283.760895,101.838615 302.678284,139.471451 324.594788,29.447687 687.947144,29.447687 
+	687.947144,34.413132 327.824585,34.413132 304.985291,149.925003 300.601990,149.925003 
+	278.916199,108.633430 272.917999,113.076195 "
+	style="fill-opacity:0.5; fill-rule:evenodd; fill:black; stroke:none" />
+<text x="0" y="0" style="font-family:Times; font-style:normal; font-weight:normal; font-size:58.017277; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 400.033630 95.566475)"
+	>2</text>
+<text x="0" y="0" style="font-family:Times; font-style:normal; font-weight:normal; font-size:58.017277; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 475.011108 95.566475)"
+	>2</text>
+<text x="0" y="0" style="font-family:Times; font-style:normal; font-weight:normal; font-size:58.017277; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 649.650940 95.566475)"
+	>2</text>
+<text x="0" y="0" style="font-family:Times; font-style:normal; font-weight:normal; font-size:58.017277; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 216.627213 173.968201)"
+	>2</text>
+<text x="0" y="0" style="font-family:Times; font-style:italic; font-weight:normal; font-size:100.354210; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 0.000000 140.516800)"
+	>L</text>
+<text x="0" y="0" style="font-family:Times; font-style:italic; font-weight:normal; font-size:100.354210; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 321.826385 140.516800)"
+	>U</text>
+<text x="0" y="0" style="font-family:Times; font-style:italic; font-weight:normal; font-size:100.354210; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 432.793030 140.516800)"
+	>I</text>
+<text x="0" y="0" style="font-family:Times; font-style:italic; font-weight:normal; font-size:100.354210; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 590.822449 140.516800)"
+	>P</text>
+<text x="0" y="0" style="font-family:Times; font-style:italic; font-weight:normal; font-size:100.354210; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 138.419952 218.918533)"
+	>U</text>
+<text x="0" y="0" style="font-family:'DejaVu Serif','Cambria Math','Times New Roman',serif; font-style:normal; font-weight:normal; font-size:100.354210; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 163.335541 77.272743)"
+	>ω</text>
+<text x="0" y="0" style="font-family:'DejaVu Serif','Cambria Math','Times New Roman',serif; font-style:normal; font-weight:normal; font-size:100.354210; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 70.594170 140.516800)"
+	>=</text>
+<text x="0" y="0" style="font-family:'DejaVu Serif','Cambria Math','Times New Roman',serif; font-style:normal; font-weight:normal; font-size:100.354210; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 524.380920 140.516800)"
+	>−</text>
+</svg>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 485" width="768" height="485">
+<desc>wmf2svg</desc>
+<line x1="3.643445" y1="240.520798" x2="230.687622" y2="240.520798" 
+	style="stroke-width:8.297485; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<line x1="399.436707" y1="240.520798" x2="551.310852" y2="240.520798" 
+	style="stroke-width:8.297485; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<text x="0" y="0" style="font-family:Times; font-style:italic; font-weight:normal; font-size:219.474747; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 117.165535 168.995544)"
+	>R</text>
+<text x="0" y="0" style="font-family:Times; font-style:italic; font-weight:normal; font-size:219.474747; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 67.691383 434.520813)"
+	>R</text>
+<text x="0" y="0" style="font-family:Times; font-style:italic; font-weight:normal; font-size:219.474747; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 413.626984 434.520813)"
+	>K</text>
+<text x="0" y="0" style="font-family:'DejaVu Serif','Cambria Math','Times New Roman',serif; font-style:normal; font-weight:normal; font-size:219.474747; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 424.365540 168.995544)"
+	>ε</text>
+<text x="0" y="0" style="font-family:'DejaVu Serif','Cambria Math','Times New Roman',serif; font-style:normal; font-weight:normal; font-size:219.474747; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 12.464419 168.995544)"
+	>Δ</text>
+<text x="0" y="0" style="font-family:'DejaVu Serif','Cambria Math','Times New Roman',serif; font-style:normal; font-weight:normal; font-size:219.474747; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 269.423218 287.551086)"
+	>=</text>
+</svg>

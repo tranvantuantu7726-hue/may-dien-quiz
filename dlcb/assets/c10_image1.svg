@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 512" width="720" height="512">
+<desc>wmf2svg</desc>
+<line x1="247.488113" y1="261.991730" x2="499.545227" y2="261.991730" 
+	style="stroke-width:8.376430; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<text x="0" y="0" style="font-family:Times; font-style:normal; font-weight:normal; font-size:143.279861; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 404.357483 235.940842)"
+	>0</text>
+<text x="0" y="0" style="font-family:Times; font-style:italic; font-weight:normal; font-size:224.438370; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 285.182434 172.817551)"
+	>N</text>
+<text x="0" y="0" style="font-family:Times; font-style:italic; font-weight:normal; font-size:224.438370; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 0.000000 310.085663)"
+	>n</text>
+<text x="0" y="0" style="font-family:Times; font-style:italic; font-weight:normal; font-size:224.438370; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 264.241150 460.379211)"
+	>N</text>
+<text x="0" y="0" style="font-family:Times; font-style:italic; font-weight:normal; font-size:224.438370; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 378.847168 460.379211)"
+	>T</text>
+<text x="0" y="0" style="font-family:'DejaVu Serif','Cambria Math','Times New Roman',serif; font-style:normal; font-weight:normal; font-size:224.438370; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 118.413528 310.085663)"
+	>=</text>
+</svg>

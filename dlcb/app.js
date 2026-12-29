@@ -1,0 +1,1275 @@
+/* Đo Lường & Cảm Biến HCMUTE (SEME431744) — Static SPA Quiz App */
+(() => {
+  const DATA = window.DLCB_DATA;
+  const STORE_KEY = "dlcb_ute_quiz_v1";
+  const LABELS = ["a", "b", "c", "d"];
+
+  // Map topicId -> topic object & questionId -> {q, topicId}
+  const TOPIC_MAP = {};
+  const Q_MAP = {};
+  DATA.topics.forEach(t => {
+    TOPIC_MAP[t.id] = t;
+    t.questions.forEach(q => { Q_MAP[q.id] = { q, topicId: t.id }; });
+  });
+
+  // Persisted state
+  const defaultStore = {
+    theme: "light",
+    stats: {},         // topicId -> { attempts, bestScore, bestTotal, bestPct }
+    wrongIds: [],      // unique question IDs answered incorrectly
+    savedSessions: {}, // sessionKey -> session snapshot
+    builder: {
+      count: 20,
+      minutes: 30,
+      strict: false,
+      mix: DATA.topics.filter(t => t.defaultMix).map(t => t.id),
+    },
+    prefs: {
+      grading: "submit",   // "submit" | "instant"
+      layout: "list",      // "list" | "single"
+      shuffleQ: false,
+      shuffleO: false,
+      showOrig: false,
+    },
+  };
+
+  function loadStore() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+      if (!raw) return structuredClone(defaultStore);
+      return {
+        ...structuredClone(defaultStore),
+        ...raw,
+        builder: { ...defaultStore.builder, ...(raw.builder || {}) },
+        prefs: { ...defaultStore.prefs, ...(raw.prefs || {}) },
+      };
+    } catch {
+      return structuredClone(defaultStore);
+    }
+  }
+  const store = loadStore();
+  function saveStore() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch {}
+  }
+
+  // Runtime state
+  let view = "home"; // "home" | "exam"
+  let session = null;
+  let timerHandle = null;
+  let drawerTab = "formulas"; // "formulas" | "traps"
+  let mobilePaletteOpen = false;
+  let filterMode = "all"; // "all" | "flagged" | "wrong"
+
+  // DOM refs
+  const $topbar = document.getElementById("topbar");
+  const $app = document.getElementById("app");
+  const $popBackdrop = document.getElementById("popoverBackdrop");
+  const $popover = document.getElementById("settingsPopover");
+  const $drawerBackdrop = document.getElementById("drawerBackdrop");
+  const $drawer = document.getElementById("formulaDrawer");
+  const $mobileTimer = document.getElementById("mobileTimer");
+  const $mobileFab = document.getElementById("mobileFab");
+
+  // Hub iframe bridge (auto-hide bottom bar in exam mode & sync Light/Dark theme)
+  if (window.parent && window.parent !== window) {
+    document.body.classList.add("in-hub");
+  }
+  function notifyHub() {
+    if (window.parent && window.parent !== window) {
+      try {
+        window.parent.postMessage({ type: "ute-hub-state", subject: "dlcb", view, theme: store.theme }, "*");
+      } catch {}
+    }
+  }
+  window.addEventListener("message", e => {
+    if (e.data && e.data.type === "ute-hub-set-theme" && (e.data.theme === "dark" || e.data.theme === "light") && e.data.theme !== store.theme) {
+      store.theme = e.data.theme;
+      applyTheme();
+      saveStore();
+      renderTopbar();
+    }
+  });
+
+  // Theme
+  function applyTheme() {
+    document.documentElement.setAttribute("data-theme", store.theme);
+  }
+  function toggleTheme() {
+    store.theme = store.theme === "dark" ? "light" : "dark";
+    applyTheme();
+    saveStore();
+    renderTopbar();
+    notifyHub();
+  }
+  applyTheme();
+
+  // Helpers
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+  function shuffleArr(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+  function fmtTime(sec) {
+    sec = Math.max(0, Math.floor(sec));
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  }
+  function getEffectiveAnswer(q) {
+    return (store.prefs.showOrig && typeof q.origAnswer === "number") ? q.origAnswer : q.answer;
+  }
+  function getOptionText(opt) {
+    if (typeof opt === "string") return opt;
+    let html = opt.text || "";
+    if (opt.imgs && opt.imgs.length) {
+      html += opt.imgs.map(src => `<img class="formula-img" src="${src}" alt="Công thức" loading="lazy" />`).join(" ");
+    }
+    return html;
+  }
+  function getTip(q) {
+    if (q.tip) return q.tip;
+    const cid = `c${String(q.ch || 1).padStart(2, "0")}`;
+    return DATA.chapterTips[cid] || "";
+  }
+  function computeAvailablePool(mixIds) {
+    let total = 0;
+    mixIds.forEach(id => { if (TOPIC_MAP[id]) total += TOPIC_MAP[id].questions.length; });
+    return total;
+  }
+
+  // Group-preserving shuffle (keeps calculation clusters contiguous!)
+  function buildOrderedItems(questions, shuffleQ, shuffleO) {
+    // Group consecutive or matching clusterId questions into blocks
+    const blocks = [];
+    const clusterBucket = {};
+    questions.forEach(q => {
+      if (q.clusterId) {
+        if (!clusterBucket[q.clusterId]) {
+          clusterBucket[q.clusterId] = [];
+          blocks.push({ clusterId: q.clusterId, items: clusterBucket[q.clusterId] });
+        }
+        clusterBucket[q.clusterId].push(q);
+      } else {
+        blocks.push({ clusterId: null, items: [q] });
+      }
+    });
+    const orderedBlocks = shuffleQ ? shuffleArr(blocks) : blocks;
+    const flat = [];
+    orderedBlocks.forEach(b => {
+      b.items.forEach(q => {
+        const optOrder = shuffleO ? shuffleArr([0, 1, 2, 3]) : [0, 1, 2, 3];
+        flat.push({ id: q.id, optOrder });
+      });
+    });
+    return flat;
+  }
+
+  // ---------- Timer ----------
+  function stopTimer() {
+    if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+  }
+  function startTimer() {
+    stopTimer();
+    if (!session || !session.timeLimitSec || session.submitted) {
+      $mobileTimer.classList.add("hidden");
+      return;
+    }
+    updateTimerUI();
+    timerHandle = setInterval(() => {
+      if (!session || session.submitted) { stopTimer(); return; }
+      session.remainingSec = Math.max(0, session.remainingSec - 1);
+      updateTimerUI();
+      if (session.remainingSec <= 0) {
+        stopTimer();
+        submitExam(true);
+      } else if (session.remainingSec % 5 === 0) {
+        persistSession();
+      }
+    }, 1000);
+  }
+  function updateTimerUI() {
+    if (!session || !session.timeLimitSec || session.submitted) {
+      $mobileTimer.classList.add("hidden");
+      return;
+    }
+    const urgent = session.remainingSec <= 300;
+    const tStr = fmtTime(session.remainingSec);
+    const sbTimer = document.getElementById("sidebarTimer");
+    const sbVal = document.getElementById("sidebarTimerVal");
+    if (sbTimer && sbVal) {
+      sbVal.textContent = tStr;
+      sbTimer.classList.toggle("urgent", urgent);
+    }
+    $mobileTimer.textContent = `⏳ ${tStr}`;
+    $mobileTimer.classList.toggle("urgent", urgent);
+    $mobileTimer.classList.remove("hidden");
+  }
+
+  // ---------- Session Lifecycle ----------
+  function persistSession() {
+    if (!session) return;
+    if (session.submitted) {
+      delete store.savedSessions[session.key];
+    } else {
+      store.savedSessions[session.key] = session;
+    }
+    saveStore();
+  }
+
+  function startSession({ key, title, questions, minutes = 0, lockFormulas = false, isOfficialPreset = false }) {
+    const ordered = buildOrderedItems(questions, store.prefs.shuffleQ, store.prefs.shuffleO);
+    session = {
+      key,
+      title,
+      items: ordered,
+      answers: {},       // qid -> chosen option index (original index)
+      flags: {},         // qid -> true
+      submitted: false,
+      currentIdx: 0,
+      timeLimitSec: minutes > 0 ? minutes * 60 : 0,
+      remainingSec: minutes > 0 ? minutes * 60 : 0,
+      lockFormulas: !!lockFormulas,
+      isOfficialPreset: !!isOfficialPreset,
+      startedAt: Date.now(),
+    };
+    filterMode = "all";
+    mobilePaletteOpen = false;
+    closeOverlays();
+    persistSession();
+    view = "exam";
+    render();
+    startTimer();
+    window.scrollTo(0, 0);
+  }
+
+  function startTopic(topicId) {
+    const t = TOPIC_MAP[topicId];
+    if (!t) return;
+    const saved = store.savedSessions[topicId];
+    if (saved && !saved.submitted) {
+      session = saved;
+      filterMode = "all";
+      view = "exam";
+      render();
+      startTimer();
+      window.scrollTo(0, 0);
+      return;
+    }
+    startSession({
+      key: topicId,
+      title: t.title,
+      questions: t.questions,
+      minutes: t.recommendedMinutes || 0,
+      lockFormulas: !!t.lockFormulas,
+      isOfficialPreset: topicId === "exam50",
+    });
+  }
+
+  function startFreshTopic(topicId) {
+    delete store.savedSessions[topicId];
+    saveStore();
+    startTopic(topicId);
+  }
+
+  function startRandomExam() {
+    const b = store.builder;
+    const pool = [];
+    b.mix.forEach(id => { if (TOPIC_MAP[id]) pool.push(...TOPIC_MAP[id].questions); });
+    if (!pool.length) {
+      alert("Vui lòng chọn ít nhất 1 chuyên đề để trộn đề!");
+      return;
+    }
+    // Keep clusters intact when picking random subset
+    const blocks = [];
+    const seenCl = {};
+    pool.forEach(q => {
+      if (q.clusterId) {
+        if (!seenCl[q.clusterId]) {
+          seenCl[q.clusterId] = [];
+          blocks.push(seenCl[q.clusterId]);
+        }
+        seenCl[q.clusterId].push(q);
+      } else {
+        blocks.push([q]);
+      }
+    });
+    const shuffled = shuffleArr(blocks);
+    const chosen = [];
+    for (const blk of shuffled) {
+      if (chosen.length + blk.length <= b.count || chosen.length === 0) {
+        chosen.push(...blk);
+      }
+      if (chosen.length >= b.count) break;
+    }
+    startSession({
+      key: "random",
+      title: `Đề trộn ngẫu nhiên (${chosen.length} câu)`,
+      questions: chosen.slice(0, b.count),
+      minutes: b.minutes,
+      lockFormulas: b.strict,
+    });
+  }
+
+  function startOfficialPreset() {
+    // Authentic SEME431744 matrix: 17 LT_DL + 8 LT_CB + 25 TT (defaulting to official exam50, or mixed when user wants!)
+    delete store.savedSessions["exam50"];
+    saveStore();
+    const t = TOPIC_MAP["exam50"];
+    startSession({
+      key: "exam50",
+      title: "Thi thử chuẩn SEME431744 (50c / 75p)",
+      questions: t.questions,
+      minutes: 75,
+      lockFormulas: true,
+      isOfficialPreset: true,
+    });
+  }
+
+  function startGkHienMock() {
+    // Balanced 40-question / 45-min midterm mock strictly from Thầy Hiền's C7-C10 slide pool (C7:6, C8:12, C9:10, C10:12)
+    const t = TOPIC_MAP["gk_c78910"];
+    if (!t) return;
+    delete store.savedSessions["gk_c78910_mock"];
+    saveStore();
+    const quotas = { 7: 6, 8: 12, 9: 10, 10: 12 };
+    const picked = [];
+    [7, 8, 9, 10].forEach(ch => {
+      const poolCh = shuffleArr(t.questions.filter(q => q.ch === ch));
+      picked.push(...poolCh.slice(0, quotas[ch]));
+    });
+    startSession({
+      key: "gk_c78910_mock",
+      title: "Thi thử GK C7–C10 Thầy Hiền (40c / 45p)",
+      questions: shuffleArr(picked),
+      minutes: 45,
+      lockFormulas: true,
+      isOfficialPreset: true,
+    });
+  }
+
+  function startWrongReview() {
+    const qs = store.wrongIds.map(id => Q_MAP[id]?.q).filter(Boolean);
+    if (!qs.length) return;
+    startSession({
+      key: "wrong_review",
+      title: `Ôn lại câu từng sai (${qs.length} câu)`,
+      questions: qs,
+      minutes: 0,
+      lockFormulas: false,
+    });
+  }
+
+  function resumeRandom() {
+    const saved = store.savedSessions["random"];
+    if (!saved) return;
+    session = saved;
+    filterMode = "all";
+    view = "exam";
+    render();
+    startTimer();
+    window.scrollTo(0, 0);
+  }
+
+  function goHome() {
+    stopTimer();
+    closeOverlays();
+    setMobilePalette(false);
+    if (session && !session.submitted) persistSession();
+    session = null;
+    view = "home";
+    $mobileTimer.classList.add("hidden");
+    $mobileFab.classList.add("hidden");
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function restartCurrent() {
+    if (!session) return;
+    const key = session.key;
+    if (key === "wrong_review") { startWrongReview(); return; }
+    if (key === "random") { startRandomExam(); return; }
+    if (key === "gk_c78910_mock") { startGkHienMock(); return; }
+    startFreshTopic(key);
+  }
+
+  function submitExam(auto = false) {
+    if (!session || session.submitted) return;
+    session.submitted = true;
+    stopTimer();
+
+    // Score & update wrong queue + stats
+    let correct = 0;
+    const total = session.items.length;
+    const wrongSet = new Set(store.wrongIds);
+    session.items.forEach(item => {
+      const q = Q_MAP[item.id].q;
+      const ans = session.answers[item.id];
+      const eff = getEffectiveAnswer(q);
+      if (ans === eff) {
+        correct++;
+        wrongSet.delete(item.id);
+      } else {
+        wrongSet.add(item.id);
+      }
+    });
+    store.wrongIds = Array.from(wrongSet);
+
+    // Track per-topic / random stats
+    const st = store.stats[session.key] || { attempts: 0, bestScore: 0, bestTotal: total, bestPct: 0 };
+    st.attempts += 1;
+    const pct = total ? Math.round((correct / total) * 100) : 0;
+    if (pct >= st.bestPct) {
+      st.bestScore = correct;
+      st.bestTotal = total;
+      st.bestPct = pct;
+    }
+    store.stats[session.key] = st;
+    delete store.savedSessions[session.key];
+    saveStore();
+
+    render();
+    if (auto) {
+      alert("⏰ Hết giờ! Bài làm của bạn đã được tự động nộp.");
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function chooseOption(qid, origOptIdx) {
+    if (!session) return;
+    if (session.submitted) return;
+    if (store.prefs.grading === "instant" && typeof session.answers[qid] === "number") return;
+    session.answers[qid] = origOptIdx;
+
+    if (store.prefs.grading === "instant") {
+      const q = Q_MAP[qid].q;
+      const eff = getEffectiveAnswer(q);
+      const wrongSet = new Set(store.wrongIds);
+      if (origOptIdx === eff) wrongSet.delete(qid);
+      else wrongSet.add(qid);
+      store.wrongIds = Array.from(wrongSet);
+    }
+
+    persistSession();
+    render();
+  }
+
+  function toggleFlag(qid) {
+    if (!session) return;
+    if (session.flags[qid]) delete session.flags[qid];
+    else session.flags[qid] = true;
+    persistSession();
+    render();
+  }
+
+  // ---------- Overlays ----------
+  function closeOverlays() {
+    $popBackdrop.classList.add("hidden");
+    $popover.classList.add("hidden");
+    $drawerBackdrop.classList.add("hidden");
+    $drawer.classList.add("hidden");
+  }
+  function togglePopover() {
+    const isHidden = $popover.classList.contains("hidden");
+    closeOverlays();
+    if (isHidden) {
+      renderPopover();
+      $popBackdrop.classList.remove("hidden");
+      $popover.classList.remove("hidden");
+    }
+  }
+  function openDrawer(tab = drawerTab) {
+    drawerTab = tab;
+    closeOverlays();
+    renderDrawer();
+    $drawerBackdrop.classList.remove("hidden");
+    $drawer.classList.remove("hidden");
+  }
+
+  function setMobilePalette(open) {
+    mobilePaletteOpen = !!open;
+    document.body.classList.toggle("palette-open", mobilePaletteOpen);
+    $mobileFab.textContent = mobilePaletteOpen ? "✕" : "☰";
+    const sb = document.querySelector(".sidebar");
+    if (sb) sb.classList.toggle("mobile-open", mobilePaletteOpen);
+  }
+
+  $popBackdrop.addEventListener("click", closeOverlays);
+  $drawerBackdrop.addEventListener("click", closeOverlays);
+  $mobileFab.addEventListener("click", () => setMobilePalette(!mobilePaletteOpen));
+
+  // Keyboard shortcuts in exam mode
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") { closeOverlays(); return; }
+    if (view !== "exam" || !session) return;
+    if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
+    const key = e.key.toLowerCase();
+    if (store.prefs.layout === "single") {
+      if (key === "arrowright") { moveSingle(1); return; }
+      if (key === "arrowleft") { moveSingle(-1); return; }
+    }
+    const visible = getVisibleIndices();
+    const activeIdx = visible.includes(session.currentIdx) ? session.currentIdx : visible[0];
+    if (activeIdx === undefined) return;
+    const item = session.items[activeIdx];
+    if (key === "f") { toggleFlag(item.id); return; }
+    const idxMap = { a: 0, b: 1, c: 2, d: 3, "1": 0, "2": 1, "3": 2, "4": 3 };
+    if (key in idxMap) {
+      const optOrig = item.optOrder[idxMap[key]];
+      if (typeof optOrig === "number") chooseOption(item.id, optOrig);
+    }
+  });
+
+  function moveSingle(delta) {
+    const visible = getVisibleIndices();
+    if (!visible.length) return;
+    let pos = visible.indexOf(session.currentIdx);
+    if (pos < 0) pos = 0;
+    pos = Math.max(0, Math.min(visible.length - 1, pos + delta));
+    session.currentIdx = visible[pos];
+    persistSession();
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function getVisibleIndices() {
+    if (!session) return [];
+    const indices = [];
+    session.items.forEach((it, idx) => {
+      if (filterMode === "flagged" && !session.flags[it.id]) return;
+      if (filterMode === "wrong") {
+        const q = Q_MAP[it.id].q;
+        const ans = session.answers[it.id];
+        const eff = getEffectiveAnswer(q);
+        const canJudge = session.submitted || (store.prefs.grading === "instant" && typeof ans === "number");
+        if (!canJudge || ans === eff) return;
+      }
+      indices.push(idx);
+    });
+    return indices;
+  }
+
+  // ---------- Render Topbar ----------
+  function renderTopbar() {
+    const themeIcon = store.theme === "dark" ? "☀️" : "🌙";
+    if (view === "home") {
+      const wrongCount = store.wrongIds.length;
+      $topbar.innerHTML = `
+        <div class="topbar-inner">
+          <button class="brand-btn" id="btnBrand">
+            <div class="logo-badge">∿</div>
+            <div class="brand-text">
+              <span class="brand-title">Đo Lường &amp; Cảm Biến HCMUTE</span>
+              <span class="brand-sub">${DATA.meta.code} · ${DATA.meta.totalTopics} Chuyên đề (${DATA.meta.totalQuestions} câu)</span>
+            </div>
+          </button>
+          <div class="top-actions">
+            ${wrongCount > 0 ? `<button class="btn btn-sm btn-danger-soft" id="btnWrongTop">✘ Ôn câu sai (${wrongCount})</button>` : ""}
+            <button class="btn btn-sm" id="btnFormulaTop">📐 <span class="hide-sm">Công thức</span></button>
+            <button class="btn btn-sm" id="btnTheme" title="Đổi giao diện Sáng / Tối">${themeIcon} <span class="hide-sm">${store.theme === "dark" ? "Sáng" : "Tối"}</span></button>
+          </div>
+        </div>
+      `;
+      document.getElementById("btnBrand").onclick = goHome;
+      document.getElementById("btnFormulaTop").onclick = () => openDrawer("formulas");
+      document.getElementById("btnTheme").onclick = toggleTheme;
+      const bw = document.getElementById("btnWrongTop");
+      if (bw) bw.onclick = startWrongReview;
+    } else {
+      const answered = Object.keys(session.answers).length;
+      const total = session.items.length;
+      const locked = session.lockFormulas && !session.submitted;
+      $topbar.innerHTML = `
+        <div class="topbar-inner">
+          <div class="exam-top-left">
+            <button class="btn btn-sm btn-icon" id="btnBack" title="Về trang chủ">←</button>
+            <span class="exam-top-title" title="${escapeHtml(session.title)}">${escapeHtml(session.title)}</span>
+            <span class="pill">${answered}/${total}</span>
+          </div>
+          <div class="top-actions">
+            <button class="btn btn-sm ${locked ? "btn-locked" : ""}" id="btnFormulaExam" title="${locked ? "Đang khóa trong chế độ thi nghiêm túc không tài liệu" : "Mở bảng công thức nhanh"}">
+              ${locked ? "🔒" : "📐"} <span class="hide-sm">${locked ? "Khóa TL" : "Công thức"}</span>
+            </button>
+            <button class="btn btn-sm" id="btnSettings">⚙ <span class="hide-sm">Tùy chỉnh</span></button>
+            ${session.submitted
+              ? `<button class="btn btn-sm btn-primary" id="btnRestartTop">↻ <span class="hide-sm">Làm lại</span></button>`
+              : `<button class="btn btn-sm btn-primary" id="btnSubmitTop">✔ <span class="hide-sm">Gửi bài</span></button>`}
+            <button class="btn btn-sm btn-icon" id="btnTheme" title="Đổi giao diện">${themeIcon}</button>
+          </div>
+        </div>
+      `;
+      document.getElementById("btnBack").onclick = goHome;
+      document.getElementById("btnFormulaExam").onclick = () => openDrawer("formulas");
+      document.getElementById("btnSettings").onclick = togglePopover;
+      document.getElementById("btnTheme").onclick = toggleTheme;
+      const bs = document.getElementById("btnSubmitTop");
+      if (bs) bs.onclick = () => submitExam(false);
+      const br = document.getElementById("btnRestartTop");
+      if (br) br.onclick = restartCurrent;
+    }
+  }
+
+  // ---------- Render Home Dashboard ----------
+  function renderHome() {
+    const doneTopics = DATA.topics.filter(t => (store.stats[t.id]?.attempts || 0) > 0);
+    const avgPct = doneTopics.length
+      ? Math.round(doneTopics.reduce((s, t) => s + (store.stats[t.id].bestPct || 0), 0) / doneTopics.length)
+      : 0;
+
+    const b = store.builder;
+    const poolSize = computeAvailablePool(b.mix);
+    const hasRandomResume = !!store.savedSessions["random"];
+    const randomAttempts = store.stats["random"]?.attempts || 0;
+
+    const examTopic = TOPIC_MAP["exam50"];
+    const examSt = store.stats["exam50"];
+    const examResume = !!store.savedSessions["exam50"];
+
+    const gkHienTopic = TOPIC_MAP["gk_c78910"];
+    const gkHienSt = store.stats["gk_c78910"];
+    const gkHienMockSt = store.stats["gk_c78910_mock"];
+    const gkHienResume = !!store.savedSessions["gk_c78910"];
+
+    const dlTopics = DATA.topics.filter(t => t.group === "DL");
+    const cbTopics = DATA.topics.filter(t => t.group === "CB");
+
+    const renderTopicCard = (t) => {
+      const st = store.stats[t.id];
+      const inProg = !!store.savedSessions[t.id];
+      const attempts = st?.attempts || 0;
+      return `
+        <article class="exam-card" style="--accent:${t.accent}">
+          <div>
+            <div class="card-top">
+              <h3 class="card-title">${escapeHtml(t.title)}</h3>
+              <span class="card-count">${t.questions.length} câu</span>
+            </div>
+            <div class="card-chips" style="margin-top:10px">
+              <span class="chip">${attempts} lượt</span>
+              ${inProg ? `<span class="chip resume">Đang làm dở</span>` : ""}
+              ${st && attempts > 0
+                ? `<span class="chip best">${st.bestScore}/${st.bestTotal} (${st.bestPct}%)</span>`
+                : (!inProg ? `<span class="chip">Chưa làm</span>` : "")}
+            </div>
+          </div>
+          <div class="card-foot">
+            <button class="btn btn-sm ${inProg ? "btn-primary" : ""}" data-start-topic="${t.id}">
+              ${inProg ? "▶ Tiếp tục làm" : "▶ Bắt đầu"}
+            </button>
+            ${inProg ? `<button class="btn btn-sm" data-fresh-topic="${t.id}" title="Làm lại từ đầu">↻</button>` : ""}
+          </div>
+        </article>
+      `;
+    };
+
+    $app.innerHTML = `
+      <section class="hero">
+        <div class="hero-left">
+          <div class="hero-eyebrow">🎓 HCMUTE · SEME431744 · 100% Trắc nghiệm Không tài liệu</div>
+          <h1>Kho Trắc Nghiệm Đo Lường &amp; Cảm Biến</h1>
+          <p>Trọn bộ 12 chương + Bộ <strong>Thi Giữa Kỳ C7–C10 lọc chuẩn Slide Thầy Hiền</strong> + Đề cuối kỳ 50 câu / 75 phút kiểm chứng Python, SVG mạch cầu &amp; mẹo nhớ phòng thi.</p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-box">
+            <div class="stat-num">${DATA.meta.totalQuestions}</div>
+            <div class="stat-lbl">Câu hỏi</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">${doneTopics.length}/${DATA.meta.totalTopics}</div>
+            <div class="stat-lbl">Đã làm</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">${avgPct}%</div>
+            <div class="stat-lbl">TB cao nhất</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="builder-card">
+        <div class="builder-head">
+          <div class="builder-title">🎲 Đề Thực Chiến Xáo Ngẫu Nhiên</div>
+          <span class="pill">${randomAttempts} lượt</span>
+        </div>
+
+        <div class="builder-row">
+          <div class="ctrl-group">
+            <label class="ctrl-lbl">Số câu (Kho đang chọn: ${poolSize})</label>
+            <div class="seg" id="segCount">
+              ${[15, 20, 30, 40, 50].map(n => `<button data-count="${n}" class="${b.count === n ? "active" : ""}">${n} câu</button>`).join("")}
+            </div>
+          </div>
+          <div class="ctrl-group">
+            <label class="ctrl-lbl">Thời gian làm bài</label>
+            <div class="seg" id="segMin">
+              ${[[0, "Không giới hạn"], [20, "20 phút"], [30, "30 phút"], [45, "45 phút"], [75, "75 phút"]].map(([m, lbl]) =>
+                `<button data-min="${m}" class="${b.minutes === m ? "active" : ""}">${lbl}</button>`
+              ).join("")}
+            </div>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <label class="ctrl-lbl">Chuyên đề trộn</label>
+          <div class="mix-quick">
+            <button class="btn btn-sm" id="btnMixAll">Chọn C1–C12</button>
+            <button class="btn btn-sm" id="btnMixDL">Chỉ Đo lường (C1–6)</button>
+            <button class="btn btn-sm" id="btnMixCB">Chỉ Cảm biến (C7–12)</button>
+            ${gkHienTopic ? `<button class="btn btn-sm btn-amber-soft" id="btnMixGkHien">📌 Chỉ GK C7–10 (Thầy Hiền)</button>` : ""}
+            <button class="btn btn-sm btn-gradient" id="btnOfficialPreset">🎓 Thi thử chuẩn SEME431744 (50c / 75p)</button>
+          </div>
+          <div class="chk-grid" id="mixChecks">
+            ${DATA.topics.map(t => {
+              const checked = b.mix.includes(t.id);
+              return `
+                <label class="chk-pill ${checked ? "checked" : ""}">
+                  <input type="checkbox" data-mix="${t.id}" ${checked ? "checked" : ""} />
+                  ${escapeHtml(t.short)} (${t.questions.length})
+                </label>
+              `;
+            }).join("")}
+          </div>
+        </div>
+
+        <label class="strict-row">
+          <input type="checkbox" id="chkStrict" ${b.strict ? "checked" : ""} />
+          <span><strong>Chế độ thi nghiêm túc không tài liệu</strong> (tự động khóa Ngăn kéo công thức khi đang làm bài)</span>
+        </label>
+
+        <div class="builder-foot">
+          <span class="builder-summary">${Math.min(b.count, poolSize || b.count)} câu · ${b.minutes ? `${b.minutes} phút` : "Không giới hạn"} · ${b.mix.length} chuyên đề ${b.strict ? "· 🔒 Khóa TL" : ""}</span>
+          <div class="builder-actions">
+            ${hasRandomResume ? `<button class="btn" id="btnResumeRandom">▶ Tiếp tục đề dở</button>` : ""}
+            <button class="btn btn-gradient" id="btnStartRandom">🎲 Vào thi ngay</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-head">
+        <h2 class="section-title">Đề Thi Trọng Tâm (Giữa Kỳ &amp; Cuối Kỳ)</h2>
+      </div>
+      <div class="featured-stack">
+        ${gkHienTopic ? `
+        <section class="featured-card" style="--feat-accent:${gkHienTopic.accent}">
+          <div class="featured-info">
+            <span class="pill pill-amber">${escapeHtml(gkHienTopic.badge)}</span>
+            <h3>${escapeHtml(gkHienTopic.title)}</h3>
+            <p>${escapeHtml(gkHienTopic.desc)}</p>
+            <div class="card-chips" style="margin-top:8px">
+              <span class="chip">Ôn full: ${gkHienSt?.attempts || 0} lượt</span>
+              <span class="chip">Thi thử 40c: ${gkHienMockSt?.attempts || 0} lượt</span>
+              ${gkHienResume ? `<span class="chip resume">Đang làm dở</span>` : ""}
+              ${gkHienSt && gkHienSt.attempts > 0 ? `<span class="chip best">Full: ${gkHienSt.bestScore}/${gkHienSt.bestTotal} (${gkHienSt.bestPct}%)</span>` : ""}
+              ${gkHienMockSt && gkHienMockSt.attempts > 0 ? `<span class="chip best">GK 40c: ${gkHienMockSt.bestScore}/${gkHienMockSt.bestTotal} (${gkHienMockSt.bestPct}%)</span>` : ""}
+            </div>
+          </div>
+          <div class="featured-right">
+            ${gkHienResume ? `<button class="btn" data-fresh-topic="gk_c78910">↻ Làm lại</button>` : ""}
+            <button class="btn" data-start-topic="gk_c78910">${gkHienResume ? "▶ Tiếp tục ôn" : `▶ Ôn trọn bộ ${gkHienTopic.questions.length} câu`}</button>
+            <button class="btn btn-amber" id="btnStartGkHienMock">🎯 Thi thử GK 40c / 45p</button>
+          </div>
+        </section>
+        ` : ""}
+
+        <section class="featured-card" style="--feat-accent:${examTopic.accent}">
+          <div class="featured-info">
+            <span class="pill pill-teal">${escapeHtml(examTopic.badge)}</span>
+            <h3>${escapeHtml(examTopic.title)}</h3>
+            <p>${escapeHtml(examTopic.desc)}</p>
+            <div class="card-chips" style="margin-top:8px">
+              <span class="chip">${examSt?.attempts || 0} lượt</span>
+              <span class="chip">🔒 Tự khóa công thức</span>
+              ${examResume ? `<span class="chip resume">Đang làm dở</span>` : ""}
+              ${examSt && examSt.attempts > 0 ? `<span class="chip best">${examSt.bestScore}/${examSt.bestTotal} (${examSt.bestPct}%)</span>` : ""}
+            </div>
+          </div>
+          <div class="featured-right">
+            ${examResume ? `<button class="btn" data-fresh-topic="exam50">↻ Làm lại</button>` : ""}
+            <button class="btn btn-gradient" data-start-topic="exam50">${examResume ? "▶ Tiếp tục đề mẫu" : "▶ Vào thi thử 50 câu"}</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="section-head">
+        <h2 class="section-title">Phần A · Đo Lường Điện (Chương 1 – Chương 6)</h2>
+        <span class="pill pill-accent">${dlTopics.reduce((s, t) => s + t.questions.length, 0)} câu</span>
+      </div>
+      <section class="topic-grid">
+        ${dlTopics.map(renderTopicCard).join("")}
+      </section>
+
+      <div class="section-head">
+        <h2 class="section-title">Phần B · Cảm Biến Đo Lường (Chương 7 – Chương 12)</h2>
+        <span class="pill pill-teal">${cbTopics.reduce((s, t) => s + t.questions.length, 0)} câu</span>
+      </div>
+      <section class="topic-grid">
+        ${cbTopics.map(renderTopicCard).join("")}
+      </section>
+    `;
+
+    // Bind builder events
+    document.querySelectorAll("#segCount button").forEach(btn => {
+      btn.onclick = () => { store.builder.count = Number(btn.dataset.count); saveStore(); renderHome(); };
+    });
+    document.querySelectorAll("#segMin button").forEach(btn => {
+      btn.onclick = () => { store.builder.minutes = Number(btn.dataset.min); saveStore(); renderHome(); };
+    });
+    document.querySelectorAll("#mixChecks input").forEach(inp => {
+      inp.onchange = () => {
+        const id = inp.dataset.mix;
+        const set = new Set(store.builder.mix);
+        if (inp.checked) set.add(id); else set.delete(id);
+        store.builder.mix = Array.from(set);
+        saveStore();
+        renderHome();
+      };
+    });
+    document.getElementById("btnMixAll").onclick = () => {
+      store.builder.mix = DATA.topics.filter(t => t.group !== "EXAM").map(t => t.id);
+      saveStore(); renderHome();
+    };
+    document.getElementById("btnMixDL").onclick = () => {
+      store.builder.mix = DATA.topics.filter(t => t.group === "DL").map(t => t.id);
+      saveStore(); renderHome();
+    };
+    document.getElementById("btnMixCB").onclick = () => {
+      store.builder.mix = DATA.topics.filter(t => t.group === "CB").map(t => t.id);
+      saveStore(); renderHome();
+    };
+    const bGkMix = document.getElementById("btnMixGkHien");
+    if (bGkMix) bGkMix.onclick = () => {
+      store.builder.mix = ["gk_c78910"];
+      store.builder.count = 40;
+      store.builder.minutes = 45;
+      saveStore(); renderHome();
+    };
+    document.getElementById("chkStrict").onchange = (e) => {
+      store.builder.strict = e.target.checked;
+      saveStore(); renderHome();
+    };
+    document.getElementById("btnOfficialPreset").onclick = startOfficialPreset;
+    const bGkMock = document.getElementById("btnStartGkHienMock");
+    if (bGkMock) bGkMock.onclick = startGkHienMock;
+    document.getElementById("btnStartRandom").onclick = startRandomExam;
+    const br = document.getElementById("btnResumeRandom");
+    if (br) br.onclick = resumeRandom;
+
+    document.querySelectorAll("[data-start-topic]").forEach(btn => {
+      btn.onclick = () => startTopic(btn.dataset.startTopic);
+    });
+    document.querySelectorAll("[data-fresh-topic]").forEach(btn => {
+      btn.onclick = () => startFreshTopic(btn.dataset.freshTopic);
+    });
+  }
+
+  // ---------- Render Question Card ----------
+  function renderClusterBox(q, compact = false) {
+    const svgHtml = q.clusterSvg && DATA.svgs[q.clusterSvg]
+      ? `<div class="diagram-wrap">${DATA.svgs[q.clusterSvg]}</div>` : "";
+    return `
+      <div class="cluster-card ${compact ? "compact" : ""}">
+        <div class="cluster-head">🔗 ${escapeHtml(q.clusterTitle || "Bài toán chùm")}</div>
+        <div class="cluster-stem">${q.clusterStem || ""}</div>
+        ${svgHtml}
+      </div>
+    `;
+  }
+
+  function renderQuestionCard(idx, item, showClusterCompact = false) {
+    const q = Q_MAP[item.id].q;
+    const chosen = session.answers[item.id];
+    const eff = getEffectiveAnswer(q);
+    const flagged = !!session.flags[item.id];
+    const revealed = session.submitted || (store.prefs.grading === "instant" && typeof chosen === "number");
+    const partLabel = q.part === "TT" ? "Tính toán" : (q.part === "LT_CB" ? "LT Cảm biến" : "LT Đo lường");
+    const hasErrata = typeof q.origAnswer === "number" || !!q.warnNote;
+
+    const svgHtml = q.svg && DATA.svgs[q.svg]
+      ? `<div class="diagram-wrap">${DATA.svgs[q.svg]}</div>` : "";
+    const stemImgsHtml = q.imgs && q.imgs.length
+      ? q.imgs.map(src => `<img class="stem-img" src="${src}" alt="Hình minh họa" loading="lazy" />`).join("") : "";
+
+    const optsHtml = item.optOrder.map((origIdx, dispIdx) => {
+      const cls = ["opt-item"];
+      if (revealed) {
+        cls.push("locked");
+        if (origIdx === eff) cls.push("correct");
+        else if (origIdx === chosen) cls.push("wrong");
+      } else if (origIdx === chosen) {
+        cls.push("selected");
+      }
+      return `
+        <button class="${cls.join(" ")}" data-choose="${item.id}" data-opt="${origIdx}" ${revealed ? "disabled" : ""}>
+          <span class="opt-badge">${LABELS[dispIdx]}</span>
+          <span class="opt-content">${getOptionText(q.options[origIdx])}</span>
+        </button>
+      `;
+    }).join("");
+
+    let explainHtml = "";
+    if (revealed) {
+      const tip = getTip(q);
+      const isRight = chosen === eff;
+      const body = q.explain || `Đáp án đúng là <strong>${LABELS[item.optOrder.indexOf(eff)].toUpperCase()}</strong>.`;
+      explainHtml = `
+        <div class="explain">
+          <div class="explain-title">${isRight ? "✔ Chính xác!" : (typeof chosen === "number" ? "✘ Chưa đúng" : "○ Chưa chọn")} · Giải thích (Chương ${q.ch || "?"})</div>
+          <div>${body}</div>
+          ${tip ? `<div class="tip-box">💡 Mẹo nhớ không tài liệu: ${escapeHtml(tip)}</div>` : ""}
+          ${q.warnNote ? `<div class="warn-note">⚠ ${escapeHtml(q.warnNote)}</div>` : ""}
+        </div>
+      `;
+    }
+
+    return `
+      ${showClusterCompact && q.clusterId ? renderClusterBox(q, true) : ""}
+      <article class="q-card ${q.clusterId && !showClusterCompact ? "in-cluster" : ""}" id="q-${idx}">
+        <div class="q-head">
+          <div class="q-tags">
+            <span class="q-num">Câu ${idx + 1}</span>
+            <span class="tag">C${q.ch || "?"}</span>
+            <span class="tag ${q.part === "TT" ? "tag-tt" : ""}">${partLabel}</span>
+            ${q.tag ? `<span class="tag tag-tt">${escapeHtml(q.tag)}</span>` : ""}
+            ${hasErrata ? (store.prefs.showOrig ? `<span class="tag tag-orig">Bản đề gốc</span>` : `<span class="tag tag-fixed">Đã hiệu đính</span>`) : ""}
+          </div>
+          <button class="flag-btn ${flagged ? "flagged" : ""}" data-flag="${item.id}">
+            ${flagged ? "⚑ Đã gắn cờ" : "⚐ Gắn cờ"}
+          </button>
+        </div>
+        <div class="q-stem">${q.text}</div>
+        ${svgHtml}
+        ${stemImgsHtml}
+        <div class="opt-list" style="margin-top:12px">${optsHtml}</div>
+        ${explainHtml}
+      </article>
+    `;
+  }
+
+  // ---------- Render Exam Workspace ----------
+  function renderExam() {
+    const visible = getVisibleIndices();
+    const isSingle = store.prefs.layout === "single";
+    const total = session.items.length;
+    const answered = Object.keys(session.answers).length;
+    const flagCount = Object.keys(session.flags).length;
+
+    let wrongCount = 0;
+    const bd = { LT_DL: [0, 0], LT_CB: [0, 0], TT: [0, 0] };
+    let score = 0;
+    session.items.forEach(it => {
+      const q = Q_MAP[it.id].q;
+      const ans = session.answers[it.id];
+      const eff = getEffectiveAnswer(q);
+      const pKey = q.part || "LT_DL";
+      bd[pKey][1] += 1;
+      const canJudge = session.submitted || (store.prefs.grading === "instant" && typeof ans === "number");
+      if (canJudge) {
+        if (ans === eff) { score++; bd[pKey][0]++; }
+        else wrongCount++;
+      }
+    });
+
+    // Main content
+    let mainHtml = "";
+    if (filterMode !== "all") {
+      const label = filterMode === "flagged" ? `⚑ Câu gắn cờ (${visible.length})` : `✘ Câu sai / bỏ trống (${visible.length})`;
+      mainHtml += `
+        <div class="filter-notice">
+          <span>Đang lọc: ${label}</span>
+          <button class="btn btn-sm" id="btnShowAll">Hiện tất cả</button>
+        </div>
+      `;
+    }
+
+    if (!visible.length) {
+      mainHtml += `<div class="q-card" style="text-align:center;color:var(--muted);padding:34px">Không có câu hỏi nào khớp bộ lọc hiện tại.</div>`;
+    } else if (isSingle) {
+      const activeIdx = visible.includes(session.currentIdx) ? session.currentIdx : visible[0];
+      session.currentIdx = activeIdx;
+      const pos = visible.indexOf(activeIdx);
+      mainHtml += renderQuestionCard(activeIdx, session.items[activeIdx], true);
+      mainHtml += `
+        <div class="single-nav">
+          <button class="btn" id="btnPrev" ${pos === 0 ? "disabled" : ""}>← Câu trước</button>
+          <span class="pill">${pos + 1} / ${visible.length}</span>
+          <button class="btn btn-primary" id="btnNext" ${pos >= visible.length - 1 ? "disabled" : ""}>Câu tiếp →</button>
+        </div>
+      `;
+    } else {
+      let lastCluster = null;
+      visible.forEach(idx => {
+        const it = session.items[idx];
+        const q = Q_MAP[it.id].q;
+        if (q.clusterId && q.clusterId !== lastCluster) {
+          mainHtml += renderClusterBox(q, false);
+          lastCluster = q.clusterId;
+        } else if (!q.clusterId) {
+          lastCluster = null;
+        }
+        mainHtml += renderQuestionCard(idx, it, false);
+      });
+    }
+
+    if (!session.submitted) {
+      mainHtml += `
+        <div class="submit-bar">
+          <button class="btn btn-gradient" id="btnSubmitBottom">✔ Gửi bài &amp; Xem đáp án (${answered}/${total})</button>
+        </div>
+      `;
+    }
+
+    // Score banner (when submitted)
+    let scoreBannerHtml = "";
+    if (session.submitted) {
+      const point10 = total ? ((score / total) * 10).toFixed(2) : "0.00";
+      const pct = total ? Math.round((score / total) * 100) : 0;
+      const parts = [
+        ["LT Đo lường (C1–6)", bd.LT_DL],
+        ["LT Cảm biến (C7–12)", bd.LT_CB],
+        ["Tính toán / Chùm", bd.TT],
+      ].filter(([, [, tot]]) => tot > 0);
+      scoreBannerHtml = `
+        <div class="score-banner">
+          <div class="score-main">${score} / ${total} (${point10} đ)</div>
+          <div class="score-sub">Tỉ lệ đúng: ${pct}%</div>
+          <div class="breakdown">
+            ${parts.map(([lbl, [ok, tot]]) => `
+              <div class="bd-row">
+                <div class="bd-top"><span>${lbl}</span><span>${ok}/${tot}</span></div>
+                <div class="bd-bar"><div class="bd-fill" style="width:${Math.round((ok / tot) * 100)}%"></div></div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    // Sidebar palette
+    const dotsHtml = session.items.map((it, idx) => {
+      const q = Q_MAP[it.id].q;
+      const ans = session.answers[it.id];
+      const eff = getEffectiveAnswer(q);
+      const cls = ["nav-dot"];
+      if (isSingle && idx === session.currentIdx) cls.push("current");
+      if (session.flags[it.id]) cls.push("flagged");
+      const canJudge = session.submitted || (store.prefs.grading === "instant" && typeof ans === "number");
+      if (canJudge) cls.push(ans === eff ? "ok" : "bad");
+      else if (typeof ans === "number") cls.push("done");
+      return `<button class="${cls.join(" ")}" data-jump="${idx}">${idx + 1}</button>`;
+    }).join("");
+
+    $app.innerHTML = `
+      <div class="exam-layout">
+        <div class="exam-main">${mainHtml}</div>
+        <aside class="sidebar ${mobilePaletteOpen ? "mobile-open" : ""}">
+          ${session.timeLimitSec && !session.submitted ? `
+            <div class="sidebar-timer" id="sidebarTimer">
+              <div class="timer-lbl">⏳ Thời gian còn lại</div>
+              <div class="timer-val" id="sidebarTimerVal">${fmtTime(session.remainingSec)}</div>
+            </div>
+          ` : ""}
+          ${scoreBannerHtml}
+          <h3 class="pal-title">Bảng câu hỏi (${total})</h3>
+          <div class="pal-filters">
+            <button class="pal-filter ${filterMode === "all" ? "active" : ""}" data-filter="all">Tất cả</button>
+            <button class="pal-filter ${filterMode === "flagged" ? "active" : ""}" data-filter="flagged">⚑ ${flagCount}</button>
+            ${(session.submitted || wrongCount > 0) ? `<button class="pal-filter ${filterMode === "wrong" ? "active" : ""}" data-filter="wrong">✘ ${wrongCount}</button>` : ""}
+          </div>
+          <div class="nav-grid">${dotsHtml}</div>
+          <div class="pal-legend">🟦 Đã chọn · 🟩 Đúng · 🟥 Sai · 🟡 Cờ</div>
+          ${session.submitted ? `
+            <div style="display:flex;flex-direction:column;gap:7px;margin-top:12px">
+              <button class="btn btn-sm btn-primary" id="btnRestartSide">↻ Làm lại đề này</button>
+              <button class="btn btn-sm" id="btnHomeSide">← Về trang chủ</button>
+            </div>
+          ` : ""}
+        </aside>
+      </div>
+    `;
+
+    // Show mobile FAB
+    $mobileFab.classList.remove("hidden");
+    updateTimerUI();
+
+    // Bind events
+    document.querySelectorAll("[data-choose]").forEach(btn => {
+      btn.onclick = () => chooseOption(btn.dataset.choose, Number(btn.dataset.opt));
+    });
+    document.querySelectorAll("[data-flag]").forEach(btn => {
+      btn.onclick = () => toggleFlag(btn.dataset.flag);
+    });
+    document.querySelectorAll("[data-filter]").forEach(btn => {
+      btn.onclick = () => {
+        filterMode = btn.dataset.filter;
+        const vis = getVisibleIndices();
+        if (vis.length && !vis.includes(session.currentIdx)) session.currentIdx = vis[0];
+        render();
+      };
+    });
+    document.querySelectorAll("[data-jump]").forEach(btn => {
+      btn.onclick = () => {
+        const idx = Number(btn.dataset.jump);
+        setMobilePalette(false);
+        if (isSingle) {
+          filterMode = "all";
+          session.currentIdx = idx;
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          if (filterMode !== "all") { filterMode = "all"; render(); }
+          const el = document.getElementById(`q-${idx}`);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      };
+    });
+    const bsa = document.getElementById("btnShowAll");
+    if (bsa) bsa.onclick = () => { filterMode = "all"; render(); };
+    const bp = document.getElementById("btnPrev");
+    if (bp) bp.onclick = () => moveSingle(-1);
+    const bn = document.getElementById("btnNext");
+    if (bn) bn.onclick = () => moveSingle(1);
+    const bsb = document.getElementById("btnSubmitBottom");
+    if (bsb) bsb.onclick = () => submitExam(false);
+    const brs = document.getElementById("btnRestartSide");
+    if (brs) brs.onclick = restartCurrent;
+    const bhs = document.getElementById("btnHomeSide");
+    if (bhs) bhs.onclick = goHome;
+  }
+
+  // ---------- Render Settings Popover ----------
+  function renderPopover() {
+    const p = store.prefs;
+    $popover.innerHTML = `
+      <div class="pop-sec">
+        <div class="pop-lbl">Chế độ chấm điểm</div>
+        <div class="pop-seg seg">
+          <button data-g="submit" class="${p.grading === "submit" ? "active" : ""}">📝 Gửi mới chấm</button>
+          <button data-g="instant" class="${p.grading === "instant" ? "active" : ""}">⚡ Xem ngay</button>
+        </div>
+      </div>
+      <div class="pop-sec">
+        <div class="pop-lbl">Kiểu hiển thị</div>
+        <div class="pop-seg seg">
+          <button data-l="list" class="${p.layout === "list" ? "active" : ""}">☰ Danh sách</button>
+          <button data-l="single" class="${p.layout === "single" ? "active" : ""}">▤ Từng câu</button>
+        </div>
+      </div>
+      <div class="pop-sec">
+        <div class="pop-lbl">Tùy chọn câu hỏi</div>
+        <label class="pop-chk"><input type="checkbox" id="popShuffleQ" ${p.shuffleQ ? "checked" : ""} /> Trộn câu hỏi (giữ liền chùm)</label>
+        <label class="pop-chk"><input type="checkbox" id="popShuffleO" ${p.shuffleO ? "checked" : ""} /> Trộn thứ tự đáp án A–D</label>
+        <label class="pop-chk"><input type="checkbox" id="popShowOrig" ${p.showOrig ? "checked" : ""} /> Xem bản đề gốc (chưa hiệu đính)</label>
+        <label class="pop-chk"><input type="checkbox" id="popLockF" ${session.lockFormulas ? "checked" : ""} /> Khóa Ngăn kéo công thức</label>
+      </div>
+      <div class="pop-sec">
+        <div class="kbd-hint">Phím tắt: <kbd>A–D</kbd> / <kbd>1–4</kbd> chọn · <kbd>←</kbd><kbd>→</kbd> chuyển câu · <kbd>F</kbd> gắn cờ</div>
+      </div>
+      <div class="pop-sec">
+        <button class="btn btn-sm btn-danger-soft" style="width:100%" id="popRestart">↻ Làm lại đề này</button>
+      </div>
+    `;
+    $popover.querySelectorAll("[data-g]").forEach(btn => {
+      btn.onclick = () => { store.prefs.grading = btn.dataset.g; saveStore(); renderPopover(); render(); };
+    });
+    $popover.querySelectorAll("[data-l]").forEach(btn => {
+      btn.onclick = () => { store.prefs.layout = btn.dataset.l; saveStore(); renderPopover(); render(); };
+    });
+    document.getElementById("popShuffleQ").onchange = (e) => {
+      store.prefs.shuffleQ = e.target.checked; saveStore();
+      if (session && !session.submitted) {
+        const qs = session.items.map(it => Q_MAP[it.id].q);
+        session.items = buildOrderedItems(qs, store.prefs.shuffleQ, store.prefs.shuffleO);
+        persistSession();
+        render();
+      }
+    };
+    document.getElementById("popShuffleO").onchange = (e) => {
+      store.prefs.shuffleO = e.target.checked; saveStore();
+      if (session && !session.submitted) {
+        session.items.forEach(it => { it.optOrder = store.prefs.shuffleO ? shuffleArr([0, 1, 2, 3]) : [0, 1, 2, 3]; });
+        persistSession();
+        render();
+      }
+    };
+    document.getElementById("popShowOrig").onchange = (e) => {
+      store.prefs.showOrig = e.target.checked; saveStore(); render();
+    };
+    document.getElementById("popLockF").onchange = (e) => {
+      if (session) { session.lockFormulas = e.target.checked; persistSession(); renderTopbar(); }
+    };
+    document.getElementById("popRestart").onclick = () => { closeOverlays(); restartCurrent(); };
+  }
+
+  // ---------- Render Formula & Traps Drawer ----------
+  function renderDrawer() {
+    const locked = view === "exam" && session && session.lockFormulas && !session.submitted;
+    let bodyHtml = "";
+    if (locked) {
+      bodyHtml = `
+        <div style="text-align:center;padding:42px 16px">
+          <div style="font-size:44px;margin-bottom:10px">🔒</div>
+          <h3 style="font-family:var(--font-heading);margin:0 0 8px">Đang ở chế độ thi không tài liệu</h3>
+          <p style="color:var(--muted);font-size:13.5px;margin:0 0 18px">
+            Đề thi cuối kỳ SEME431744 không được sử dụng tài liệu giấy. Ngăn kéo công thức sẽ tự mở khóa ngay sau khi bạn nộp bài!
+          </p>
+          <button class="btn btn-sm" id="btnUnlockDrawer">Mở tạm để ôn tập</button>
+        </div>
+      `;
+    } else if (drawerTab === "formulas") {
+      bodyHtml = DATA.formulas.map(sec => `
+        <div class="f-cat">
+          <h4>${escapeHtml(sec.cat)}</h4>
+          ${sec.items.map(([name, eq, note]) => `
+            <div class="f-item">
+              <div class="f-name">${escapeHtml(name)}</div>
+              <div class="f-eq">${eq}</div>
+              <div class="f-note">💡 ${note}</div>
+            </div>
+          `).join("")}
+        </div>
+      `).join("");
+    } else {
+      bodyHtml = DATA.traps.map((tr, i) => `
+        <div class="trap-item">
+          <span>${i + 1}.</span>
+          <span>${escapeHtml(tr)}</span>
+        </div>
+      `).join("");
+    }
+
+    $drawer.innerHTML = `
+      <div class="drawer-head">
+        <h2>📐 Tra cứu nhanh ĐLCB</h2>
+        <button class="btn btn-sm btn-icon" id="btnCloseDrawer" aria-label="Đóng">✕</button>
+      </div>
+      ${locked ? "" : `
+        <div class="drawer-tabs seg">
+          <button class="${drawerTab === "formulas" ? "active" : ""}" id="tabFormulas">Công thức C1–12</button>
+          <button class="${drawerTab === "traps" ? "active" : ""}" id="tabTraps">⚠ 10 Bẫy mất điểm</button>
+        </div>
+      `}
+      <div class="drawer-body">${bodyHtml}</div>
+    `;
+    document.getElementById("btnCloseDrawer").onclick = closeOverlays;
+    const u = document.getElementById("btnUnlockDrawer");
+    if (u) u.onclick = () => { session.lockFormulas = false; persistSession(); renderTopbar(); renderDrawer(); };
+    const tf = document.getElementById("tabFormulas");
+    if (tf) tf.onclick = () => { drawerTab = "formulas"; renderDrawer(); };
+    const tt = document.getElementById("tabTraps");
+    if (tt) tt.onclick = () => { drawerTab = "traps"; renderDrawer(); };
+  }
+
+  // ---------- Main Render ----------
+  function render() {
+    renderTopbar();
+    if (view === "home") renderHome();
+    else renderExam();
+    notifyHub();
+  }
+
+  render();
+})();

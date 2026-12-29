@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 668 512" width="668" height="512">
+<desc>wmf2svg</desc>
+<line x1="316.091614" y1="143.882965" x2="329.653320" y2="132.717438" 
+	style="stroke-width:0.427630; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<line x1="329.653320" y1="132.717438" x2="361.992706" y2="210.368561" 
+	style="stroke-width:0.427630; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<line x1="361.992706" y1="210.368561" x2="397.461731" y2="4.821475" 
+	style="stroke-width:0.427630; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<line x1="397.461731" y1="4.821475" x2="465.965637" y2="4.821475" 
+	style="stroke-width:0.427630; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<polygon points="315.048401,141.345337 
+	333.478394,126.627151 362.340454,190.067612 395.027588,0.253762 465.965637,0.253762 
+	465.965637,9.896711 399.895874,9.896711 365.470062,210.368561 358.863098,210.368561 
+	326.175964,138.807724 317.134827,146.928101 "
+	style="fill-opacity:0.5; fill-rule:evenodd; fill:black; stroke:none" />
+<line x1="212.814163" y1="266.196167" x2="476.397705" y2="266.196167" 
+	style="stroke-width:8.124963; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke:black" />
+<text x="0" y="0" style="font-family:Times; font-style:normal; font-weight:normal; font-size:194.889084; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 399.200409 192.097702)"
+	>3</text>
+<text x="0" y="0" style="font-family:Times; font-style:normal; font-weight:normal; font-size:194.889084; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 223.593964 467.175537)"
+	>2</text>
+<text x="0" y="0" style="font-family:Times; font-style:italic; font-weight:normal; font-size:194.889084; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 225.332642 192.097702)"
+	>R</text>
+<text x="0" y="0" style="font-family:Times; font-style:italic; font-weight:normal; font-size:194.889084; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 0.000000 314.918427)"
+	>L</text>
+<text x="0" y="0" style="font-family:Times; font-style:italic; font-weight:normal; font-size:194.889084; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 400.939087 467.175537)"
+	>f</text>
+<text x="0" y="0" style="font-family:'DejaVu Serif','Cambria Math','Times New Roman',serif; font-style:normal; font-weight:normal; font-size:194.889084; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 284.099945 467.175537)"
+	>π</text>
+<text x="0" y="0" style="font-family:'DejaVu Serif','Cambria Math','Times New Roman',serif; font-style:normal; font-weight:normal; font-size:194.889084; fill:black" transform="matrix(1.000000 -0.000000 0.000000 1.000000 106.407082 314.918427)"
+	>=</text>
+</svg>
