@@ -3,9 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" id="metaThemeColor" content="#1e3a8a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Ôn Thi UTE" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <title>Kho Trắc Nghiệm HCMUTE — Máy Điện · Đo Lường CB · Mạch Điện Tử 1</title>
-  <meta name="description" content="Cổng ôn thi trắc nghiệm HCMUTE gộp 3 môn trên 1 link duy nhất: Máy Điện (185 câu), Đo Lường & Cảm Biến SEME431744 (702 câu + GK Thầy Hiền), Mạch Điện Tử 1 ELEC230262 (9 đề CK thật + 111 câu Cô Ngà)." />
+  <meta name="description" content="Cổng ôn thi trắc nghiệm HCMUTE gộp 3 môn trên 1 link duy nhất: Máy Điện (185 câu), Đo Lường & Cảm Biến SEME431744 (843 câu + GK Thầy Hiền), Mạch Điện Tử 1 ELEC230262 (9 đề CK thật + 111 câu Cô Ngà)." />
+  <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet" />
@@ -207,19 +214,19 @@
       id="frame-may-dien"
       class="subject-frame"
       title="Kho Trắc Nghiệm Máy Điện HCMUTE"
-      data-src="may-dien/index.html?v=20261230b"
+      data-src="may-dien/index.html?v=20261230c"
     ></iframe>
     <iframe
       id="frame-dlcb"
       class="subject-frame"
       title="Kho Trắc Nghiệm Đo Lường & Cảm Biến HCMUTE"
-      data-src="dlcb/index.html?v=20261229d"
+      data-src="dlcb/index.html?v=20261230c"
     ></iframe>
     <iframe
       id="frame-mdt1"
       class="subject-frame"
       title="Kho Trắc Nghiệm Mạch Điện Tử 1 HCMUTE"
-      data-src="mdt1/index.html?v=20261229d"
+      data-src="mdt1/index.html?v=20261230c"
     ></iframe>
   </div>
 
@@ -306,6 +313,8 @@
         if (theme !== "dark" && theme !== "light") return;
         currentTheme = theme;
         document.documentElement.setAttribute("data-theme", theme);
+        const mtc = document.getElementById("metaThemeColor");
+        if (mtc) mtc.setAttribute("content", theme === "dark" ? "#0b1120" : "#1e3a8a");
         if (broadcast) {
           Object.values(SUBJECTS).forEach(s => {
             if (s.frame.src && s.frame.contentWindow) {

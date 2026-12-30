@@ -280,6 +280,7 @@
 
   /* Exam Workspace Layout */
   .exam-layout { display: grid; grid-template-columns: 1fr 275px; gap: 18px; align-items: start; }
+  .exam-layout > *, .q-card { min-width: 0; max-width: 100%; }
   @media (max-width: 920px) {
     .exam-layout { grid-template-columns: 1fr; }
     .sidebar { display: none; }
@@ -615,9 +616,105 @@
     background: var(--flag); color: #fff; font-family: var(--font-heading);
     font-size: 11.5px; font-weight: 800; display: grid; place-items: center; margin-top: 1px;
   }
+
+  /* ---------- Font Scale, 48px Tap Targets & Pre-answer Hint ---------- */
+  :root { --q-scale: 1; }
+  html[data-font="sm"] { --q-scale: 0.92; }
+  html[data-font="md"] { --q-scale: 1; }
+  html[data-font="lg"] { --q-scale: 1.12; }
+  .q-text { font-size: calc(15.5px * var(--q-scale)); }
+  .opt-item { font-size: calc(14.5px * var(--q-scale)); min-height: 48px; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  .tf-row { font-size: calc(14.5px * var(--q-scale)); min-height: 48px; }
+  .tf-btn { min-height: 36px; touch-action: manipulation; }
+  .explain { font-size: calc(14px * var(--q-scale)); }
+  .btn, .study-tab, .study-ch-chip, .flag-btn, .hint-btn { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+  .hint-btn {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);
+    border-radius: 8px; padding: 3px 9px; font-size: 12px; font-weight: 600; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 4px; font-family: var(--font-ui);
+  }
+  .hint-btn:hover { border-color: #0f766e; color: #0f766e; }
+  .hint-btn.active { background: rgba(15, 118, 110, 0.12); border-color: #0f766e; color: #0f766e; }
+  [data-theme="dark"] .hint-btn.active { background: rgba(45, 212, 191, 0.16); border-color: #2dd4bf; color: #5eead4; }
+  .hint-box {
+    margin: 0 0 11px; padding: 9px 12px; border-radius: 10px;
+    background: rgba(14, 165, 233, 0.1); border-left: 3.5px solid #0284c7;
+    color: var(--text); font-size: calc(13.5px * var(--q-scale)); line-height: 1.5;
+  }
+  [data-theme="dark"] .hint-box {
+    background: rgba(56, 189, 248, 0.14); border-left-color: #38bdf8;
+  }
+
+  /* ---------- Thumb-Zone Mobile Exam Bottom Bar ---------- */
+  .mobile-exam-bar { display: none; }
+  .drawer-handle { display: none; }
+  .builder-toggle-btn { display: none; }
+  .pop-seg-3 { grid-template-columns: repeat(3, 1fr); }
+
+  @media (max-width: 920px) {
+    .mobile-fab { display: none !important; }
+    .mobile-timer-badge { bottom: calc(74px + env(safe-area-inset-bottom, 0px)); }
+    body.in-exam .container { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+    .sidebar.mobile-open {
+      inset: auto 0 0 0; max-height: 76dvh; border-radius: 20px 20px 0 0;
+      padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 125;
+    }
+    .mobile-exam-bar.show {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 110;
+      background: var(--surface); border-top: 1px solid var(--border);
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.14);
+    }
+    [data-theme="dark"] .mobile-exam-bar.show { box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.5); }
+    .mbar-btn {
+      flex: 1; min-height: 44px; border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--text); border-radius: 11px; padding: 6px 8px;
+      font-family: var(--font-heading); font-size: 12.5px; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      cursor: pointer; touch-action: manipulation; white-space: nowrap;
+    }
+    .mbar-btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    [data-theme="dark"] .mbar-btn.primary { color: #0b1120; }
+    .mbar-btn.hint-on { background: rgba(15,118,110,.14); border-color: #0f766e; color: #0f766e; }
+    [data-theme="dark"] .mbar-btn.hint-on { color: #5eead4; border-color: #2dd4bf; }
+    .mbar-btn:disabled { opacity: .4; cursor: not-allowed; }
+  }
+
   @media (max-width: 680px) {
     .hide-sm { display: none !important; }
     .topic-grid { grid-template-columns: 1fr; }
+    .container { margin: 12px auto; padding: 0 11px 70px; }
+    .hero { padding: 14px 14px; gap: 10px; border-radius: 14px; margin-bottom: 12px; }
+    .hero h1 { font-size: 17.5px; }
+    .hero-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; width: 100%; }
+    .stat-box { padding: 7px 4px; min-width: 0; border-radius: 10px; }
+    .stat-num { font-size: 15.5px; }
+    .stat-lbl { font-size: 10.5px; }
+    .study-banner, .builder-card { padding: 14px 14px; border-radius: 14px; margin-bottom: 12px; }
+    .study-banner-title, .builder-title { font-size: 15.5px; }
+    .study-banner-desc { font-size: 12.5px; margin-bottom: 10px; }
+    .study-ch-chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .study-ch-chips::-webkit-scrollbar { display: none; }
+    .study-ch-chip { white-space: nowrap; flex-shrink: 0; }
+    .builder-toggle-btn { display: inline-flex; }
+    .builder-card.mobile-collapsed .builder-body { display: none; }
+    .builder-card.mobile-collapsed .builder-foot { border-top: none; padding-top: 8px; }
+    .grid-exams { grid-template-columns: 1fr; gap: 11px; }
+    .q-card, .sq-card { padding: 14px 13px; border-radius: 12px; }
+    .single-nav { display: none; }
+    /* Bottom Sheet SCB Drawer on Mobile */
+    .formula-drawer {
+      top: auto; left: 0; right: 0; bottom: 0; width: 100%;
+      max-height: 86dvh; border-left: none; border-top: 1px solid var(--border);
+      border-radius: 20px 20px 0 0;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .drawer-handle {
+      display: block; width: 42px; height: 4px; border-radius: 999px;
+      background: var(--border); margin: 8px auto 0; flex-shrink: 0;
+    }
   }
 </style>
 </head>
@@ -637,15 +734,16 @@
 
 <div class="container" id="app"></div>
 <div class="mobile-timer-badge" id="mobile-timer-badge"></div>
+<div class="mobile-exam-bar" id="mobile-exam-bar"></div>
 <button class="mobile-fab" id="mobile-fab" onclick="toggleMobileSidebar()" title="Bảng câu hỏi">☰</button>
 
 <!-- SCB Formula, Forms & Traps Drawer -->
 <div class="drawer-backdrop" id="drawer-backdrop" onclick="closeScbDrawer()"></div>
 <aside class="formula-drawer" id="scb-drawer" role="dialog" aria-label="Công thức, Form giải & Bẫy Siêu Chiến Binh"></aside>
 
-<script src="data.js?v=20261230a"></script>
-<script src="normalize.js?v=20261230a"></script>
-<script src="study-data.js?v=20261230a"></script>
+<script src="data.js?v=20261230c"></script>
+<script src="normalize.js?v=20261230c"></script>
+<script src="study-data.js?v=20261230c"></script>
 <script>
 const STORAGE_KEY = "maydien_hcmute_hub_v1";
 const MIX_EXAM_ID = "mix_random";
@@ -660,6 +758,7 @@ function saveStore(s) {
 
 let store = loadStore();
 if (!store.theme) store.theme = "light";
+if (!store.fontScale) store.fontScale = "md";
 if (!store.best) store.best = {};
 if (!store.attempts) store.attempts = {};
 if (!store.drafts) store.drafts = {};
@@ -671,6 +770,9 @@ if (!store.mixCfg) {
 let session = null;
 let timerHandle = null;
 let settingsOpen = false;
+let mixExpandedMobile = false;
+let examHintsOpen = {};
+let studyHintsOpen = {};
 let currentPage = "home"; // "home" | "exam" | "study"
 let studyState = {
   chapter: "all",       // "all" | "real" | chapterId ("mdmc"|"mba"|"dqac"|"kdb"|"db")
@@ -738,6 +840,28 @@ function toggleTheme() {
   saveStore(store);
   applyTheme();
   notifyHub(currentPage === "home" ? "home" : "exam");
+}
+function applyFontScale() {
+  document.documentElement.setAttribute("data-font", store.fontScale || "md");
+}
+function setFontScale(sz) {
+  store.fontScale = sz;
+  saveStore(store);
+  applyFontScale();
+  if (currentPage === "exam") renderExam();
+  else if (currentPage === "study") renderStudy();
+}
+function toggleMixExpandMobile() {
+  mixExpandedMobile = !mixExpandedMobile;
+  renderHome();
+}
+function toggleExamHint(qId) {
+  examHintsOpen[qId] = !examHintsOpen[qId];
+  renderExam();
+}
+function toggleStudyHint(key) {
+  studyHintsOpen[key] = !studyHintsOpen[key];
+  renderStudyList();
 }
 
 function stopTimer() { if (timerHandle) { clearInterval(timerHandle); timerHandle = null; } }
@@ -972,8 +1096,12 @@ function goHome() {
   closeScbDrawer();
   persistDraft();
   session = null;
+  examHintsOpen = {};
   currentPage = "home";
+  document.body.classList.remove("in-exam");
   document.getElementById("mobile-fab").style.display = "none";
+  const mbar = document.getElementById("mobile-exam-bar");
+  if (mbar) { mbar.className = "mobile-exam-bar"; mbar.innerHTML = ""; }
   const mob = document.getElementById("mobile-timer-badge");
   if (mob) { mob.className = "mobile-timer-badge"; mob.textContent = ""; }
   renderHome();
@@ -1114,29 +1242,32 @@ function renderHome() {
         </div>
       </section>
 
-      <section class="builder-card">
+      <section class="builder-card ${mixExpandedMobile ? "" : "mobile-collapsed"}">
         <div class="builder-head" style="align-items:center;">
           <h2 class="builder-title" style="margin:0;">🎲 Đề Thực Chiến Xáo Ngẫu Nhiên</h2>
           <div class="exam-meta">
             <span class="chip">${mixAtt} lượt</span>
             ${mixBest ? `<span class="chip best">${mixBest.score}/${mixBest.total} (${mixBest.pct}%)</span>` : ""}
+            <button class="btn btn-sm builder-toggle-btn" onclick="toggleMixExpandMobile()">${mixExpandedMobile ? "Thu gọn ▴" : "Tùy chỉnh ▾"}</button>
           </div>
         </div>
 
-        <div class="builder-grid">
-          <div class="builder-box">
-            <div class="builder-label">Số câu (kho ${poolSize})</div>
-            <div class="seg">${countBtns}</div>
+        <div class="builder-body">
+          <div class="builder-grid">
+            <div class="builder-box">
+              <div class="builder-label">Số câu (kho ${poolSize})</div>
+              <div class="seg">${countBtns}</div>
+            </div>
+            <div class="builder-box">
+              <div class="builder-label">Thời gian</div>
+              <div class="seg">${timeBtns}</div>
+            </div>
           </div>
-          <div class="builder-box">
-            <div class="builder-label">Thời gian</div>
-            <div class="seg">${timeBtns}</div>
-          </div>
-        </div>
 
-        <div class="builder-box" style="margin-bottom:14px;">
-          <div class="builder-label">Chuyên đề trộn</div>
-          <div class="chk-grid">${topicChecks}</div>
+          <div class="builder-box" style="margin-bottom:14px;">
+            <div class="builder-label">Chuyên đề trộn</div>
+            <div class="chk-grid">${topicChecks}</div>
+          </div>
         </div>
 
         <div class="builder-foot">
@@ -1305,6 +1436,8 @@ function renderQuestionCard(q, displayNum, totalCount) {
   const typeTag = q.type === "tf" ? "Chọn Đúng / Sai" : "Chọn 1 đáp án";
   const meta = getQuestionMeta(session.examId, q);
   const topic = meta ? getTopicById(meta.topicId) : null;
+  const hintText = (meta && meta.hint) || (topic && topic.essence) || "";
+  const hintOpen = !!examHintsOpen[q.id];
 
   let body = `
     <div class="q-head">
@@ -1314,10 +1447,12 @@ function renderQuestionCard(q, displayNum, totalCount) {
         ${q.rebuilt ? `<span class="tag rebuilt">Công thức chuẩn HCMUTE</span>` : ""}
         ${q.hasAzotaDiff ? `<span class="tag" style="border-color:var(--primary);color:var(--primary)">${session.rawAzota ? "Bản đề gốc" : "Đã chuẩn hóa"}</span>` : ""}
         <span class="tag">${typeTag}</span>
+        ${(!revealed && hintText) ? `<button class="hint-btn ${hintOpen ? "active" : ""}" onclick="toggleExamHint(${q.id})" title="Xem gợi ý tư duy (không lộ đáp án)">💡 Gợi ý</button>` : ""}
         <button class="flag-btn ${flagged ? "flagged" : ""}" onclick="toggleFlag(${q.id})">${flagged ? "⚑ Đã gắn cờ" : "⚐ Gắn cờ"}</button>
       </div>
     </div>
     <div class="q-text">${q.q}</div>
+    ${(!revealed && hintOpen && hintText) ? `<div class="hint-box">💡 <strong>Gợi ý tư duy:</strong> ${hintText}</div>` : ""}
   `;
 
   if (q.type === "mcq") {
@@ -1402,6 +1537,7 @@ function getVisibleList() {
 function renderExam() {
   currentPage = "exam";
   notifyHub("exam");
+  document.body.classList.add("in-exam");
   document.getElementById("mobile-fab").style.display = "";
   const qs = getSessionQuestions();
   const byId = Object.fromEntries(qs.map(q => [q.id, resolveQ(session.examId, q)]));
@@ -1454,6 +1590,14 @@ function renderExam() {
           </div>
         </div>
         <div class="pop-sec">
+          <div class="pop-lbl">Cỡ chữ hiển thị</div>
+          <div class="pop-seg pop-seg-3">
+            <button class="${store.fontScale === "sm" ? "active" : ""}" onclick="setFontScale('sm')">A−</button>
+            <button class="${(store.fontScale || "md") === "md" ? "active" : ""}" onclick="setFontScale('md')">A</button>
+            <button class="${store.fontScale === "lg" ? "active" : ""}" onclick="setFontScale('lg')">A+</button>
+          </div>
+        </div>
+        <div class="pop-sec">
           <div class="pop-lbl">Tùy chọn câu hỏi</div>
           ${!session.isMix ? `<label class="pop-row"><span>Trộn câu hỏi</span><input type="checkbox" ${session.shuffleQ ? "checked" : ""} onchange="toggleShuffleQ()"></label>` : ""}
           <label class="pop-row"><span>Trộn đáp án</span><input type="checkbox" ${session.shuffleOpt ? "checked" : ""} onchange="toggleShuffleOpt()"></label>
@@ -1472,6 +1616,35 @@ function renderExam() {
 
   const visible = getVisibleList();
   if (session.curIdx >= visible.length) session.curIdx = Math.max(0, visible.length - 1);
+
+  const mbar = document.getElementById("mobile-exam-bar");
+  if (mbar) {
+    if (session.view === "single" && visible.length > 0) {
+      const curQ = visible[session.curIdx];
+      const curRev = isRevealed(curQ);
+      const curHintOn = !!examHintsOpen[curQ.id];
+      mbar.className = "mobile-exam-bar show";
+      mbar.innerHTML = `
+        <button class="mbar-btn" onclick="stepSingle(-1)" ${session.curIdx <= 0 ? "disabled" : ""}>← Trước</button>
+        <button class="mbar-btn" onclick="toggleMobileSidebar()">☰ ${session.curIdx + 1}/${visible.length}</button>
+        ${!curRev ? `<button class="mbar-btn ${curHintOn ? "hint-on" : ""}" onclick="toggleExamHint(${curQ.id})">💡 Gợi ý</button>` : `<button class="mbar-btn" onclick="openScbDrawer('formulas')">📖 SCB</button>`}
+        ${session.curIdx < visible.length - 1
+          ? `<button class="mbar-btn primary" onclick="stepSingle(1)">Tiếp →</button>`
+          : (!session.submitted
+              ? `<button class="mbar-btn primary" onclick="submitExam(false)">✔ Nộp</button>`
+              : `<button class="mbar-btn primary" onclick="resetExam()">↻ Lại</button>`)}
+      `;
+    } else {
+      mbar.className = "mobile-exam-bar show";
+      mbar.innerHTML = `
+        <button class="mbar-btn" onclick="toggleMobileSidebar()">☰ Câu (${doneCount}/${allOrdered.length})</button>
+        <button class="mbar-btn" onclick="openScbDrawer('formulas')">📖 Công thức SCB</button>
+        ${!session.submitted
+          ? `<button class="mbar-btn primary" onclick="submitExam(false)">✔ Gửi bài</button>`
+          : `<button class="mbar-btn primary" onclick="resetExam()">↻ Làm lại</button>`}
+      `;
+    }
+  }
 
   let mainHtml = "";
   if (visible.length === 0) {
@@ -1575,6 +1748,7 @@ function getStudyUniqueItems() {
         isCalc: !!meta.isCalc,
         inRealExam: !!meta.inRealExam,
         tip: meta.tip || "",
+        hint: meta.hint || "",
         q: resolved,
         searchBlob: (stripTextKey(resolved.q) + " " + stripTextKey(resolved.exp) + " " + stripTextKey(meta.tip || "")).toLowerCase()
       });
@@ -1592,7 +1766,10 @@ function openStudy(chapterId = "all") {
   studyState.chapter = chapterId || "all";
   studyState.filter = "all";
   studyState.search = "";
+  document.body.classList.remove("in-exam");
   document.getElementById("mobile-fab").style.display = "none";
+  const mbar = document.getElementById("mobile-exam-bar");
+  if (mbar) { mbar.className = "mobile-exam-bar"; mbar.innerHTML = ""; }
   const mob = document.getElementById("mobile-timer-badge");
   if (mob) { mob.className = "mobile-timer-badge"; mob.textContent = ""; }
   renderStudy();
@@ -1604,7 +1781,10 @@ function returnToStudy() {
   settingsOpen = false;
   session = null;
   currentPage = "study";
+  document.body.classList.remove("in-exam");
   document.getElementById("mobile-fab").style.display = "none";
+  const mbar = document.getElementById("mobile-exam-bar");
+  if (mbar) { mbar.className = "mobile-exam-bar"; mbar.innerHTML = ""; }
   const mob = document.getElementById("mobile-timer-badge");
   if (mob) { mob.className = "mobile-timer-badge"; mob.textContent = ""; }
   renderStudy();
@@ -1839,6 +2019,8 @@ function renderStudyQuestionCard(it, idxInTopic, topic) {
     optsHtml += `</div>`;
   }
 
+  const sHint = it.hint || (topic && topic.essence) || "";
+  const sHintOn = !!studyHintsOpen[it.key];
   let revealBlock = "";
   if (isRev) {
     revealBlock = `
@@ -1849,9 +2031,10 @@ function renderStudyQuestionCard(it, idxInTopic, topic) {
       </div>`;
   } else {
     revealBlock = `
+      ${sHintOn && sHint ? `<div class="hint-box" style="margin-top:10px;margin-bottom:0;">💡 <strong>Gợi ý tư duy:</strong> ${sHint}</div>` : ""}
       <div class="recall-bar">
+        ${sHint ? `<button class="btn btn-sm ${sHintOn ? "btn-active" : ""}" onclick="toggleStudyHint('${it.key}')">💡 ${sHintOn ? "Ẩn gợi ý" : "Gợi ý"}</button>` : ""}
         <button class="btn btn-sm btn-primary" onclick="studyRevealOne('${it.key}')">👁️ Xem đáp án &amp; bản chất</button>
-        <span style="font-size:12px;color:var(--muted);">Nhẩm đáp án hoặc bấm chọn trực tiếp để kiểm tra</span>
       </div>`;
   }
 
@@ -2040,6 +2223,7 @@ function renderScbDrawer() {
   }
 
   dr.innerHTML = `
+    <div class="drawer-handle" onclick="closeScbDrawer()"></div>
     <div class="drawer-head">
       <h2>📖 Sổ Tay Siêu Chiến Binh (K23)</h2>
       <button class="btn btn-sm" onclick="closeScbDrawer()" aria-label="Đóng">✕ Đóng</button>
@@ -2053,6 +2237,27 @@ function renderScbDrawer() {
   `;
 }
 
+// Horizontal swipe gesture for single-question mode on touch devices
+(() => {
+  let sx = 0, sy = 0, tracking = false;
+  document.addEventListener("touchstart", e => {
+    if (currentPage !== "exam" || !session || session.view !== "single" || drawerState.open) return;
+    if (e.touches.length !== 1 || e.target.closest(".study-tabs, .ds-wrap, .sidebar, .formula-drawer")) return;
+    sx = e.touches[0].clientX;
+    sy = e.touches[0].clientY;
+    tracking = true;
+  }, { passive: true });
+  document.addEventListener("touchend", e => {
+    if (!tracking) return;
+    tracking = false;
+    const dx = e.changedTouches[0].clientX - sx;
+    const dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 58 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+      stepSingle(dx < 0 ? 1 : -1);
+    }
+  }, { passive: true });
+})();
+
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") { closeSettings(); closeScbDrawer(); return; }
   if (currentPage !== "exam" || !session || session.view !== "single") return;
@@ -2061,6 +2266,7 @@ document.addEventListener("keydown", e => {
 });
 
 applyTheme();
+applyFontScale();
 renderHome();
 </script>
 </body>

@@ -59,6 +59,8 @@
   let drawerTab = "formulas"; // "formulas" | "traps"
   let mobilePaletteOpen = false;
   let filterMode = "all"; // "all" | "flagged" | "wrong"
+  let mixExpandedMobile = false;
+  let hintsOpen = {};
 
   // DOM refs
   const $topbar = document.getElementById("topbar");
@@ -68,7 +70,33 @@
   const $drawerBackdrop = document.getElementById("drawerBackdrop");
   const $drawer = document.getElementById("formulaDrawer");
   const $mobileTimer = document.getElementById("mobileTimer");
+  const $mobileExamBar = document.getElementById("mobileExamBar");
   const $mobileFab = document.getElementById("mobileFab");
+  const $lightbox = document.getElementById("lightbox");
+
+  function openLightbox(contentHtml, title = "Phóng to hình minh họa") {
+    if (!$lightbox) return;
+    $lightbox.innerHTML = `
+      <div class="lightbox-bar">
+        <span class="lightbox-title">🔍 ${escapeHtml(title)}</span>
+        <button class="lightbox-close" id="btnCloseLightbox">✕ Đóng</button>
+      </div>
+      <div class="lightbox-stage">${contentHtml}</div>
+    `;
+    $lightbox.classList.remove("hidden");
+    const bc = document.getElementById("btnCloseLightbox");
+    if (bc) bc.onclick = closeLightbox;
+  }
+  function closeLightbox() {
+    if (!$lightbox) return;
+    $lightbox.classList.add("hidden");
+    $lightbox.innerHTML = "";
+  }
+  if ($lightbox) {
+    $lightbox.addEventListener("click", (e) => {
+      if (e.target === $lightbox) closeLightbox();
+    });
+  }
 
   // Hub iframe bridge (auto-hide bottom bar in exam mode & sync Light/Dark theme)
   if (window.parent && window.parent !== window) {
@@ -90,9 +118,12 @@
     }
   });
 
-  // Theme
+  // Theme & Font Scale
   function applyTheme() {
     document.documentElement.setAttribute("data-theme", store.theme);
+  }
+  function applyFontScale() {
+    document.documentElement.setAttribute("data-font", store.prefs.fontScale || "md");
   }
   function toggleTheme() {
     store.theme = store.theme === "dark" ? "light" : "dark";
@@ -616,6 +647,8 @@
 
   // ---------- Render Home Dashboard ----------
   function renderHome() {
+    document.body.classList.remove("in-exam");
+    if ($mobileExamBar) { $mobileExamBar.classList.add("hidden"); $mobileExamBar.innerHTML = ""; }
     const doneTopics = DATA.topics.filter(t => (store.stats[t.id]?.attempts || 0) > 0);
     const avgPct = doneTopics.length
       ? Math.round(doneTopics.reduce((s, t) => s + (store.stats[t.id].bestPct || 0), 0) / doneTopics.length)
@@ -690,55 +723,60 @@
         </div>
       </section>
 
-      <section class="builder-card">
+      <section class="builder-card ${mixExpandedMobile ? "" : "mobile-collapsed"}">
         <div class="builder-head">
           <div class="builder-title">🎲 Đề Thực Chiến Xáo Ngẫu Nhiên</div>
-          <span class="pill">${randomAttempts} lượt</span>
+          <div style="display:flex;align-items:center;gap:6px">
+            <span class="pill">${randomAttempts} lượt</span>
+            <button class="btn btn-sm builder-toggle-btn" id="btnToggleMixMobile">${mixExpandedMobile ? "Thu gọn ▴" : "Tùy chỉnh ▾"}</button>
+          </div>
         </div>
 
-        <div class="builder-row">
-          <div class="ctrl-group">
-            <label class="ctrl-lbl">Số câu (Kho đang chọn: ${poolSize})</label>
-            <div class="seg" id="segCount">
-              ${[15, 20, 30, 40, 50].map(n => `<button data-count="${n}" class="${b.count === n ? "active" : ""}">${n} câu</button>`).join("")}
+        <div class="builder-body">
+          <div class="builder-row">
+            <div class="ctrl-group">
+              <label class="ctrl-lbl">Số câu (Kho đang chọn: ${poolSize})</label>
+              <div class="seg" id="segCount">
+                ${[15, 20, 30, 40, 50].map(n => `<button data-count="${n}" class="${b.count === n ? "active" : ""}">${n} câu</button>`).join("")}
+              </div>
+            </div>
+            <div class="ctrl-group">
+              <label class="ctrl-lbl">Thời gian làm bài</label>
+              <div class="seg" id="segMin">
+                ${[[0, "Không giới hạn"], [20, "20 phút"], [30, "30 phút"], [45, "45 phút"], [75, "75 phút"]].map(([m, lbl]) =>
+                  `<button data-min="${m}" class="${b.minutes === m ? "active" : ""}">${lbl}</button>`
+                ).join("")}
+              </div>
             </div>
           </div>
+
           <div class="ctrl-group">
-            <label class="ctrl-lbl">Thời gian làm bài</label>
-            <div class="seg" id="segMin">
-              ${[[0, "Không giới hạn"], [20, "20 phút"], [30, "30 phút"], [45, "45 phút"], [75, "75 phút"]].map(([m, lbl]) =>
-                `<button data-min="${m}" class="${b.minutes === m ? "active" : ""}">${lbl}</button>`
-              ).join("")}
+            <label class="ctrl-lbl">Chuyên đề trộn</label>
+            <div class="mix-quick">
+              <button class="btn btn-sm" id="btnMixAll">Chọn C1–C12</button>
+              <button class="btn btn-sm" id="btnMixDL">Chỉ Đo lường (C1–6)</button>
+              <button class="btn btn-sm" id="btnMixCB">Chỉ Cảm biến (C7–12)</button>
+              ${gkHienTopic ? `<button class="btn btn-sm btn-amber-soft" id="btnMixGkHien">📌 Chỉ GK C7–10 (Thầy Hiền)</button>` : ""}
+              <button class="btn btn-sm btn-gradient" id="btnOfficialPreset">🎓 Thi thử chuẩn SEME431744 (50c / 75p)</button>
+            </div>
+            <div class="chk-grid" id="mixChecks">
+              ${DATA.topics.map(t => {
+                const checked = b.mix.includes(t.id);
+                return `
+                  <label class="chk-pill ${checked ? "checked" : ""}">
+                    <input type="checkbox" data-mix="${t.id}" ${checked ? "checked" : ""} />
+                    ${escapeHtml(t.short)} (${t.questions.length})
+                  </label>
+                `;
+              }).join("")}
             </div>
           </div>
-        </div>
 
-        <div class="ctrl-group">
-          <label class="ctrl-lbl">Chuyên đề trộn</label>
-          <div class="mix-quick">
-            <button class="btn btn-sm" id="btnMixAll">Chọn C1–C12</button>
-            <button class="btn btn-sm" id="btnMixDL">Chỉ Đo lường (C1–6)</button>
-            <button class="btn btn-sm" id="btnMixCB">Chỉ Cảm biến (C7–12)</button>
-            ${gkHienTopic ? `<button class="btn btn-sm btn-amber-soft" id="btnMixGkHien">📌 Chỉ GK C7–10 (Thầy Hiền)</button>` : ""}
-            <button class="btn btn-sm btn-gradient" id="btnOfficialPreset">🎓 Thi thử chuẩn SEME431744 (50c / 75p)</button>
-          </div>
-          <div class="chk-grid" id="mixChecks">
-            ${DATA.topics.map(t => {
-              const checked = b.mix.includes(t.id);
-              return `
-                <label class="chk-pill ${checked ? "checked" : ""}">
-                  <input type="checkbox" data-mix="${t.id}" ${checked ? "checked" : ""} />
-                  ${escapeHtml(t.short)} (${t.questions.length})
-                </label>
-              `;
-            }).join("")}
-          </div>
+          <label class="strict-row">
+            <input type="checkbox" id="chkStrict" ${b.strict ? "checked" : ""} />
+            <span><strong>Chế độ thi nghiêm túc không tài liệu</strong> (tự động khóa Ngăn kéo công thức khi đang làm bài)</span>
+          </label>
         </div>
-
-        <label class="strict-row">
-          <input type="checkbox" id="chkStrict" ${b.strict ? "checked" : ""} />
-          <span><strong>Chế độ thi nghiêm túc không tài liệu</strong> (tự động khóa Ngăn kéo công thức khi đang làm bài)</span>
-        </label>
 
         <div class="builder-foot">
           <span class="builder-summary">${Math.min(b.count, poolSize || b.count)} câu · ${b.minutes ? `${b.minutes} phút` : "Không giới hạn"} · ${b.mix.length} chuyên đề ${b.strict ? "· 🔒 Khóa TL" : ""}</span>
@@ -810,6 +848,9 @@
         ${cbTopics.map(renderTopicCard).join("")}
       </section>
     `;
+
+    const btmm = document.getElementById("btnToggleMixMobile");
+    if (btmm) btmm.onclick = () => { mixExpandedMobile = !mixExpandedMobile; renderHome(); };
 
     // Bind builder events
     document.querySelectorAll("#segCount button").forEach(btn => {
@@ -889,9 +930,11 @@
     const hasErrata = typeof q.origAnswer === "number" || !!q.warnNote;
 
     const svgHtml = q.svg && DATA.svgs[q.svg]
-      ? `<div class="diagram-wrap">${DATA.svgs[q.svg]}</div>` : "";
+      ? `<div class="diagram-wrap">${DATA.svgs[q.svg]}<div class="zoom-hint">🔍 Chạm vào hình để phóng to</div></div>` : "";
     const stemImgsHtml = q.imgs && q.imgs.length
-      ? q.imgs.map(src => `<img class="stem-img" src="${src}" alt="Hình minh họa" loading="lazy" />`).join("") : "";
+      ? q.imgs.map(src => `<img class="stem-img" src="${src}" alt="Hình minh họa" loading="lazy" />`).join("") + `<div class="zoom-hint">🔍 Chạm vào ảnh để phóng to</div>` : "";
+    const hintText = q.hint || "";
+    const hintOn = !!hintsOpen[item.id];
 
     const optsHtml = item.optOrder.map((origIdx, dispIdx) => {
       const cls = ["opt-item"];
@@ -936,11 +979,15 @@
             ${q.tag ? `<span class="tag tag-tt">${escapeHtml(q.tag)}</span>` : ""}
             ${hasErrata ? (store.prefs.showOrig ? `<span class="tag tag-orig">Bản đề gốc</span>` : `<span class="tag tag-fixed">Đã hiệu đính</span>`) : ""}
           </div>
-          <button class="flag-btn ${flagged ? "flagged" : ""}" data-flag="${item.id}">
-            ${flagged ? "⚑ Đã gắn cờ" : "⚐ Gắn cờ"}
-          </button>
+          <div class="q-head-actions">
+            ${(!revealed && hintText) ? `<button class="hint-btn ${hintOn ? "active" : ""}" data-hint="${item.id}" title="Xem gợi ý tư duy (không lộ đáp án)">💡 Gợi ý</button>` : ""}
+            <button class="flag-btn ${flagged ? "flagged" : ""}" data-flag="${item.id}">
+              ${flagged ? "⚑ Đã gắn cờ" : "⚐ Gắn cờ"}
+            </button>
+          </div>
         </div>
         <div class="q-stem">${q.text}</div>
+        ${(!revealed && hintOn && hintText) ? `<div class="hint-box">💡 <strong>Gợi ý tư duy:</strong> ${escapeHtml(hintText)}</div>` : ""}
         ${svgHtml}
         ${stemImgsHtml}
         <div class="opt-list" style="margin-top:12px">${optsHtml}</div>
@@ -951,6 +998,7 @@
 
   // ---------- Render Exam Workspace ----------
   function renderExam() {
+    document.body.classList.add("in-exam");
     const visible = getVisibleIndices();
     const isSingle = store.prefs.layout === "single";
     const total = session.items.length;
@@ -1091,8 +1139,50 @@
       </div>
     `;
 
-    // Show mobile FAB
+    // Mobile Thumb-Zone Bottom Bar
     $mobileFab.classList.remove("hidden");
+    if ($mobileExamBar) {
+      $mobileExamBar.classList.remove("hidden");
+      if (isSingle && visible.length) {
+        const activeIdx = visible.includes(session.currentIdx) ? session.currentIdx : visible[0];
+        const pos = visible.indexOf(activeIdx);
+        const curIt = session.items[activeIdx];
+        const curQ = Q_MAP[curIt.id].q;
+        const curRev = session.submitted || (store.prefs.grading === "instant" && typeof session.answers[curIt.id] === "number");
+        const curHintOn = !!hintsOpen[curIt.id];
+        $mobileExamBar.innerHTML = `
+          <button class="mbar-btn" id="mbarPrev" ${pos === 0 ? "disabled" : ""}>← Trước</button>
+          <button class="mbar-btn" id="mbarPal">☰ ${pos + 1}/${visible.length}</button>
+          ${(!curRev && curQ.hint)
+            ? `<button class="mbar-btn ${curHintOn ? "hint-on" : ""}" id="mbarHint">💡 Gợi ý</button>`
+            : `<button class="mbar-btn" id="mbarForm">📐 CT</button>`}
+          ${pos < visible.length - 1
+            ? `<button class="mbar-btn primary" id="mbarNext">Tiếp →</button>`
+            : (!session.submitted
+                ? `<button class="mbar-btn primary" id="mbarSubmit">✔ Nộp</button>`
+                : `<button class="mbar-btn primary" id="mbarRestart">↻ Lại</button>`)}
+        `;
+        const mp = document.getElementById("mbarPrev"); if (mp) mp.onclick = () => moveSingle(-1);
+        const mn = document.getElementById("mbarNext"); if (mn) mn.onclick = () => moveSingle(1);
+        const mpal = document.getElementById("mbarPal"); if (mpal) mpal.onclick = () => setMobilePalette(!mobilePaletteOpen);
+        const mh = document.getElementById("mbarHint"); if (mh) mh.onclick = () => { hintsOpen[curIt.id] = !hintsOpen[curIt.id]; renderExam(); };
+        const mf = document.getElementById("mbarForm"); if (mf) mf.onclick = () => openDrawer("formulas");
+        const ms = document.getElementById("mbarSubmit"); if (ms) ms.onclick = () => submitExam(false);
+        const mr = document.getElementById("mbarRestart"); if (mr) mr.onclick = restartCurrent;
+      } else {
+        $mobileExamBar.innerHTML = `
+          <button class="mbar-btn" id="mbarPal">☰ Câu (${answered}/${total})</button>
+          <button class="mbar-btn" id="mbarForm">📐 Công thức</button>
+          ${!session.submitted
+            ? `<button class="mbar-btn primary" id="mbarSubmit">✔ Gửi bài</button>`
+            : `<button class="mbar-btn primary" id="mbarRestart">↻ Làm lại</button>`}
+        `;
+        const mpal = document.getElementById("mbarPal"); if (mpal) mpal.onclick = () => setMobilePalette(!mobilePaletteOpen);
+        const mf = document.getElementById("mbarForm"); if (mf) mf.onclick = () => openDrawer("formulas");
+        const ms = document.getElementById("mbarSubmit"); if (ms) ms.onclick = () => submitExam(false);
+        const mr = document.getElementById("mbarRestart"); if (mr) mr.onclick = restartCurrent;
+      }
+    }
     updateTimerUI();
 
     // Bind events
@@ -1101,6 +1191,19 @@
     });
     document.querySelectorAll("[data-flag]").forEach(btn => {
       btn.onclick = () => toggleFlag(btn.dataset.flag);
+    });
+    document.querySelectorAll("[data-hint]").forEach(btn => {
+      btn.onclick = () => {
+        const id = btn.dataset.hint;
+        hintsOpen[id] = !hintsOpen[id];
+        renderExam();
+      };
+    });
+    document.querySelectorAll(".stem-img").forEach(img => {
+      img.onclick = () => openLightbox(`<img src="${img.getAttribute("src")}" alt="Hình phóng to" />`, "Ảnh minh họa");
+    });
+    document.querySelectorAll(".diagram-wrap svg").forEach(svg => {
+      svg.onclick = () => openLightbox(svg.outerHTML, "Sơ đồ mạch / Dao động ký");
     });
     document.querySelectorAll("[data-filter]").forEach(btn => {
       btn.onclick = () => {
@@ -1159,6 +1262,14 @@
         </div>
       </div>
       <div class="pop-sec">
+        <div class="pop-lbl">Cỡ chữ hiển thị</div>
+        <div class="pop-seg-3 seg">
+          <button data-fs="sm" class="${p.fontScale === "sm" ? "active" : ""}">A−</button>
+          <button data-fs="md" class="${(p.fontScale || "md") === "md" ? "active" : ""}">A</button>
+          <button data-fs="lg" class="${p.fontScale === "lg" ? "active" : ""}">A+</button>
+        </div>
+      </div>
+      <div class="pop-sec">
         <div class="pop-lbl">Tùy chọn câu hỏi</div>
         <label class="pop-chk"><input type="checkbox" id="popShuffleQ" ${p.shuffleQ ? "checked" : ""} /> Trộn câu hỏi (giữ liền chùm)</label>
         <label class="pop-chk"><input type="checkbox" id="popShuffleO" ${p.shuffleO ? "checked" : ""} /> Trộn thứ tự đáp án A–D</label>
@@ -1177,6 +1288,9 @@
     });
     $popover.querySelectorAll("[data-l]").forEach(btn => {
       btn.onclick = () => { store.prefs.layout = btn.dataset.l; saveStore(); renderPopover(); render(); };
+    });
+    $popover.querySelectorAll("[data-fs]").forEach(btn => {
+      btn.onclick = () => { store.prefs.fontScale = btn.dataset.fs; saveStore(); applyFontScale(); renderPopover(); };
     });
     document.getElementById("popShuffleQ").onchange = (e) => {
       store.prefs.shuffleQ = e.target.checked; saveStore();
@@ -1242,6 +1356,7 @@
     }
 
     $drawer.innerHTML = `
+      <div class="drawer-handle" id="drawerHandle"></div>
       <div class="drawer-head">
         <h2>📐 Tra cứu nhanh ĐLCB</h2>
         <button class="btn btn-sm btn-icon" id="btnCloseDrawer" aria-label="Đóng">✕</button>
@@ -1254,6 +1369,8 @@
       `}
       <div class="drawer-body">${bodyHtml}</div>
     `;
+    const dh = document.getElementById("drawerHandle");
+    if (dh) dh.onclick = closeOverlays;
     document.getElementById("btnCloseDrawer").onclick = closeOverlays;
     const u = document.getElementById("btnUnlockDrawer");
     if (u) u.onclick = () => { session.lockFormulas = false; persistSession(); renderTopbar(); renderDrawer(); };
@@ -1263,6 +1380,31 @@
     if (tt) tt.onclick = () => { drawerTab = "traps"; renderDrawer(); };
   }
 
+  // Horizontal swipe gesture for single-question mode on touch devices
+  (() => {
+    let sx = 0, sy = 0, tracking = false;
+    document.addEventListener("touchstart", e => {
+      if (view !== "exam" || !session || store.prefs.layout !== "single") return;
+      if (!$drawer.classList.contains("hidden") || ($lightbox && !$lightbox.classList.contains("hidden"))) return;
+      if (e.touches.length !== 1 || e.target.closest(".sidebar, .formula-drawer, .diagram-wrap")) return;
+      sx = e.touches[0].clientX;
+      sy = e.touches[0].clientY;
+      tracking = true;
+    }, { passive: true });
+    document.addEventListener("touchend", e => {
+      if (!tracking) return;
+      tracking = false;
+      const dx = e.changedTouches[0].clientX - sx;
+      const dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 58 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+        moveSingle(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeLightbox();
+    });
+  })();
+
   // ---------- Main Render ----------
   function render() {
     renderTopbar();
@@ -1271,5 +1413,6 @@
     notifyHub();
   }
 
+  applyFontScale();
   render();
 })();
