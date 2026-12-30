@@ -398,6 +398,227 @@
     margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);
   }
   .filter-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+
+  /* ---------- Tip box & SCB Link ---------- */
+  .tip-box {
+    margin-top: 8px; padding: 8px 11px; border-radius: 8px;
+    background: rgba(15, 118, 110, 0.1); color: #0f766e;
+    font-size: 13px; font-weight: 500; border-left: 3px solid #0f766e;
+  }
+  [data-theme="dark"] .tip-box {
+    background: rgba(45, 212, 191, 0.14); color: #5eead4; border-left-color: #2dd4bf;
+  }
+  .exp-foot {
+    margin-top: 9px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  }
+  .scb-link-btn {
+    border: 1px solid var(--primary); background: var(--primary-soft); color: var(--primary);
+    border-radius: 999px; padding: 4px 11px; font-size: 12px; font-weight: 700;
+    cursor: pointer; font-family: var(--font-heading); transition: .12s;
+  }
+  .scb-link-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+
+  /* ---------- Home Study Mode Banner Card ---------- */
+  .study-banner {
+    background: var(--surface); border: 1.5px solid #0f766e;
+    border-radius: 16px; padding: 20px 22px; margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  [data-theme="dark"] .study-banner { border-color: #14b8a6; }
+  .study-banner-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 10px;
+  }
+  .study-banner-title {
+    margin: 0; font-family: var(--font-heading); font-size: 17.5px; font-weight: 800;
+    color: #0f766e; display: flex; align-items: center; gap: 8px;
+  }
+  [data-theme="dark"] .study-banner-title { color: #2dd4bf; }
+  .study-banner-desc { margin: 0 0 12px; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+  .prog-track {
+    height: 8px; border-radius: 999px; background: var(--surface-2);
+    border: 1px solid var(--border); overflow: hidden; margin-bottom: 12px;
+  }
+  .prog-fill {
+    height: 100%; border-radius: 999px;
+    background: linear-gradient(90deg, #0f766e, #1d4ed8); transition: width .25s ease;
+  }
+  .study-ch-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+  .study-ch-chip {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    border-radius: 999px; padding: 5px 12px; font-size: 12.5px; font-weight: 600;
+    cursor: pointer; transition: .12s; font-family: var(--font-ui);
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .study-ch-chip:hover { border-color: #0f766e; color: #0f766e; background: rgba(15,118,110,.08); }
+  [data-theme="dark"] .study-ch-chip:hover { border-color: #2dd4bf; color: #2dd4bf; }
+  .study-ch-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .btn-teal {
+    background: linear-gradient(135deg, #0f766e, #0369a1); color: #fff !important; border: none;
+  }
+  .btn-teal:hover { filter: brightness(1.07); }
+
+  /* ---------- Study Mode Workspace ---------- */
+  .study-controls {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px 16px; margin-bottom: 16px; box-shadow: var(--shadow);
+  }
+  .study-tabs {
+    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px;
+    scrollbar-width: thin;
+  }
+  .study-tab {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);
+    border-radius: 999px; padding: 6px 13px; font-size: 12.5px; font-weight: 700;
+    cursor: pointer; white-space: nowrap; font-family: var(--font-heading); transition: .12s;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .study-tab:hover { border-color: var(--primary); color: var(--primary); }
+  .study-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  [data-theme="dark"] .study-tab.active { color: #0b1120; }
+  .study-toolbar {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+  }
+  .study-search {
+    flex: 1; min-width: 210px; padding: 8px 12px; border-radius: 9px;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    font-family: var(--font-ui); font-size: 13.5px; outline: none;
+  }
+  .study-search:focus { border-color: var(--primary); background: var(--surface); }
+  .study-filters { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; }
+
+  .topic-block { margin-bottom: 24px; }
+  .topic-head-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-left: 5px solid var(--topic-color, var(--primary));
+    border-radius: 14px; padding: 16px 18px; margin-bottom: 12px; box-shadow: var(--shadow);
+  }
+  .topic-top {
+    display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
+    gap: 10px; margin-bottom: 10px;
+  }
+  .topic-title {
+    margin: 0 0 4px; font-family: var(--font-heading); font-size: 16px; font-weight: 800; line-height: 1.35;
+  }
+  .topic-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .topic-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+  .topic-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 10px; margin-top: 8px;
+  }
+  .topic-box {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.5;
+  }
+  .topic-box-lbl {
+    font-family: var(--font-heading); font-size: 11px; font-weight: 800;
+    text-transform: uppercase; letter-spacing: .04em; margin-bottom: 4px; color: var(--primary);
+  }
+  .topic-box.formula .topic-box-lbl { color: #0f766e; }
+  [data-theme="dark"] .topic-box.formula .topic-box-lbl { color: #2dd4bf; }
+  .topic-box.mnemonic { background: var(--warn-bg); border-color: transparent; color: var(--warn); }
+  .topic-box.mnemonic .topic-box-lbl { color: var(--warn); }
+
+  .sq-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 13px; padding: 16px 18px; margin-bottom: 11px; box-shadow: var(--shadow);
+  }
+  .sq-card.mastered { border-left: 4px solid var(--ok); }
+  .sq-card.review { border-left: 4px solid var(--flag); }
+  .sq-foot {
+    margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .sq-status-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+  .btn-ok-active { background: var(--ok-bg) !important; border-color: var(--ok) !important; color: var(--ok) !important; }
+  .btn-flag-active { background: var(--flag-bg) !important; border-color: var(--flag) !important; color: var(--flag) !important; }
+  .tag.star { background: #fef3c7; color: #b45309; border-color: transparent; }
+  [data-theme="dark"] .tag.star { background: rgba(251,191,36,.18); color: #fcd34d; }
+  .tag.calc { background: rgba(124,58,237,.12); color: #6d28d9; border-color: transparent; }
+  [data-theme="dark"] .tag.calc { background: rgba(167,139,250,.18); color: #c4b5fd; }
+
+  .recall-bar {
+    margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  }
+
+  /* ---------- SCB Formula & Form Slide-over Drawer (matches mdt1/dlcb) ---------- */
+  .drawer-backdrop {
+    position: fixed; inset: 0; z-index: 130; background: rgba(15, 23, 42, 0.48);
+    display: none;
+  }
+  .drawer-backdrop.open { display: block; }
+  .formula-drawer {
+    position: fixed; top: 0; right: 0; bottom: 0; z-index: 140;
+    width: min(490px, 95vw); background: var(--surface);
+    border-left: 1px solid var(--border);
+    box-shadow: -8px 0 32px rgba(15, 23, 42, 0.25);
+    display: none; flex-direction: column;
+  }
+  .formula-drawer.open { display: flex; }
+  .drawer-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 14px 16px; border-bottom: 1px solid var(--border);
+  }
+  .drawer-head h2 { margin: 0; font-family: var(--font-heading); font-size: 16px; font-weight: 800; }
+  .drawer-tabs {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
+    padding: 10px 14px; border-bottom: 1px solid var(--border); background: var(--surface-2);
+  }
+  .drawer-tabs button {
+    border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+    border-radius: 8px; padding: 7px 6px; font-size: 12px; font-weight: 700;
+    cursor: pointer; font-family: var(--font-heading); transition: .12s;
+  }
+  .drawer-tabs button.active {
+    background: var(--primary); color: #fff; border-color: var(--primary);
+  }
+  [data-theme="dark"] .drawer-tabs button.active { color: #0b1120; }
+  .drawer-body { padding: 14px 16px 32px; overflow-y: auto; flex: 1; }
+  .f-cat {
+    margin-bottom: 16px; padding: 10px; border-radius: 11px;
+    border: 1px solid transparent; transition: border-color .3s, background .3s;
+  }
+  .f-cat.flash {
+    border-color: var(--primary); background: var(--primary-soft);
+  }
+  .f-cat-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 8px; flex-wrap: wrap;
+  }
+  .f-cat h4 {
+    margin: 0; font-family: var(--font-heading); font-size: 13.5px; font-weight: 800; color: #0f766e;
+  }
+  [data-theme="dark"] .f-cat h4 { color: #2dd4bf; }
+  .f-item {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 9px; padding: 9px 11px; margin-bottom: 7px; font-size: 13px;
+  }
+  .f-name { font-weight: 700; font-size: 12.5px; color: var(--text); margin-bottom: 3px; }
+  .f-eq {
+    font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+    font-size: 14px; color: var(--primary); line-height: 1.5; margin: 3px 0;
+  }
+  .f-note { font-size: 12px; color: var(--muted); line-height: 1.45; margin-top: 3px; }
+  .form-step {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-left: 3px solid var(--primary); border-radius: 8px;
+    padding: 8px 11px; margin-bottom: 6px; font-size: 13px; line-height: 1.5;
+  }
+  .trap-item {
+    display: flex; gap: 10px; align-items: flex-start;
+    padding: 10px 12px; border-radius: 10px;
+    background: var(--warn-bg); color: var(--warn);
+    font-size: 13px; margin-bottom: 8px; line-height: 1.5;
+  }
+  .trap-num {
+    width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+    background: var(--flag); color: #fff; font-family: var(--font-heading);
+    font-size: 11.5px; font-weight: 800; display: grid; place-items: center; margin-top: 1px;
+  }
+  @media (max-width: 680px) {
+    .hide-sm { display: none !important; }
+    .topic-grid { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
@@ -418,8 +639,13 @@
 <div class="mobile-timer-badge" id="mobile-timer-badge"></div>
 <button class="mobile-fab" id="mobile-fab" onclick="toggleMobileSidebar()" title="Bảng câu hỏi">☰</button>
 
-<script src="data.js"></script>
-<script src="normalize.js"></script>
+<!-- SCB Formula, Forms & Traps Drawer -->
+<div class="drawer-backdrop" id="drawer-backdrop" onclick="closeScbDrawer()"></div>
+<aside class="formula-drawer" id="scb-drawer" role="dialog" aria-label="Công thức, Form giải & Bẫy Siêu Chiến Binh"></aside>
+
+<script src="data.js?v=20261230a"></script>
+<script src="normalize.js?v=20261230a"></script>
+<script src="study-data.js?v=20261230a"></script>
 <script>
 const STORAGE_KEY = "maydien_hcmute_hub_v1";
 const MIX_EXAM_ID = "mix_random";
@@ -437,6 +663,7 @@ if (!store.theme) store.theme = "light";
 if (!store.best) store.best = {};
 if (!store.attempts) store.attempts = {};
 if (!store.drafts) store.drafts = {};
+if (!store.study) store.study = {}; // key -> "mastered" | "review"
 if (!store.mixCfg) {
   store.mixCfg = { count: 20, minutes: 30, topics: [...DEFAULT_CHAPTER_IDS] };
 }
@@ -444,6 +671,16 @@ if (!store.mixCfg) {
 let session = null;
 let timerHandle = null;
 let settingsOpen = false;
+let currentPage = "home"; // "home" | "exam" | "study"
+let studyState = {
+  chapter: "all",       // "all" | "real" | chapterId ("mdmc"|"mba"|"dqac"|"kdb"|"db")
+  filter: "all",        // "all" | "unmastered" | "review" | "mastered" | "calc" | "real"
+  search: "",
+  recallMode: false,    // false = show answers & explanations; true = hide answers until tapped
+  revealedMap: {},      // key -> true (in recallMode)
+  pickedMap: {}         // key -> picked option k or { itemK: bool } (in recallMode)
+};
+let drawerState = { open: false, tab: "formulas" };
 
 function toggleSettings(ev) {
   if (ev) ev.stopPropagation();
@@ -494,13 +731,13 @@ window.addEventListener("message", e => {
 function applyTheme() {
   document.documentElement.setAttribute("data-theme", store.theme);
   const tb = document.getElementById("theme-btn");
-  if (tb) tb.textContent = session ? (store.theme === "dark" ? "☀️" : "🌙") : (store.theme === "dark" ? "☀️ Sáng" : "🌙 Tối");
+  if (tb) tb.textContent = (currentPage !== "home") ? (store.theme === "dark" ? "☀️" : "🌙") : (store.theme === "dark" ? "☀️ Sáng" : "🌙 Tối");
 }
 function toggleTheme() {
   store.theme = store.theme === "dark" ? "light" : "dark";
   saveStore(store);
   applyTheme();
-  notifyHub(session ? "exam" : "home");
+  notifyHub(currentPage === "home" ? "home" : "exam");
 }
 
 function stopTimer() { if (timerHandle) { clearInterval(timerHandle); timerHandle = null; } }
@@ -722,15 +959,24 @@ function openExam(examId, resume) {
 function goHome() {
   stopTimer();
   settingsOpen = false;
+  closeScbDrawer();
   persistDraft();
   session = null;
+  currentPage = "home";
   document.getElementById("mobile-fab").style.display = "none";
   const mob = document.getElementById("mobile-timer-badge");
   if (mob) { mob.className = "mobile-timer-badge"; mob.textContent = ""; }
   renderHome();
 }
 
+function getExamStudyChapterId(examId) {
+  if (examId === "rd51kd") return "real";
+  const ch = (window.STUDY_CHAPTERS || []).find(c => c.examId === examId);
+  return ch ? ch.id : "all";
+}
+
 function renderHome() {
+  currentPage = "home";
   notifyHub("home");
   document.getElementById("topbar-left").innerHTML = `
     <button class="logo-btn" onclick="goHome()">
@@ -739,6 +985,7 @@ function renderHome() {
     </button>
   `;
   document.getElementById("topbar-right").innerHTML = `
+    <button class="btn btn-sm" onclick="openScbDrawer('formulas')" title="Sổ tay Công thức, Form & Bẫy SCB">📖<span class="hide-sm"> Công thức SCB</span></button>
     <button class="btn btn-sm" id="theme-btn" onclick="toggleTheme()">${store.theme === "dark" ? "☀️ Sáng" : "🌙 Tối"}</button>
   `;
 
@@ -747,6 +994,11 @@ function renderHome() {
   const avgBest = completedSets
     ? Math.round(window.EXAM_SETS.reduce((s, e) => s + (store.best[e.id]?.pct || 0), 0) / completedSets)
     : 0;
+
+  const studyPool = getStudyUniqueItems();
+  const masteredCount = studyPool.filter(it => store.study[it.key] === "mastered").length;
+  const reviewCount = studyPool.filter(it => store.study[it.key] === "review").length;
+  const studyPct = studyPool.length ? Math.round(masteredCount / studyPool.length * 100) : 0;
 
   const mixCfg = store.mixCfg;
   const poolSize = getMixPoolCount(mixCfg.topics);
@@ -775,12 +1027,22 @@ function renderHome() {
     `<button class="${mixCfg.minutes === t.m ? "active" : ""}" onclick="setMixMinutes(${t.m})">${t.lbl}</button>`
   ).join("");
 
+  const studyChChips = (window.STUDY_CHAPTERS || []).map(ch => {
+    const chItems = studyPool.filter(it => it.chapterId === ch.id);
+    const chMastered = chItems.filter(it => store.study[it.key] === "mastered").length;
+    return `<button class="study-ch-chip" onclick="openStudy('${ch.id}')">
+      <span class="study-ch-dot" style="background:${ch.color}"></span>
+      <span>${ch.code}: ${ch.title.split("(")[0].trim()} (${chMastered}/${chItems.length})</span>
+    </button>`;
+  }).join("");
+
   let cardsHtml = "";
   window.EXAM_SETS.forEach((e, idx) => {
     const best = store.best[e.id];
     const att = store.attempts[e.id] || 0;
     const draft = store.drafts[e.id];
     const hasDraft = draft && !draft.submitted && Object.keys(draft.ans || {}).length > 0;
+    const studyChId = getExamStudyChapterId(e.id);
     cardsHtml += `
       <article class="exam-card" style="--accent:${e.color}">
         <div>
@@ -798,7 +1060,8 @@ function renderHome() {
           ${hasDraft
             ? `<button class="btn btn-primary" onclick="openExam('${e.id}', true)">▶ Tiếp tục</button>
                <button class="btn" onclick="openExam('${e.id}', false)">↻ Làm mới</button>`
-            : `<button class="btn btn-primary" onclick="openExam('${e.id}', false)">▶ Bắt đầu</button>`}
+            : `<button class="btn btn-primary" onclick="openExam('${e.id}', false)">▶ Thi thử</button>`}
+          <button class="btn" onclick="openStudy('${studyChId}')" title="Học hiểu theo từng dạng SCB">🧠 Học hiểu</button>
         </div>
       </article>`;
   });
@@ -809,8 +1072,35 @@ function renderHome() {
         <h1>Kho Trắc Nghiệm Máy Điện HCMUTE</h1>
         <div class="hero-stats">
           <div class="stat-box"><div class="stat-num">${totalQs}</div><div class="stat-lbl">Câu hỏi</div></div>
-          <div class="stat-box"><div class="stat-num">${completedSets}/6</div><div class="stat-lbl">Đã làm</div></div>
+          <div class="stat-box"><div class="stat-num">${masteredCount}/${studyPool.length}</div><div class="stat-lbl">Đã hiểu</div></div>
+          <div class="stat-box"><div class="stat-num">${completedSets}/6</div><div class="stat-lbl">Đã thi</div></div>
           <div class="stat-box"><div class="stat-num">${avgBest}%</div><div class="stat-lbl">TB cao nhất</div></div>
+        </div>
+      </section>
+
+      <section class="study-banner">
+        <div class="study-banner-head">
+          <h2 class="study-banner-title">🧠 Học Hiểu 185 Câu — Gom Dạng Chuẩn Siêu Chiến Binh</h2>
+          <div class="exam-meta">
+            <span class="chip best">✓ Đã hiểu ${masteredCount}/${studyPool.length} (${studyPct}%)</span>
+            ${reviewCount ? `<span class="chip resume">⚑ Cần ôn ${reviewCount}</span>` : ""}
+          </div>
+        </div>
+        <p class="study-banner-desc">Gom trọn bộ 185 câu (${studyPool.length} câu độc nhất, gắn sao câu hay ra Đề Thực Chiến) thành <strong>5 chương · 27 dạng kiến thức</strong> theo khung <strong>Form Siêu Chiến Binh K23</strong> — có tóm tắt bản chất, mẹo né bẫy, chế độ tự nhẩm &amp; test nhanh từng dạng.</p>
+        <div class="prog-track"><div class="prog-fill" style="width:${studyPct}%"></div></div>
+        <div class="study-ch-chips">
+          ${studyChChips}
+          <button class="study-ch-chip" onclick="openStudy('real')">
+            <span class="study-ch-dot" style="background:#d97706"></span>
+            <span>★ Trọng tâm Đề Thực Chiến (20)</span>
+          </button>
+        </div>
+        <div class="builder-foot">
+          <div class="builder-hint">Mẹo: Bật <strong>🎯 Tự nhẩm</strong> trong Học Hiểu để luyện nhớ chủ động rồi bấm <strong>▶ Test nhanh nhóm</strong>.</div>
+          <div class="exam-actions">
+            <button class="btn" onclick="openScbDrawer('forms')">📐 Form &amp; Công thức SCB</button>
+            <button class="btn btn-teal" onclick="openStudy('all')">🧠 Vào Chế độ Học Hiểu</button>
+          </div>
         </div>
       </section>
 
@@ -949,6 +1239,10 @@ function submitExam(isAuto = false) {
 }
 
 function resetExam() {
+  if (session.isTopicQuiz) {
+    startTopicQuiz(session.topicId);
+    return;
+  }
   if (session.isMix) {
     startMixExam(false);
     return;
@@ -984,11 +1278,23 @@ function jumpTo(idx) {
   }
 }
 
+function getQuestionMeta(examId, q) {
+  const srcId = q._srcExamId || examId;
+  const origId = q._origId || q.id;
+  return (window.QUESTION_META && window.QUESTION_META[`${srcId}:${origId}`]) || null;
+}
+
+function getTopicById(tid) {
+  return (window.STUDY_TOPICS || []).find(t => t.id === tid) || null;
+}
+
 function renderQuestionCard(q, displayNum, totalCount) {
   const revealed = isRevealed(q);
   const flagged = !!session.flags[q.id];
   const letters = ["a", "b", "c", "d"];
   const typeTag = q.type === "tf" ? "Chọn Đúng / Sai" : "Chọn 1 đáp án";
+  const meta = getQuestionMeta(session.examId, q);
+  const topic = meta ? getTopicById(meta.topicId) : null;
 
   let body = `
     <div class="q-head">
@@ -1049,7 +1355,9 @@ function renderQuestionCard(q, displayNum, totalCount) {
     body += `
       <div class="explain">
         <div><strong>Giải thích:</strong> ${q.exp}</div>
+        ${meta?.tip ? `<div class="tip-box">💡 <strong>Mẹo hiểu nhanh:</strong> ${meta.tip}</div>` : ""}
         ${(q.warn && (session.rawAzota || !q.hasAzotaDiff)) ? `<div class="warn-note">⚠ ${q.warn}</div>` : ""}
+        ${topic ? `<div class="exp-foot"><button class="scb-link-btn" onclick="openScbDrawer('${topic.drawerTab}', '${topic.drawerSection}')">📐 Xem ${topic.scbTag}</button></div>` : ""}
       </div>`;
   }
 
@@ -1082,7 +1390,9 @@ function getVisibleList() {
 }
 
 function renderExam() {
+  currentPage = "exam";
   notifyHub("exam");
+  document.getElementById("mobile-fab").style.display = "";
   const qs = getSessionQuestions();
   const byId = Object.fromEntries(qs.map(q => [q.id, resolveQ(session.examId, q)]));
   const allOrdered = session.order.map(id => byId[id]).filter(Boolean);
@@ -1104,14 +1414,18 @@ function renderExam() {
     }
   }
 
+  const backAction = session.isTopicQuiz ? "returnToStudy()" : "goHome()";
+  const backTitle = session.isTopicQuiz ? "Quay lại Chế độ Học Hiểu" : "Về trang chủ";
+
   document.getElementById("topbar-left").innerHTML = `
     <div class="topbar-exam-left">
-      <button class="btn btn-sm" onclick="goHome()" title="Về trang chủ">←</button>
+      <button class="btn btn-sm" onclick="${backAction}" title="${backTitle}">←</button>
       <span class="topbar-exam-title" title="${session.title}">${session.title}</span>
     </div>
   `;
   document.getElementById("topbar-right").innerHTML = `
     <span class="pill">${doneCount}/${allOrdered.length}</span>
+    <button class="btn btn-sm" onclick="openScbDrawer('formulas')" title="Sổ tay Công thức & Form SCB">📖<span class="hide-sm"> SCB</span></button>
     <div class="settings-wrap">
       <button class="btn btn-sm ${settingsOpen ? "btn-active" : ""}" id="settings-btn" onclick="toggleSettings(event)" title="Tùy chỉnh đề thi">⚙<span class="settings-btn-txt"> Tùy chỉnh</span></button>
       <div class="settings-popover ${settingsOpen ? "open" : ""}" id="settings-popover" style="${(settingsOpen && window.innerWidth <= 680) ? `top:${((document.querySelector(".topbar")?.getBoundingClientRect().bottom || 56) + 8)}px` : ""}" onclick="event.stopPropagation()">
@@ -1136,13 +1450,13 @@ function renderExam() {
           <label class="pop-row"><span>Xem bản đề gốc</span><input type="checkbox" ${session.rawAzota ? "checked" : ""} onchange="toggleRawAzota()"></label>
         </div>
         <div class="pop-foot">
-          <button class="btn btn-sm" onclick="closeSettings(); resetExam()">${session.isMix ? "🎲 Xáo đề mới" : "↻ Làm lại đề"}</button>
+          <button class="btn btn-sm" onclick="closeSettings(); resetExam()">${session.isTopicQuiz ? "↻ Làm lại nhóm" : (session.isMix ? "🎲 Xáo đề mới" : "↻ Làm lại đề")}</button>
         </div>
       </div>
     </div>
     ${!session.submitted
       ? `<button class="btn btn-sm btn-primary" onclick="submitExam(false)">✔ Gửi bài</button>`
-      : `<button class="btn btn-sm btn-primary" onclick="resetExam()">${session.isMix ? "🎲 Đề mới" : "↻ Làm lại"}</button>`}
+      : `<button class="btn btn-sm btn-primary" onclick="resetExam()">${session.isTopicQuiz ? "↻ Làm lại" : (session.isMix ? "🎲 Đề mới" : "↻ Làm lại")}</button>`}
     <button class="btn btn-sm" id="theme-btn" onclick="toggleTheme()" title="Đổi Sáng / Tối">${store.theme === "dark" ? "☀️" : "🌙"}</button>
   `;
 
@@ -1199,6 +1513,7 @@ function renderExam() {
             ${session.autoSubmitted ? `<div style="font-size:12px;font-weight:700;color:var(--bad);margin-bottom:4px;">⏰ Hết giờ — Hệ thống đã tự động nộp bài</div>` : ""}
             <div class="score-big">${okCount} / ${allOrdered.length} (${score10} đ)</div>
             <div style="font-size:13px;color:var(--muted)">Tỉ lệ đúng: ${pct}%${isCountdown ? ` · Thời gian: ${fmtTime(session.sec)}` : ""}</div>
+            ${session.isTopicQuiz ? `<div style="margin-top:8px;"><button class="btn btn-sm btn-teal" onclick="returnToStudy()">🧠 Về Chế độ Học Hiểu</button></div>` : ""}
           </div>` : ""}
         <div style="font-weight:700;font-size:14px;">Bảng câu hỏi (${allOrdered.length})</div>
         <div class="sidebar-filters">
@@ -1215,9 +1530,519 @@ function renderExam() {
   `;
 }
 
+// =========================================================================
+// CHẾ ĐỘ HỌC HIỂU 185 CÂU — GOM DẠNG CHUẨN SIÊU CHIẾN BINH
+// =========================================================================
+let _studyPoolCache = null;
+function getStudyUniqueItems() {
+  if (_studyPoolCache) return _studyPoolCache;
+  const seen = new Set();
+  const items = [];
+  const topicToChapter = Object.fromEntries((window.STUDY_TOPICS || []).map(t => [t.id, t.chapterId]));
+  // Prefer the 5 main chapter sets first so every question has its canonical chapter source,
+  // then include any unique question from rd51kd if not already present.
+  const orderedExamIds = [...DEFAULT_CHAPTER_IDS, "rd51kd"];
+  orderedExamIds.forEach(eid => {
+    const ex = getExamById(eid);
+    if (!ex) return;
+    ex.questions.forEach(rawQ => {
+      const kText = stripTextKey(rawQ.q);
+      if (seen.has(kText)) return;
+      seen.add(kText);
+      const key = `${eid}:${rawQ.id}`;
+      const meta = (window.QUESTION_META && window.QUESTION_META[key]) || { topicId: "mdmc_dai_cuong", isCalc: false, inRealExam: false, tip: "" };
+      const resolved = resolveQ(eid, rawQ);
+      items.push({
+        key,
+        examId: eid,
+        examTitle: ex.title,
+        origId: rawQ.id,
+        chapterId: topicToChapter[meta.topicId] || "mdmc",
+        topicId: meta.topicId,
+        isCalc: !!meta.isCalc,
+        inRealExam: !!meta.inRealExam,
+        tip: meta.tip || "",
+        q: resolved,
+        searchBlob: (stripTextKey(resolved.q) + " " + stripTextKey(resolved.exp) + " " + stripTextKey(meta.tip || "")).toLowerCase()
+      });
+    });
+  });
+  _studyPoolCache = items;
+  return items;
+}
+
+function openStudy(chapterId = "all") {
+  stopTimer();
+  settingsOpen = false;
+  session = null;
+  currentPage = "study";
+  studyState.chapter = chapterId || "all";
+  studyState.filter = "all";
+  studyState.search = "";
+  document.getElementById("mobile-fab").style.display = "none";
+  const mob = document.getElementById("mobile-timer-badge");
+  if (mob) { mob.className = "mobile-timer-badge"; mob.textContent = ""; }
+  renderStudy();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function returnToStudy() {
+  stopTimer();
+  settingsOpen = false;
+  session = null;
+  currentPage = "study";
+  document.getElementById("mobile-fab").style.display = "none";
+  const mob = document.getElementById("mobile-timer-badge");
+  if (mob) { mob.className = "mobile-timer-badge"; mob.textContent = ""; }
+  renderStudy();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function setStudyChapter(ch) {
+  studyState.chapter = ch;
+  renderStudy();
+}
+function setStudyFilter(f) {
+  studyState.filter = f;
+  renderStudy();
+}
+function setStudySearch(val) {
+  studyState.search = val || "";
+  renderStudyList();
+}
+function toggleStudyRecall(isRecall) {
+  studyState.recallMode = !!isRecall;
+  studyState.revealedMap = {};
+  studyState.pickedMap = {};
+  renderStudy();
+}
+function studyRevealOne(key) {
+  studyState.revealedMap[key] = true;
+  renderStudyList();
+}
+function studyPickMcq(key, optK) {
+  if (!studyState.recallMode) return;
+  studyState.pickedMap[key] = optK;
+  studyState.revealedMap[key] = true;
+  renderStudyList();
+}
+function studyPickTf(key, itemK, val) {
+  if (!studyState.recallMode) return;
+  if (!studyState.pickedMap[key] || typeof studyState.pickedMap[key] !== "object") {
+    studyState.pickedMap[key] = {};
+  }
+  studyState.pickedMap[key][itemK] = val;
+  const item = getStudyUniqueItems().find(x => x.key === key);
+  if (item && item.q.items.every(it => typeof studyState.pickedMap[key][it.k] === "boolean")) {
+    studyState.revealedMap[key] = true;
+  }
+  renderStudyList();
+}
+function setStudyStatus(key, status) {
+  if (store.study[key] === status) {
+    delete store.study[key];
+  } else {
+    store.study[key] = status;
+  }
+  saveStore(store);
+  renderStudy();
+}
+function resetTopicStudyStatus(topicId) {
+  const items = getStudyUniqueItems().filter(it => it.topicId === topicId);
+  const allMastered = items.every(it => store.study[it.key] === "mastered");
+  items.forEach(it => {
+    if (allMastered) delete store.study[it.key];
+    else store.study[it.key] = "mastered";
+  });
+  saveStore(store);
+  renderStudy();
+}
+
+function startTopicQuiz(topicId) {
+  const topic = getTopicById(topicId);
+  const items = getStudyUniqueItems().filter(it => it.topicId === topicId);
+  if (!topic || !items.length) return;
+  const qs = shuffleArr(items).map((it, idx) => ({
+    ...it.q,
+    id: idx + 1,
+    _srcExamId: it.examId,
+    _srcTitle: it.examTitle,
+    _origId: it.origId
+  }));
+  const { order, optOrders } = buildOrders(qs, false, true);
+  session = {
+    examId: "topic_" + topicId,
+    isMix: true,
+    isTopicQuiz: true,
+    topicId,
+    title: `Test Nhanh · ${topic.title}`,
+    mixQuestions: qs,
+    mode: "instant",
+    view: "list",
+    shuffleQ: true,
+    shuffleOpt: true,
+    rawAzota: false,
+    order,
+    optOrders,
+    ans: {},
+    flags: {},
+    submitted: false,
+    autoSubmitted: false,
+    sec: 0,
+    limitSec: 0,
+    remSec: 0,
+    curIdx: 0,
+    filter: "all"
+  };
+  startTimer();
+  renderExam();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function updateStudyTopStats() {
+  const pool = getStudyUniqueItems();
+  const mCount = pool.filter(it => store.study[it.key] === "mastered").length;
+  const pill = document.getElementById("study-mastery-pill");
+  if (pill) pill.textContent = `✓ ${mCount}/${pool.length}`;
+}
+
+function renderStudy() {
+  currentPage = "study";
+  notifyHub("exam");
+  const pool = getStudyUniqueItems();
+  const mCount = pool.filter(it => store.study[it.key] === "mastered").length;
+  const rCount = pool.filter(it => store.study[it.key] === "review").length;
+  const pct = pool.length ? Math.round(mCount / pool.length * 100) : 0;
+
+  document.getElementById("topbar-left").innerHTML = `
+    <div class="topbar-exam-left">
+      <button class="btn btn-sm" onclick="goHome()" title="Về trang chủ">←</button>
+      <span class="topbar-exam-title">🧠 Học Hiểu · 185 Câu Máy Điện</span>
+    </div>
+  `;
+  document.getElementById("topbar-right").innerHTML = `
+    <span class="pill" id="study-mastery-pill">✓ ${mCount}/${pool.length}</span>
+    <button class="btn btn-sm" onclick="openScbDrawer('formulas')" title="Công thức & Form SCB">📖<span class="hide-sm"> Công thức SCB</span></button>
+    <button class="btn btn-sm" id="theme-btn" onclick="toggleTheme()" title="Đổi Sáng / Tối">${store.theme === "dark" ? "☀️" : "🌙"}</button>
+  `;
+
+  const chapterTabs = [
+    { id: "all", label: `Tất cả (${pool.length})` },
+    { id: "real", label: `★ Đề Thực Chiến (${pool.filter(x => x.inRealExam).length})` },
+    ...(window.STUDY_CHAPTERS || []).map(ch => {
+      const chAll = pool.filter(x => x.chapterId === ch.id);
+      const chOk = chAll.filter(x => store.study[x.key] === "mastered").length;
+      return { id: ch.id, label: `${ch.code} · ${ch.title.split("(")[0].trim()} (${chOk}/${chAll.length})` };
+    })
+  ].map(t => `<button class="study-tab ${studyState.chapter === t.id ? "active" : ""}" onclick="setStudyChapter('${t.id}')">${t.label}</button>`).join("");
+
+  const filters = [
+    { id: "all", lbl: "Tất cả" },
+    { id: "unmastered", lbl: "Chưa hiểu" },
+    { id: "review", lbl: `⚑ Cần ôn (${rCount})` },
+    { id: "mastered", lbl: `✓ Đã hiểu (${mCount})` },
+    { id: "calc", lbl: "🧮 Tính toán" },
+    { id: "real", lbl: "★ Hay ra thi" }
+  ].map(f => `<button class="btn btn-sm ${studyState.filter === f.id ? "btn-active" : ""}" onclick="setStudyFilter('${f.id}')">${f.lbl}</button>`).join("");
+
+  const safeSearch = studyState.search.replace(/"/g, "&quot;");
+
+  document.getElementById("app").innerHTML = `
+    <div class="study-controls">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+        <div style="font-size:13px;font-weight:700;color:var(--muted);">Tiến độ nắm chắc: <strong style="color:var(--ok)">${mCount}/${pool.length} câu độc nhất (${pct}%)</strong> <span style="font-weight:500;">(đã gom trùng từ 185 câu gốc)</span></div>
+        <button class="scb-link-btn" onclick="openScbDrawer('forms')">🧭 5 Form Giải Nhanh SCB</button>
+      </div>
+      <div class="prog-track" style="margin-bottom:10px;"><div class="prog-fill" style="width:${pct}%"></div></div>
+      <div class="study-tabs">${chapterTabs}</div>
+      <div class="study-toolbar">
+        <input type="search" class="study-search" id="study-search-input" value="${safeSearch}" placeholder="🔍 Tìm từ khóa, công thức: Dahlander, hòa đồng bộ, Un%, rãnh chéo..." oninput="setStudySearch(this.value)" />
+        <div class="seg">
+          <button class="${!studyState.recallMode ? "active" : ""}" onclick="toggleStudyRecall(false)">👁️ Hiện đáp án</button>
+          <button class="${studyState.recallMode ? "active" : ""}" onclick="toggleStudyRecall(true)">🎯 Tự nhẩm</button>
+        </div>
+      </div>
+      <div class="study-filters">${filters}</div>
+    </div>
+    <div id="study-list"></div>
+  `;
+  renderStudyList();
+}
+
+function renderStudyQuestionCard(it, idxInTopic, topic) {
+  const q = it.q;
+  const st = store.study[it.key] || "";
+  const isRev = !studyState.recallMode || !!studyState.revealedMap[it.key];
+  const picked = studyState.pickedMap[it.key];
+  const cardCls = "sq-card" + (st === "mastered" ? " mastered" : st === "review" ? " review" : "");
+
+  let optsHtml = "";
+  if (q.type === "mcq") {
+    optsHtml += `<div class="opt-list">`;
+    q.opts.forEach(o => {
+      let cls = "opt-item";
+      if (isRev) {
+        if (o.k === q.ans) cls += " correct";
+        else if (picked === o.k && picked !== q.ans) cls += " wrong";
+      } else if (picked === o.k) {
+        cls += " selected";
+      }
+      const clickAttr = studyState.recallMode && !isRev ? `onclick="studyPickMcq('${it.key}', '${o.k}')"` : "";
+      const styleCursor = studyState.recallMode && !isRev ? "" : "style='cursor:default;'";
+      optsHtml += `
+        <div class="${cls}" ${clickAttr} ${styleCursor}>
+          <div class="opt-circle">${o.k}</div>
+          <div>${o.html}</div>
+        </div>`;
+    });
+    optsHtml += `</div>`;
+  } else {
+    const cm = (picked && typeof picked === "object") ? picked : {};
+    optsHtml += `<div class="opt-list">`;
+    q.items.forEach(sub => {
+      const val = cm[sub.k];
+      let cls = "tf-row";
+      let badgeHtml = "";
+      if (isRev) {
+        if (studyState.recallMode && typeof val === "boolean") {
+          cls += (val === sub.ans) ? " correct" : " wrong";
+        } else if (sub.ans) {
+          cls += " correct";
+        }
+        badgeHtml = `<span class="tag" style="${sub.ans ? "background:var(--ok-bg);color:var(--ok);border-color:var(--ok);" : "background:var(--bad-bg);color:var(--bad);border-color:transparent;"}">${sub.ans ? "✔ Đúng" : "✘ Sai"}</span>`;
+      } else {
+        badgeHtml = `
+          <div class="tf-btns">
+            <button class="tf-btn ${val === true ? "active" : ""}" onclick="studyPickTf('${it.key}', '${sub.k}', true)">Đúng</button>
+            <button class="tf-btn ${val === false ? "active" : ""}" onclick="studyPickTf('${it.key}', '${sub.k}', false)">Sai</button>
+          </div>`;
+      }
+      optsHtml += `
+        <div class="${cls}">
+          <div>${sub.html}</div>
+          <div>${badgeHtml}</div>
+        </div>`;
+    });
+    optsHtml += `</div>`;
+  }
+
+  let revealBlock = "";
+  if (isRev) {
+    revealBlock = `
+      <div class="explain">
+        <div><strong>Bản chất &amp; Giải thích:</strong> ${q.exp}</div>
+        ${it.tip ? `<div class="tip-box">💡 <strong>Mẹo nhớ nhanh:</strong> ${it.tip}</div>` : ""}
+        ${q.warn ? `<div class="warn-note">⚠ ${q.warn}</div>` : ""}
+      </div>`;
+  } else {
+    revealBlock = `
+      <div class="recall-bar">
+        <button class="btn btn-sm btn-primary" onclick="studyRevealOne('${it.key}')">👁️ Xem đáp án &amp; bản chất</button>
+        <span style="font-size:12px;color:var(--muted);">Nhẩm đáp án hoặc bấm chọn trực tiếp để kiểm tra</span>
+      </div>`;
+  }
+
+  return `
+    <article class="${cardCls}">
+      <div class="q-head">
+        <div class="q-num">Câu ${idxInTopic} <span style="font-size:12px;font-weight:500;color:var(--muted)">(${it.examTitle} #${it.origId})</span></div>
+        <div class="q-tags">
+          ${it.inRealExam ? `<span class="tag star">★ Hay ra Đề Thực Chiến</span>` : ""}
+          ${it.isCalc ? `<span class="tag calc">🧮 Tính toán</span>` : ""}
+          <span class="tag">${q.type === "tf" ? "Đúng / Sai" : "Trắc nghiệm"}</span>
+        </div>
+      </div>
+      <div class="q-text">${q.q}</div>
+      ${optsHtml}
+      ${revealBlock}
+      <div class="sq-foot">
+        <div class="sq-status-btns">
+          <button class="btn btn-sm ${st === "mastered" ? "btn-ok-active" : ""}" onclick="setStudyStatus('${it.key}', 'mastered')">${st === "mastered" ? "✓ Đã hiểu rõ" : "✓ Đánh dấu đã hiểu"}</button>
+          <button class="btn btn-sm ${st === "review" ? "btn-flag-active" : ""}" onclick="setStudyStatus('${it.key}', 'review')">${st === "review" ? "⚑ Đang cần ôn" : "⚐ Cần ôn lại"}</button>
+        </div>
+        <button class="scb-link-btn" onclick="openScbDrawer('${topic.drawerTab}', '${topic.drawerSection}')">📖 ${topic.scbTag}</button>
+      </div>
+    </article>`;
+}
+
+function renderStudyList() {
+  const container = document.getElementById("study-list");
+  if (!container) return;
+
+  const pool = getStudyUniqueItems();
+  const qTerm = studyState.search.trim().toLowerCase();
+  const chById = Object.fromEntries((window.STUDY_CHAPTERS || []).map(c => [c.id, c]));
+
+  const filtered = pool.filter(it => {
+    if (studyState.chapter === "real") {
+      if (!it.inRealExam) return false;
+    } else if (studyState.chapter !== "all" && it.chapterId !== studyState.chapter) {
+      return false;
+    }
+    const st = store.study[it.key] || "";
+    if (studyState.filter === "mastered" && st !== "mastered") return false;
+    if (studyState.filter === "review" && st !== "review") return false;
+    if (studyState.filter === "unmastered" && st === "mastered") return false;
+    if (studyState.filter === "calc" && !it.isCalc) return false;
+    if (studyState.filter === "real" && !it.inRealExam) return false;
+    if (qTerm && !it.searchBlob.includes(qTerm)) {
+      const top = getTopicById(it.topicId);
+      const topText = top ? (top.title + " " + top.essence + " " + top.mnemonic).toLowerCase() : "";
+      if (!topText.includes(qTerm)) return false;
+    }
+    return true;
+  });
+
+  if (!filtered.length) {
+    container.innerHTML = `<div class="q-card" style="text-align:center;color:var(--muted);padding:34px;">Không tìm thấy câu hỏi nào khớp bộ lọc. <button class="btn btn-sm" style="margin-left:8px" onclick="studyState.filter='all';studyState.search='';renderStudy()">Xóa bộ lọc</button></div>`;
+    return;
+  }
+
+  const byTopic = new Map();
+  filtered.forEach(it => {
+    if (!byTopic.has(it.topicId)) byTopic.set(it.topicId, []);
+    byTopic.get(it.topicId).push(it);
+  });
+
+  let html = "";
+  (window.STUDY_TOPICS || []).forEach(topic => {
+    const list = byTopic.get(topic.id);
+    if (!list || !list.length) return;
+    const ch = chById[topic.chapterId] || { code: "", color: "#1e40af" };
+    const topicAll = pool.filter(x => x.topicId === topic.id);
+    const topicOk = topicAll.filter(x => store.study[x.key] === "mastered").length;
+    const allOk = topicOk === topicAll.length && topicAll.length > 0;
+
+    html += `
+      <section class="topic-block" id="topic-${topic.id}">
+        <div class="topic-head-card" style="--topic-color:${ch.color}">
+          <div class="topic-top">
+            <div>
+              <div class="topic-meta" style="margin-bottom:5px;">
+                <span class="pill" style="background:${ch.color}18;color:${ch.color}">${ch.code}</span>
+                <span class="tag">${topic.scbTag}</span>
+                <span class="chip ${allOk ? "best" : ""}">✓ ${topicOk}/${topicAll.length} câu đã hiểu</span>
+              </div>
+              <h3 class="topic-title">${topic.title}</h3>
+            </div>
+            <div class="topic-actions">
+              <button class="btn btn-sm" onclick="openScbDrawer('${topic.drawerTab}', '${topic.drawerSection}')">📐 Xem Form SCB</button>
+              <button class="btn btn-sm btn-teal" onclick="startTopicQuiz('${topic.id}')">▶ Test nhanh (${topicAll.length} câu)</button>
+              <button class="btn btn-sm ${allOk ? "btn-ok-active" : ""}" onclick="resetTopicStudyStatus('${topic.id}')" title="Đánh dấu đã hiểu cả nhóm">${allOk ? "✓ Đã xong nhóm" : "✓ Hiểu cả nhóm"}</button>
+            </div>
+          </div>
+          <div class="topic-grid">
+            <div class="topic-box">
+              <div class="topic-box-lbl">💡 Bản chất cốt lõi</div>
+              <div>${topic.essence}</div>
+            </div>
+            <div class="topic-box formula">
+              <div class="topic-box-lbl">📐 Công thức khung SCB</div>
+              <div class="f-eq" style="font-size:13.5px;margin:0;">${topic.formulaHtml}</div>
+            </div>
+            <div class="topic-box mnemonic">
+              <div class="topic-box-lbl">⚡ Mẹo nhớ &amp; Né bẫy</div>
+              <div>${topic.mnemonic}</div>
+            </div>
+          </div>
+        </div>
+        ${list.map((it, idx) => renderStudyQuestionCard(it, idx + 1, topic)).join("")}
+      </section>`;
+  });
+
+  container.innerHTML = html;
+}
+
+// =========================================================================
+// NGĂN KÉO CÔNG THỨC, 5 FORM GIẢI NHANH & 12 BẪY SIÊU CHIẾN BINH
+// =========================================================================
+function openScbDrawer(tab = "formulas", sectionId = null) {
+  closeSettings();
+  drawerState.open = true;
+  drawerState.tab = tab || "formulas";
+  renderScbDrawer();
+  document.getElementById("drawer-backdrop").classList.add("open");
+  document.getElementById("scb-drawer").classList.add("open");
+  if (sectionId) {
+    setTimeout(() => {
+      const el = document.getElementById("scb-sec-" + sectionId);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+        el.classList.add("flash");
+        setTimeout(() => el.classList.remove("flash"), 1400);
+      }
+    }, 60);
+  }
+}
+
+function closeScbDrawer() {
+  drawerState.open = false;
+  const bd = document.getElementById("drawer-backdrop");
+  const dr = document.getElementById("scb-drawer");
+  if (bd) bd.classList.remove("open");
+  if (dr) dr.classList.remove("open");
+}
+
+function setScbDrawerTab(tab) {
+  drawerState.tab = tab;
+  renderScbDrawer();
+}
+
+function renderScbDrawer() {
+  const dr = document.getElementById("scb-drawer");
+  if (!dr) return;
+  let bodyHtml = "";
+  if (drawerState.tab === "formulas") {
+    bodyHtml = (window.SCB_FORMULAS || []).map(sec => `
+      <div class="f-cat" id="scb-sec-${sec.id}">
+        <div class="f-cat-head">
+          <h4>${sec.title}</h4>
+          <span class="tag">${sec.badge}</span>
+        </div>
+        ${sec.items.map(it => `
+          <div class="f-item">
+            <div class="f-name">${it.name}</div>
+            <div class="f-eq">${it.eq}</div>
+            <div class="f-note">${it.note}</div>
+          </div>`).join("")}
+      </div>`).join("");
+  } else if (drawerState.tab === "forms") {
+    bodyHtml = (window.SCB_FORMS || []).map(fm => `
+      <div class="f-cat" id="scb-sec-${fm.id}">
+        <div class="f-cat-head">
+          <h4>${fm.title}</h4>
+          <span class="tag">${fm.badge}</span>
+        </div>
+        ${fm.steps.map(st => `<div class="form-step">${st}</div>`).join("")}
+      </div>`).join("");
+  } else {
+    bodyHtml = (window.SCB_TRAPS || []).map((tr, i) => `
+      <div class="trap-item">
+        <div class="trap-num">${i + 1}</div>
+        <div>
+          <div style="font-weight:800;margin-bottom:2px;">${tr.title}</div>
+          <div style="font-weight:500;">${tr.desc}</div>
+        </div>
+      </div>`).join("");
+  }
+
+  dr.innerHTML = `
+    <div class="drawer-head">
+      <h2>📖 Sổ Tay Siêu Chiến Binh (K23)</h2>
+      <button class="btn btn-sm" onclick="closeScbDrawer()" aria-label="Đóng">✕ Đóng</button>
+    </div>
+    <div class="drawer-tabs">
+      <button class="${drawerState.tab === "formulas" ? "active" : ""}" onclick="setScbDrawerTab('formulas')">📐 Công thức</button>
+      <button class="${drawerState.tab === "forms" ? "active" : ""}" onclick="setScbDrawerTab('forms')">🧭 5 Form giải</button>
+      <button class="${drawerState.tab === "traps" ? "active" : ""}" onclick="setScbDrawerTab('traps')">⚠ 12 Bẫy thi</button>
+    </div>
+    <div class="drawer-body">${bodyHtml}</div>
+  `;
+}
+
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape") { closeSettings(); return; }
-  if (!session || session.view !== "single") return;
+  if (e.key === "Escape") { closeSettings(); closeScbDrawer(); return; }
+  if (currentPage !== "exam" || !session || session.view !== "single") return;
   if (e.key === "ArrowRight") stepSingle(1);
   if (e.key === "ArrowLeft") stepSingle(-1);
 });
