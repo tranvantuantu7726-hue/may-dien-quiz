@@ -149,7 +149,7 @@ window.EXAM_SETS = [
           },
           {
             "k": "c",
-            "html": "<span class=\"math\">n<sub>1</sub> = <span class=\"frac\"><span>60f<sub>1</sub></span><span>f<sub>1</sub>p</span></span></span>"
+            "html": "<span class=\"math\">n<sub>1</sub> = <span class=\"frac\"><span>60f<sub>1</sub></span><span>f<sub>1p</sub></span></span></span>"
           },
           {
             "k": "d",
@@ -191,19 +191,19 @@ window.EXAM_SETS = [
         "opts": [
           {
             "k": "a",
-            "html": "<span class=\"math\">k<sub>e</sub> = <span class=\"frac\"><span>w<sub>1</sub>k<sub>r1</sub></span><span>w<sub>2</sub>k<sub>r2</sub></span></span></span>"
+            "html": "<span class=\"math\">k<sub>e</sub> = <span class=\"frac\"><span>w<sub>1k</sub><sub>r1</sub></span><span>w<sub>2k</sub><sub>r2</sub></span></span></span>"
           },
           {
             "k": "b",
-            "html": "<span class=\"math\">k<sub>e</sub> = <span class=\"frac\"><span>w<sub>1</sub>k<sub>dq1</sub></span><span>w<sub>2</sub>k<sub>dq2</sub></span></span>.</span>"
+            "html": "<span class=\"math\">k<sub>e</sub> = <span class=\"frac\"><span>w<sub>1k</sub><sub>dq1</sub></span><span>w<sub>2k</sub><sub>dq2</sub></span></span>.</span>"
           },
           {
             "k": "c",
-            "html": "<span class=\"math\">k<sub>e</sub> = <span class=\"frac\"><span>m<sub>1</sub>w<sub>1</sub>k<sub>r1</sub></span><span>m<sub>2</sub>w<sub>2</sub>k<sub>r2</sub></span></span></span>"
+            "html": "<span class=\"math\">k<sub>e</sub> = <span class=\"frac\"><span>m<sub>1w</sub><sub>1k</sub><sub>r1</sub></span><span>m<sub>2w</sub><sub>2k</sub><sub>r2</sub></span></span></span>"
           },
           {
             "k": "d",
-            "html": "<span class=\"math\">k<sub>e</sub> = <span class=\"frac\"><span>m<sub>1</sub>w<sub>1</sub>k<sub>dq1</sub></span><span>m<sub>2</sub>w<sub>2</sub>k<sub>dq2</sub></span></span>.</span>"
+            "html": "<span class=\"math\">k<sub>e</sub> = <span class=\"frac\"><span>m<sub>1w</sub><sub>1k</sub><sub>dq1</sub></span><span>m<sub>2w</sub><sub>2k</sub><sub>dq2</sub></span></span>.</span>"
           }
         ],
         "ans": "b",
@@ -388,7 +388,7 @@ window.EXAM_SETS = [
         ],
         "ans": "b",
         "exp": "Hệ số quấn rải <strong>k<sub>r</sub> = E<sub>q</sub> / (q·E<sub>s</sub>) = sin(qα/2) / [q·sin(α/2)]</strong> (cả hai dạng định nghĩa và lượng giác đều đúng; còn tích k<sub>r</sub>·k<sub>n</sub> là hệ số dây quấn k<sub>dq</sub>).",
-        "warn": "Cảnh báo lỗi trộn đáp án trên Azota: 'Cả câu a và b đều đúng' xuất phát từ đề gốc đặt 2 công thức đúng kᵣ = E<sub>q</sub>/(qE_s) và sin(qα/2)/[q sin(α/2)] ở vị trí a và b."
+        "warn": "Cảnh báo lỗi trộn đáp án trên Azota: 'Cả câu a và b đều đúng' xuất phát từ đề gốc đặt 2 công thức đúng kᵣ = E<sub>q</sub>/(qE<sub>s</sub>) và sin(qα/2)/[q sin(α/2)] ở vị trí a và b."
       },
       {
         "id": 16,
@@ -500,11 +500,11 @@ window.EXAM_SETS = [
         "opts": [
           {
             "k": "a",
-            "html": "<span class=\"math\">M<sub>mm</sub> = <span class=\"frac\"><span>p m<sub>1</sub> U<sub>1</sub>² r<sub>2</sub>'</span><span>2πf<sub>1</sub> [(r<sub>1</sub> + σ<sub>1</sub>r<sub>2</sub>')² + (x<sub>1</sub> + σ<sub>1</sub>x<sub>2</sub>')²]</span></span></span>"
+            "html": "<span class=\"math\">M<sub>mm</sub> = <span class=\"frac\"><span>p m<sub>1</sub> U<sub>1</sub>² r<sub>2</sub>'</span><span>2πf<sub>1</sub> [(r<sub>1</sub> + σ<sub>1r</sub><sub>2</sub>')² + (x<sub>1</sub> + σ<sub>1x</sub><sub>2</sub>')²]</span></span></span>"
           },
           {
             "k": "b",
-            "html": "<span class=\"math\">M<sub>đt</sub> = <span class=\"frac\"><span>p m<sub>1</sub> U<sub>1</sub>² (r<sub>2</sub>'/s)</span><span>2πf<sub>1</sub> [(r<sub>1</sub> + σ<sub>1</sub>r<sub>2</sub>'/s)² + (x<sub>1</sub> + σ<sub>1</sub>x<sub>2</sub>')²]</span></span></span>"
+            "html": "<span class=\"math\">M<sub>đt</sub> = <span class=\"frac\"><span>p m<sub>1</sub> U<sub>1</sub>² (r<sub>2</sub>'/s)</span><span>2πf<sub>1</sub> [(r<sub>1</sub> + σ<sub>1r</sub><sub>2</sub>'/s)² + (x<sub>1</sub> + σ<sub>1x</sub><sub>2</sub>')²]</span></span></span>"
           },
           {
             "k": "c",
@@ -516,7 +516,7 @@ window.EXAM_SETS = [
           }
         ],
         "ans": "b",
-        "exp": "Công thức chính xác của mô-men điện từ M<sub>đt</sub> theo mạch thay thế hình L có hệ số σ<sub>1</sub>: <strong>M<sub>đt</sub> = p·m<sub>1</sub>·U<sub>1</sub>²·(r<sub>2</sub>'/s) / {2πf<sub>1</sub>[(r<sub>1</sub> + σ<sub>1</sub>r<sub>2</sub>'/s)² + (x<sub>1</sub> + σ<sub>1</sub>x<sub>2</sub>')²]}</strong>; dạng gần đúng khi lấy σ<sub>1</sub> ≈ 1 cũng đúng. Tránh nhầm với công thức không có hệ số trượt s — đó là mô-men <em>mở máy</em> M<sub>mm</sub> (ứng với s = 1).",
+        "exp": "Công thức chính xác của mô-men điện từ M<sub>đt</sub> theo mạch thay thế hình L có hệ số σ<sub>1</sub>: <strong>M<sub>đt</sub> = p·m<sub>1</sub>·U<sub>1</sub>²·(r<sub>2</sub>'/s) / {2πf<sub>1</sub>[(r<sub>1</sub> + σ<sub>1r</sub><sub>2</sub>'/s)² + (x<sub>1</sub> + σ<sub>1x</sub><sub>2</sub>')²]}</strong>; dạng gần đúng khi lấy σ<sub>1</sub> ≈ 1 cũng đúng. Tránh nhầm với công thức không có hệ số trượt s — đó là mô-men <em>mở máy</em> M<sub>mm</sub> (ứng với s = 1).",
         "warn": "Cảnh báo lỗi trộn đáp án trên Azota: Đề gốc thường đặt cả (b) và (d) ở vị trí a và b nên có đáp án 'Cả câu a và b đều đúng'."
       }
     ]
@@ -1179,11 +1179,11 @@ window.EXAM_SETS = [
           },
           {
             "k": "c",
-            "html": "<span class=\"math\">n = <span class=\"frac\"><span>U</span><span>C<sub>e</sub>Φ</span></span> − <span class=\"frac\"><span>R<sub>ư</sub> + R<sub>f</sub></span><span>C<sub>e</sub>C<sub>M</sub>Φ²</span></span> M</span>"
+            "html": "<span class=\"math\">n = <span class=\"frac\"><span>U</span><span>C<sub>e</sub>Φ</span></span> − <span class=\"frac\"><span>R<sub>ư</sub> + R<sub>f</sub></span><span>C<sub>eC</sub><sub>M</sub>Φ²</span></span> M</span>"
           },
           {
             "k": "d",
-            "html": "<span class=\"math\">n = <span class=\"frac\"><span>C<sub>e</sub>Φ</span><span>U − I<sub>ư</sub>R<sub>ư</sub></span></span></span>"
+            "html": "<span class=\"math\">n = <span class=\"frac\"><span>C<sub>e</sub>Φ</span><span>U − I<sub>ưR</sub><sub>ư</sub></span></span></span>"
           }
         ],
         "ans": "a",
@@ -1501,11 +1501,11 @@ window.EXAM_SETS = [
         "opts": [
           {
             "k": "a",
-            "html": "<span class=\"math\">n = <span class=\"frac\"><span>U</span><span>C<sub>e</sub>Φ</span></span> − <span class=\"frac\"><span>R<sub>ư</sub> + R<sub>f</sub></span><span>C<sub>e</sub>C<sub>M</sub>Φ²</span></span> M</span>"
+            "html": "<span class=\"math\">n = <span class=\"frac\"><span>U</span><span>C<sub>e</sub>Φ</span></span> − <span class=\"frac\"><span>R<sub>ư</sub> + R<sub>f</sub></span><span>C<sub>eC</sub><sub>M</sub>Φ²</span></span> M</span>"
           },
           {
             "k": "b",
-            "html": "<span class=\"math\">n = <span class=\"frac\"><span>U</span><span>C<sub>e</sub>Φ</span></span> + <span class=\"frac\"><span>R<sub>ư</sub> + R<sub>f</sub></span><span>C<sub>e</sub>C<sub>M</sub>Φ²</span></span> M</span>"
+            "html": "<span class=\"math\">n = <span class=\"frac\"><span>U</span><span>C<sub>e</sub>Φ</span></span> + <span class=\"frac\"><span>R<sub>ư</sub> + R<sub>f</sub></span><span>C<sub>eC</sub><sub>M</sub>Φ²</span></span> M</span>"
           },
           {
             "k": "c",
@@ -1517,7 +1517,7 @@ window.EXAM_SETS = [
           }
         ],
         "ans": "a",
-        "exp": "<strong>Đặc tính cơ</strong> là quan hệ tốc độ theo mô-men n = f(M): thay I<sub>ư</sub> = M / (C<sub>M</sub>Φ) vào đặc tính tốc độ ta được <strong>n = U/(C<sub>e</sub>Φ) − [(R<sub>ư</sub> + R<sub>f</sub>)/(C<sub>e</sub>C<sub>M</sub>Φ²)] · M</strong>."
+        "exp": "<strong>Đặc tính cơ</strong> là quan hệ tốc độ theo mô-men n = f(M): thay I<sub>ư</sub> = M / (C<sub>M</sub>Φ) vào đặc tính tốc độ ta được <strong>n = U/(C<sub>e</sub>Φ) − [(R<sub>ư</sub> + R<sub>f</sub>)/(C<sub>eC</sub><sub>M</sub>Φ²)] · M</strong>."
       },
       {
         "id": 40,
@@ -1830,7 +1830,7 @@ window.EXAM_SETS = [
           }
         ],
         "ans": "b",
-        "exp": "Thành phần điện kháng của điện áp ngắn mạch phần trăm có 3 cách tính tương đương: <strong>U<sub>nx</sub>% = (I<sub>1đm</sub>X<sub>n</sub>/U<sub>1đm</sub>)·100% = U<sub>n</sub>%·sinφ<sub>n</sub> = √(U<sub>n</sub>%² − U<sub>nr</sub>%²)</strong> → Cả 3 đều đúng."
+        "exp": "Thành phần điện kháng của điện áp ngắn mạch phần trăm có 3 cách tính tương đương: <strong>U<sub>nx</sub>% = (I<sub>1đmX</sub><sub>n</sub>/U<sub>1đm</sub>)·100% = U<sub>n</sub>%·sinφ<sub>n</sub> = √(U<sub>n</sub>%² − U<sub>nr</sub>%²)</strong> → Cả 3 đều đúng."
       },
       {
         "id": 2,
@@ -2212,7 +2212,7 @@ window.EXAM_SETS = [
           }
         ],
         "ans": "d",
-        "exp": "Thành phần điện trở của điện áp ngắn mạch phần trăm có các dạng biểu diễn tương đương đều đúng: <strong>U<sub>nr</sub>% = (I<sub>1đm</sub>R<sub>n</sub> / U<sub>1đm</sub>)·100% = (P<sub>n</sub> / S<sub>đm</sub>)·100% = U<sub>n</sub>%·cosφ<sub>n</sub></strong>."
+        "exp": "Thành phần điện trở của điện áp ngắn mạch phần trăm có các dạng biểu diễn tương đương đều đúng: <strong>U<sub>nr</sub>% = (I<sub>1đmR</sub><sub>n</sub> / U<sub>1đm</sub>)·100% = (P<sub>n</sub> / S<sub>đm</sub>)·100% = U<sub>n</sub>%·cosφ<sub>n</sub></strong>."
       },
       {
         "id": 17,
@@ -2292,7 +2292,7 @@ window.EXAM_SETS = [
           }
         ],
         "ans": "c",
-        "exp": "Hiệu suất của máy biến áp có hai dạng biểu thức tương đương đều đúng: dạng định nghĩa <strong>η% = (P<sub>2</sub> / P<sub>1</sub>)·100%</strong> và dạng khai triển theo hệ số tải β: <strong>η% = [1 − (P<sub>0</sub> + β²P<sub>n</sub>)/(βS<sub>đm</sub>cosφ<sub>2</sub> + P<sub>0</sub> + β²P<sub>n</sub>)]·100%</strong>."
+        "exp": "Hiệu suất của máy biến áp có hai dạng biểu thức tương đương đều đúng: dạng định nghĩa <strong>η% = (P<sub>2</sub> / P<sub>1</sub>)·100%</strong> và dạng khai triển theo hệ số tải β: <strong>η% = [1 − (P<sub>0</sub> + β²P<sub>n</sub>)/(βS<sub>đmcos</sub>φ<sub>2</sub> + P<sub>0</sub> + β²P<sub>n</sub>)]·100%</strong>."
       },
       {
         "id": 20,
@@ -2500,7 +2500,7 @@ window.EXAM_SETS = [
           }
         ],
         "ans": "a",
-        "exp": "Theo định luật Kirchhoff 2 cho mạch sơ cấp MBA (<span class=\"dot\">U</span><sub>1</sub> + <span class=\"dot\">E</span><sub>1</sub> = <span class=\"dot\">I</span><sub>1</sub>Z<sub>1</sub>): <strong><span class=\"dot\">U</span><sub>1</sub> = −<span class=\"dot\">E</span><sub>1</sub> + <span class=\"dot\">I</span><sub>1</sub>·Z<sub>1</sub></strong>."
+        "exp": "Theo định luật Kirchhoff 2 cho mạch sơ cấp MBA (<span class=\"dot\">U</span><sub>1</sub> + <span class=\"dot\">E</span><sub>1</sub> = <span class=\"dot\">I</span><sub>1Z</sub><sub>1</sub>): <strong><span class=\"dot\">U</span><sub>1</sub> = −<span class=\"dot\">E</span><sub>1</sub> + <span class=\"dot\">I</span><sub>1</sub>·Z<sub>1</sub></strong>."
       },
       {
         "id": 28,
@@ -2605,7 +2605,7 @@ window.EXAM_SETS = [
             "ans": false
           }
         ],
-        "exp": "Khi không tải, dòng I<sub>0</sub> rất nhỏ nên tổn hao đồng sơ cấp R<sub>1</sub>I<sub>0</sub>² không đáng kể, còn thứ cấp I<sub>2</sub> = 0 ⇒ <strong>P<sub>0</sub> ≈ Δp<sub>Fe</sub> (tổn hao sắt từ trong lõi thép)</strong> → Chỉ ý <strong>a) Đúng</strong>."
+        "exp": "Khi không tải, dòng I<sub>0</sub> rất nhỏ nên tổn hao đồng sơ cấp R<sub>1I</sub><sub>0</sub>² không đáng kể, còn thứ cấp I<sub>2</sub> = 0 ⇒ <strong>P<sub>0</sub> ≈ Δp<sub>Fe</sub> (tổn hao sắt từ trong lõi thép)</strong> → Chỉ ý <strong>a) Đúng</strong>."
       }
     ]
   },
@@ -3808,7 +3808,7 @@ window.EXAM_SETS = [
           },
           {
             "k": "c",
-            "html": "<span class=\"math\">n<sub>1</sub> = <span class=\"frac\"><span>60f<sub>1</sub></span><span>f<sub>1</sub>p</span></span></span>"
+            "html": "<span class=\"math\">n<sub>1</sub> = <span class=\"frac\"><span>60f<sub>1</sub></span><span>f<sub>1p</sub></span></span></span>"
           },
           {
             "k": "d",
@@ -3826,7 +3826,7 @@ window.EXAM_SETS = [
         "opts": [
           {
             "k": "a",
-            "html": "<span class=\"math\">M<sub>mm</sub> = <span class=\"frac\"><span>p m<sub>1</sub> U<sub>1</sub>² r<sub>2</sub>'</span><span>2πf<sub>1</sub> [(r<sub>1</sub> + σ<sub>1</sub>r<sub>2</sub>')² + (x<sub>1</sub> + σ<sub>1</sub>x<sub>2</sub>')²]</span></span></span>"
+            "html": "<span class=\"math\">M<sub>mm</sub> = <span class=\"frac\"><span>p m<sub>1</sub> U<sub>1</sub>² r<sub>2</sub>'</span><span>2πf<sub>1</sub> [(r<sub>1</sub> + σ<sub>1r</sub><sub>2</sub>')² + (x<sub>1</sub> + σ<sub>1x</sub><sub>2</sub>')²]</span></span></span>"
           },
           {
             "k": "b",
@@ -4273,7 +4273,7 @@ window.EXAM_SETS = [
         "opts": [
           {
             "k": "a",
-            "html": "<span class=\"math\">M<sub>đt</sub> = <span class=\"frac\"><span>p m<sub>1</sub> U<sub>1</sub>² (r<sub>2</sub>'/s)</span><span>2πf<sub>1</sub> [(r<sub>1</sub> + σ<sub>1</sub>r<sub>2</sub>'/s)² + (x<sub>1</sub> + σ<sub>1</sub>x<sub>2</sub>')²]</span></span></span>"
+            "html": "<span class=\"math\">M<sub>đt</sub> = <span class=\"frac\"><span>p m<sub>1</sub> U<sub>1</sub>² (r<sub>2</sub>'/s)</span><span>2πf<sub>1</sub> [(r<sub>1</sub> + σ<sub>1r</sub><sub>2</sub>'/s)² + (x<sub>1</sub> + σ<sub>1x</sub><sub>2</sub>')²]</span></span></span>"
           },
           {
             "k": "b",
