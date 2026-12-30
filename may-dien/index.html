@@ -776,7 +776,17 @@ function fmtTime(s) {
 function getExamById(id) { return window.EXAM_SETS.find(e => e.id === id); }
 
 function stripTextKey(html) {
-  return String(html || "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim().toLowerCase().slice(0, 110);
+  return String(html || "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim().toLowerCase().replace(/[:.\s]+$/g, "");
+}
+
+function getQuestionDedupKey(q) {
+  const qText = stripTextKey(q.q);
+  const rawList = q.type === "tf" ? (q.items || []) : (q.opts || []);
+  const normOpts = rawList
+    .map(o => stripTextKey(o.html).replace(/^[a-d]\s*[\/.)]\s*/i, ""))
+    .sort()
+    .join("|");
+  return `${q.type}::${qText}::${normOpts}`;
 }
 
 // Count unique pool size for selected mix topics
@@ -785,7 +795,7 @@ function getMixPoolCount(topicIds) {
   topicIds.forEach(tid => {
     const ex = getExamById(tid);
     if (!ex) return;
-    ex.questions.forEach(q => seen.add(stripTextKey(q.q)));
+    ex.questions.forEach(q => seen.add(getQuestionDedupKey(q)));
   });
   return seen.size;
 }
@@ -855,7 +865,7 @@ function generateMixQuestions(cfg) {
     if (!ex) return;
     const items = [];
     shuffleArr(ex.questions).forEach(q => {
-      const k = stripTextKey(q.q);
+      const k = getQuestionDedupKey(q);
       if (seen.has(k)) return;
       seen.add(k);
       items.push({ ...q, _srcExamId: ex.id, _srcTitle: ex.title, _origId: q.id });
@@ -1536,22 +1546,25 @@ function renderExam() {
 let _studyPoolCache = null;
 function getStudyUniqueItems() {
   if (_studyPoolCache) return _studyPoolCache;
-  const seen = new Set();
+  const seenFull = new Set();
+  const seenText = new Set();
   const items = [];
   const topicToChapter = Object.fromEntries((window.STUDY_TOPICS || []).map(t => [t.id, t.chapterId]));
-  // Prefer the 5 main chapter sets first so every question has its canonical chapter source,
-  // then include any unique question from rd51kd if not already present.
+  // Prefer the 5 main chapter sets first so every question has its canonical chapter source;
+  // rd51kd is a 20-question composite exam drawn from the 5 chapters (already tagged inRealExam).
   const orderedExamIds = [...DEFAULT_CHAPTER_IDS, "rd51kd"];
   orderedExamIds.forEach(eid => {
     const ex = getExamById(eid);
     if (!ex) return;
     ex.questions.forEach(rawQ => {
-      const kText = stripTextKey(rawQ.q);
-      if (seen.has(kText)) return;
-      seen.add(kText);
+      const resolved = resolveQ(eid, rawQ);
+      const kFull = getQuestionDedupKey(resolved);
+      const kStem = `${resolved.type}::${stripTextKey(resolved.q)}`;
+      if (eid === "rd51kd" ? seenText.has(kStem) : seenFull.has(kFull)) return;
+      seenFull.add(kFull);
+      seenText.add(kStem);
       const key = `${eid}:${rawQ.id}`;
       const meta = (window.QUESTION_META && window.QUESTION_META[key]) || { topicId: "mdmc_dai_cuong", isCalc: false, inRealExam: false, tip: "" };
-      const resolved = resolveQ(eid, rawQ);
       items.push({
         key,
         examId: eid,

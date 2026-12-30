@@ -726,7 +726,7 @@ window.QUESTION_META = {
   "wczd3t:4": {
     "topicId": "mdmc_cong_suat",
     "isCalc": false,
-    "inRealExam": false,
+    "inRealExam": true,
     "tip": "Hiệu suất η% = (P₂/P₁)·100 = (1 − ΣΔP/P₁)·100."
   },
   "wczd3t:5": {
@@ -846,7 +846,7 @@ window.QUESTION_META = {
   "wczd3t:24": {
     "topicId": "mdmc_van_hanh",
     "isCalc": false,
-    "inRealExam": false,
+    "inRealExam": true,
     "tip": "3 cách chỉnh tốc độ ĐC DC: thay đổi U đặt vào phần ứng, thay đổi Φ (kích từ), thêm R_f vào mạch phần ứng."
   },
   "wczd3t:25": {
@@ -1044,7 +1044,7 @@ window.QUESTION_META = {
   "4bcddd:7": {
     "topicId": "mba_tinh_toan",
     "isCalc": true,
-    "inRealExam": true,
+    "inRealExam": false,
     "tip": "P₂ = β·S_đm·cosφ₂ = 0,5 × 60 × 0,9 = 27 kW (cẩn thận không cộng tổn hao vào P₂!)."
   },
   "4bcddd:8": {
@@ -1062,7 +1062,7 @@ window.QUESTION_META = {
   "4bcddd:10": {
     "topicId": "mba_tinh_toan",
     "isCalc": true,
-    "inRealExam": true,
+    "inRealExam": false,
     "tip": "Ở β = 1: tính gần đúng trực tiếp P₁ = S_đm·cosφ₁ = 60×0,9 = 54 kW (nếu cộng thêm tổn hao thì P₁ = 55,702 kW)."
   },
   "4bcddd:11": {
