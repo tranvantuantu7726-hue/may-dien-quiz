@@ -22,7 +22,7 @@ window.STUDY_CHAPTERS = [
     "code": "Chương 3",
     "title": "Lý Luận & Dây Quấn MĐXC",
     "color": "#7c3aed",
-    "summary": "Dây quấn 1 lớp/2 lớp, phân bố rãnh q, góc lệch α, cực thật vs cực giả, hệ số k_r · k_n · k_dq & s.đ.đ dây quấn AC."
+    "summary": "Dây quấn 1 lớp/2 lớp, phân bố rãnh q, góc lệch α, cực thật vs cực giả, hệ số k<sub>r</sub> · k<sub>n</sub> · k<sub>dq</sub> & s.đ.đ dây quấn AC."
   },
   {
     "id": "kdb",
@@ -30,7 +30,7 @@ window.STUDY_CHAPTERS = [
     "code": "Chương 4",
     "title": "Máy Điện Không Đồng Bộ (KĐB)",
     "color": "#be123c",
-    "summary": "Tốc độ đồng bộ n₁, hệ số trượt s, giản đồ công suất P₁ → P_đt → P_cơ → P₂, mô-men, đọc nhãn Y/Δ, mở máy & Dahlander."
+    "summary": "Tốc độ đồng bộ n₁, hệ số trượt s, giản đồ công suất P₁ → P<sub>đt</sub> → P<sub>cơ</sub> → P₂, mô-men, đọc nhãn Y/Δ, mở máy & Dahlander."
   },
   {
     "id": "db",
@@ -63,16 +63,16 @@ window.STUDY_TOPICS = [
     "drawerSection": "mdmc",
     "essence": "Dây quấn phần ứng MĐMC chia làm 2 họ: <b>Xếp</b> (mắc song song nhiều nhánh → dòng lớn, áp thấp) và <b>Sóng</b> (mắc nối tiếp nhiều phần tử → áp cao, dòng nhỏ). Dùng bàn tay phải cho Máy phát (sinh E), bàn tay trái cho lực/mô-men.",
     "formulaHtml": "Xếp đơn: <b>a = p</b> · Xếp phức tạp: <b>a = m·p</b> · Sóng đơn: <b>a = 1</b> · Sóng phức tạp: <b>a = m</b> · Bước quấn: <b>y₁ = Z/(2p) ± ε</b>",
-    "mnemonic": "<b>Phải Phát (E_ư) – Trái Lực (F, M_đt) – Nút chai / Nắm tay phải (Φ)</b>. Sóng luôn không có p (a = 1 hoặc m); Xếp luôn nhân thêm p (a = p hoặc m·p)!"
+    "mnemonic": "<b>Phải Phát (E<sub>ư</sub>) – Trái Lực (F, M<sub>đt</sub>) – Nút chai / Nắm tay phải (Φ)</b>. Sóng luôn không có p (a = 1 hoặc m); Xếp luôn nhân thêm p (a = p hoặc m·p)!"
   },
   {
     "id": "mdmc_sdd_momen",
     "chapterId": "mdmc",
-    "title": "Sức điện động E_ư, Hệ số C_E · C_M, Từ thông Φ & Mô-men",
-    "scbTag": "SCB Tr.4 · Đính chính C_M",
+    "title": "Sức điện động E<sub>ư</sub>, Hệ số C<sub>E</sub> · C<sub>M</sub>, Từ thông Φ & Mô-men",
+    "scbTag": "SCB Tr.4 · Đính chính C<sub>M</sub>",
     "drawerTab": "formulas",
     "drawerSection": "mdmc",
-    "essence": "Sức điện động tỉ lệ với tốc độ quay n và từ thông Φ; còn mô-men điện từ tỉ lệ với dòng phần ứng I_ư và từ thông Φ. Hằng số C_M lớn gấp 30/π ≈ 9,55 lần C_E để đảm bảo bảo toàn công suất P_đt = E_ư·I_ư = M_đt·ω.",
+    "essence": "Sức điện động tỉ lệ với tốc độ quay n và từ thông Φ; còn mô-men điện từ tỉ lệ với dòng phần ứng I<sub>ư</sub> và từ thông Φ. Hằng số C<sub>M</sub> lớn gấp 30/π ≈ 9,55 lần C<sub>E</sub> để đảm bảo bảo toàn công suất P<sub>đt</sub> = E<sub>ư</sub>·I<sub>ư</sub> = M<sub>đt</sub>·ω.",
     "formulaHtml": "E<sub>ư</sub> = C<sub>E</sub>Φn (C<sub>E</sub> = pN / 60a) · M<sub>đt</sub> = C<sub>M</sub>ΦI<sub>ư</sub> = 9,55·P<sub>đt</sub>/n (C<sub>M</sub> = <b>pN / 2πa</b>) · Φ = B<sub>δtb</sub>·τ·l<sub>δ</sub>",
     "mnemonic": "<b>Cảnh báo bẫy SCB Tr.4:</b> Sách gốc in nhầm C<sub>M</sub> = pN/60a; công thức đúng bắt buộc phải là <b>C<sub>M</sub> = pN/(2πa)</b> (mẫu 2πa, còn C<sub>E</sub> mẫu 60a)!"
   },
@@ -83,18 +83,18 @@ window.STUDY_TOPICS = [
     "scbTag": "SCB Tr.7–9 · Form 1 MĐMC",
     "drawerTab": "forms",
     "drawerSection": "form_mdmc",
-    "essence": "Đây là xương sống của bài tập MĐMC: <b>Máy phát</b> sinh ra E_ư lớn hơn U đầu cực (E_ư > U) và dòng phần ứng phải cấp cho cả tải lẫn kích từ (I_ư = I + I_t). <b>Động cơ</b> nhận U lưới lớn hơn E_ư (U > E_ư) và dòng lưới tách ra phần ứng + kích từ (I_ư = I − I_t).",
+    "essence": "Đây là xương sống của bài tập MĐMC: <b>Máy phát</b> sinh ra E<sub>ư</sub> lớn hơn U đầu cực (E<sub>ư</sub> > U) và dòng phần ứng phải cấp cho cả tải lẫn kích từ (I<sub>ư</sub> = I + I<sub>t</sub>). <b>Động cơ</b> nhận U lưới lớn hơn E<sub>ư</sub> (U > E<sub>ư</sub>) và dòng lưới tách ra phần ứng + kích từ (I<sub>ư</sub> = I − I<sub>t</sub>).",
     "formulaHtml": "<b>MF:</b> E<sub>ư</sub> = U + I<sub>ư</sub>R<sub>ư</sub> + 2ΔU<sub>tx</sub>; I<sub>ư</sub> = I<sub>đm</sub> + I<sub>t</sub> (//) &nbsp;|&nbsp; <b>ĐC:</b> E<sub>ư</sub> = U − I<sub>ư</sub>R<sub>ư</sub> − 2ΔU<sub>tx</sub>; I<sub>ư</sub> = I<sub>đm</sub> − I<sub>t</sub> (//) &nbsp;|&nbsp; Độc lập & Nối tiếp: I<sub>ư</sub> = I<sub>đm</sub>",
     "mnemonic": "Quy tắc dấu bất biến: <b>Phát (+) vì E > U</b> (máy phải tạo dư để bù sụt áp), <b>Động (−) vì U > E</b> (lưới phải thắng sức phản điện động)."
   },
   {
     "id": "mdmc_cong_suat",
     "chapterId": "mdmc",
-    "title": "Công suất định mức, Giản đồ P_đt, Tổn hao & Hiệu suất η",
+    "title": "Công suất định mức, Giản đồ P<sub>đt</sub>, Tổn hao & Hiệu suất η",
     "scbTag": "SCB Tr.5–6 · Giản đồ năng lượng",
     "drawerTab": "formulas",
     "drawerSection": "mdmc",
-    "essence": "<b>P_đm luôn là công suất ĐẦU RA có ích (P₂)</b>: với Máy phát là công suất điện ở đầu cực (P_đm = U_đm·I_đm); với Động cơ là công suất cơ trên đầu trục (P_đm = η·U_đm·I_đm). Công suất điện từ P_đt = E_ư·I_ư là cầu nối giữa phần điện và phần cơ.",
+    "essence": "<b>P<sub>đm</sub> luôn là công suất ĐẦU RA có ích (P₂)</b>: với Máy phát là công suất điện ở đầu cực (P<sub>đm</sub> = U<sub>đm</sub>·I<sub>đm</sub>); với Động cơ là công suất cơ trên đầu trục (P<sub>đm</sub> = η·U<sub>đm</sub>·I<sub>đm</sub>). Công suất điện từ P<sub>đt</sub> = E<sub>ư</sub>·I<sub>ư</sub> là cầu nối giữa phần điện và phần cơ.",
     "formulaHtml": "<b>MF:</b> I<sub>đm</sub> = P<sub>đm</sub>/U<sub>đm</sub>; P<sub>đt</sub> = P<sub>2</sub> + ΔP<sub>Cu.ư</sub> &nbsp;|&nbsp; <b>ĐC:</b> I<sub>đm</sub> = P<sub>đm</sub>/(ηU<sub>đm</sub>); P<sub>đt</sub> = P<sub>1</sub> − ΔP<sub>Cu.ư</sub> − ΔP<sub>Cu.t</sub> = P<sub>2</sub> + ΔP<sub>Fe</sub> + ΔP<sub>cơ</sub> + ΔP<sub>f</sub>",
     "mnemonic": "Nhìn công thức I<sub>đm</sub> có <b>η ở mẫu</b> ⇒ chắc chắn là <b>Động cơ</b>; không có η ⇒ là <b>Máy phát</b>. Hiệu suất luôn η = P₂/P₁ = 1 − ΣΔP/P₁."
   },
@@ -105,7 +105,7 @@ window.STUDY_TOPICS = [
     "scbTag": "SCB · Lý thuyết đặc tính",
     "drawerTab": "formulas",
     "drawerSection": "mdmc",
-    "essence": "Dòng phần ứng sinh ra s.t.đ phản ứng phần ứng F_ư làm méo (ngang trục F_ưq) và khi dịch chổi than góc β sẽ khử/trợ từ (dọc trục F_ưd). Các đường đặc tính giữ cố định các biến phụ để khảo sát quan hệ 2 đại lượng chính.",
+    "essence": "Dòng phần ứng sinh ra s.t.đ phản ứng phần ứng F<sub>ư</sub> làm méo (ngang trục F<sub>ưq</sub>) và khi dịch chổi than góc β sẽ khử/trợ từ (dọc trục F<sub>ưd</sub>). Các đường đặc tính giữ cố định các biến phụ để khảo sát quan hệ 2 đại lượng chính.",
     "formulaHtml": "A = I<sub>ư</sub>N / (2a·πD<sub>ư</sub>) · F<sub>ưmax</sub> = A·τ/2 · Dịch chổi than β: <b>F<sub>ưd</sub> = (2β/τ)·F<sub>ưmax</sub></b>, <b>F<sub>ưq</sub> = (1 − 2β/τ)·F<sub>ưmax</sub></b> · Đặc tính cơ: n = U/(C<sub>E</sub>Φ) − R<sub>ư</sub>/(C<sub>E</sub>C<sub>M</sub>Φ²)·M",
     "mnemonic": "Nhớ nhanh 4 đặc tính MF: <b>Không tải</b> E₀(I<sub>t</sub>) khi I=0; <b>Ngoài</b> U(I) khi I<sub>t</sub>=const; <b>Tải</b> U(I<sub>t</sub>) khi I=const; <b>Điều chỉnh</b> I<sub>t</sub>(I) khi U=const. ĐC: Tốc độ n(I<sub>ư</sub>), Cơ n(M)."
   },
@@ -116,7 +116,7 @@ window.STUDY_TOPICS = [
     "scbTag": "SCB · Vận hành MĐMC",
     "drawerTab": "formulas",
     "drawerSection": "mdmc",
-    "essence": "Máy phát tự kích cần đủ từ dư + chiều kích từ trợ từ + R_t < R_th. Khi mở máy ĐC, lúc n = 0 nên E_ư = 0 khiến I_mm = U/R_ư rất lớn → phải thêm R_f hoặc giảm áp U. Điều chỉnh tốc độ suy thẳng từ phương trình n = (U − I_ư·R_ư)/(C_E·Φ).",
+    "essence": "Máy phát tự kích cần đủ từ dư + chiều kích từ trợ từ + R<sub>t</sub> < R<sub>th</sub>. Khi mở máy ĐC, lúc n = 0 nên E<sub>ư</sub> = 0 khiến I<sub>mm</sub> = U/R_ư rất lớn → phải thêm R<sub>f</sub> hoặc giảm áp U. Điều chỉnh tốc độ suy thẳng từ phương trình n = (U − I<sub>ư</sub>·R<sub>ư</sub>)/(C<sub>E</sub>·Φ).",
     "formulaHtml": "n = (U − I<sub>ư</sub>(R<sub>ư</sub> + R<sub>f</sub>)) / (C<sub>E</sub>Φ) ⇒ <b>3 cách chỉnh tốc độ:</b> (1) Thay đổi U, (2) Thay đổi Φ (qua R<sub>kt</sub>), (3) Thêm R<sub>f</sub> nối tiếp phần ứng.",
     "mnemonic": "<b>Ghép // MF 1 chiều:</b> chỉ cần <b>cùng điện áp U</b> và <b>đúng cực tính (+ với +, − với −)</b> (không cần tần số/pha như xoay chiều!)."
   },
@@ -127,20 +127,20 @@ window.STUDY_TOPICS = [
     "scbTag": "SCB · Form 1 MĐMC",
     "drawerTab": "forms",
     "drawerSection": "form_mdmc",
-    "essence": "Chỉ cần áp dụng đúng 2 bước của Form 1: xác định dòng phần ứng I_ư theo kiểu kích từ (song song thì trừ I_t, nối tiếp thì bằng I_đm), sau đó trừ sụt áp khỏi U_đm vì đây là Động cơ (E_ư < U_đm).",
+    "essence": "Chỉ cần áp dụng đúng 2 bước của Form 1: xác định dòng phần ứng I<sub>ư</sub> theo kiểu kích từ (song song thì trừ I<sub>t</sub>, nối tiếp thì bằng I<sub>đm</sub>), sau đó trừ sụt áp khỏi U<sub>đm</sub> vì đây là Động cơ (E<sub>ư</sub> < U<sub>đm</sub>).",
     "formulaHtml": "Song song: I<sub>ư</sub> = I<sub>đm</sub> − I<sub>t</sub> → E<sub>ư</sub> = U<sub>đm</sub> − I<sub>ư</sub>R<sub>ư</sub> &nbsp;|&nbsp; Nối tiếp: I<sub>ư</sub> = I<sub>đm</sub> → E<sub>ư</sub> = U<sub>đm</sub> − I<sub>đm</sub>(R<sub>ư</sub> + R<sub>nt</sub>)",
     "mnemonic": "Động cơ luôn có <b>E<sub>ư</sub> &lt; U<sub>đm</sub></b>! Nếu bấm ra số lớn hơn 220V là bạn đã lộn dấu cộng của Máy phát."
   },
   {
     "id": "mba_co_ban",
     "chapterId": "mba",
-    "title": "Tỉ số biến đổi k, Dòng I_đm (1 pha / 3 pha) & Phương trình điện áp",
+    "title": "Tỉ số biến đổi k, Dòng I<sub>đm</sub> (1 pha / 3 pha) & Phương trình điện áp",
     "scbTag": "SCB Tr.10 · Công thức cơ bản MBA",
     "drawerTab": "formulas",
     "drawerSection": "mba",
-    "essence": "Tỉ số biến đổi k là tỉ số pha (E₁/E₂ = W₁/W₂ ≈ U₁p/U₂p). Sơ cấp nhận năng lượng từ lưới (phương trình mang dấu <b>−E₁</b>), thứ cấp cấp năng lượng ra tải (U₂ = E₂ − sụt áp). Khi tính dòng dây I_đm, nhớ chia thêm √3 cho MBA 3 pha.",
-    "formulaHtml": "1 pha: I<sub>đm</sub> = S<sub>đm</sub>/U<sub>đm</sub> · 3 pha: I<sub>đm</sub> = S<sub>đm</sub>/(√3·U<sub>đm</sub>) · Sơ cấp: <b>U̇₁ = −Ė₁ + İ₁(r₁ + jx₁)</b> · Thứ cấp: <b>U̇₂ = Ė₂ − İ₂(r₂ + jx₂)</b>",
-    "mnemonic": "Bẫy kinh điển: Sơ cấp có <b>dấu trừ trước Ė₁</b> (U̇₁ = −Ė₁ + İ₁Z₁) vì U₁ cân bằng với sức phản điện động −E₁."
+    "essence": "Tỉ số biến đổi k là tỉ số pha (E₁/E₂ = W₁/W₂ ≈ U<sub>1p</sub>/U<sub>2p</sub>). Sơ cấp nhận năng lượng từ lưới (phương trình mang dấu <b>−E₁</b>), thứ cấp cấp năng lượng ra tải (U₂ = E₂ − sụt áp). Khi tính dòng dây I<sub>đm</sub>, nhớ chia thêm √3 cho MBA 3 pha.",
+    "formulaHtml": "1 pha: I<sub>đm</sub> = S<sub>đm</sub>/U<sub>đm</sub> · 3 pha: I<sub>đm</sub> = S<sub>đm</sub>/(√3·U<sub>đm</sub>) · Sơ cấp: <b><span class=\"dot\">U</span>₁ = −<span class=\"dot\">E</span>₁ + <span class=\"dot\">I</span>₁(r₁ + jx₁)</b> · Thứ cấp: <b><span class=\"dot\">U</span>₂ = <span class=\"dot\">E</span>₂ − <span class=\"dot\">I</span>₂(r₂ + jx₂)</b>",
+    "mnemonic": "Bẫy kinh điển: Sơ cấp có <b>dấu trừ trước <span class=\"dot\">E</span>₁</b> (<span class=\"dot\">U</span>₁ = −<span class=\"dot\">E</span>₁ + <span class=\"dot\">I</span>₁Z₁) vì U₁ cân bằng với sức phản điện động −E₁."
   },
   {
     "id": "mba_to_noi_day",
@@ -149,20 +149,20 @@ window.STUDY_TOPICS = [
     "scbTag": "SCB Tr.17–18 · Form 3 Tổ nối dây",
     "drawerTab": "forms",
     "drawerSection": "form_tonoiday",
-    "essence": "Tổ nối dây cho biết kiểu đấu sơ/thứ cấp và góc lệch pha giữa E_AB (kim phút 12h) với E_ab (kim giờ). Tổ nối dây phụ thuộc: chiều quấn dây, cách ký hiệu cực tính đầu dây và kiểu đấu Y/Δ. Lưu ý MBA 3 pha thường dùng tổ 12 và 11; 1 pha chỉ có I/I-12 hoặc I/I-6.",
+    "essence": "Tổ nối dây cho biết kiểu đấu sơ/thứ cấp và góc lệch pha giữa E<sub>AB</sub> (kim phút 12h) với E<sub>ab</sub> (kim giờ). Tổ nối dây phụ thuộc: chiều quấn dây, cách ký hiệu cực tính đầu dây và kiểu đấu Y/Δ. Lưu ý MBA 3 pha thường dùng tổ 12 và 11; 1 pha chỉ có I/I-12 hoặc I/I-6.",
     "formulaHtml": "Cùng kiểu (Y/Y, Δ/Δ) → <b>Giờ CHẴN</b> (12, 2, 4, 6, 8, 10) &nbsp;|&nbsp; Khác kiểu (Y/Δ, Δ/Y) → <b>Giờ LẺ</b> (11, 1, 3, 5, 7, 9)",
     "mnemonic": "<b>\"Sao thì I bằng, Tam giác thì U bằng\"</b>. Chữ <b>0</b> trong Δ/Y<sub>0</sub>-11 là có dây trung tính đưa ra ngoài; số <b>11</b> = E<sub>ab</sub> chậm 330° (sớm 30°) so với E<sub>AB</sub>."
   },
   {
     "id": "mba_thi_nghiem",
     "chapterId": "mba",
-    "title": "Thí nghiệm Không tải (P₀) & Ngắn mạch (U_n%, U_nr%, U_nx%)",
+    "title": "Thí nghiệm Không tải (P₀) & Ngắn mạch (U<sub>n%</sub>, U<sub>nr%</sub>, U<sub>nx%</sub>)",
     "scbTag": "SCB Tr.11–12 · Không tải & Ngắn mạch",
     "drawerTab": "formulas",
     "drawerSection": "mba",
-    "essence": "<b>Không tải</b> (U₁ = U_đm, hở thứ cấp): dòng I₀ rất nhỏ → tổn hao đồng không đáng kể ⇒ <b>P₀ ≈ ΔP_Fe</b> (tổn hao sắt từ). <b>Ngắn mạch</b> (nối tắt thứ cấp, giảm U_n nhỏ để I₁ = I_1đm): từ thông nhỏ → ΔP_Fe ≈ 0 ⇒ <b>P_n ≈ ΔP_Cu.đm</b>.",
+    "essence": "<b>Không tải</b> (U₁ = U<sub>đm</sub>, hở thứ cấp): dòng I₀ rất nhỏ → tổn hao đồng không đáng kể ⇒ <b>P₀ ≈ ΔP<sub>Fe</sub></b> (tổn hao sắt từ). <b>Ngắn mạch</b> (nối tắt thứ cấp, giảm U<sub>n</sub> nhỏ để I₁ = I<sub>1đm</sub>): từ thông nhỏ → ΔP<sub>Fe</sub> ≈ 0 ⇒ <b>P<sub>n</sub> ≈ ΔP<sub>Cu.đm</sub></b>.",
     "formulaHtml": "u<sub>n</sub>% = √(u<sub>nr</sub>%² + u<sub>nx</sub>%²) · u<sub>nr</sub>% = (I<sub>1p</sub>r<sub>n</sub>/U<sub>1p</sub>)·100% = <b>(P<sub>n</sub>/S<sub>đm</sub>)·100%</b> · u<sub>nx</sub>% = (I<sub>1p</sub>x<sub>n</sub>/U<sub>1p</sub>)·100%",
-    "mnemonic": "Ghép nhanh cặp đôi: <b>P₀ ↔ Tổn hao sắt ΔP_Fe</b> (không phụ thuộc tải); <b>P_n ↔ Tổn hao đồng ΔP_Cu.đm</b> (tỉ lệ β²). Giảm U_n lúc ngắn mạch để bảo vệ không cháy dây quấn."
+    "mnemonic": "Ghép nhanh cặp đôi: <b>P₀ ↔ Tổn hao sắt ΔP<sub>Fe</sub></b> (không phụ thuộc tải); <b>P<sub>n</sub> ↔ Tổn hao đồng ΔP<sub>Cu.đm</sub></b> (tỉ lệ β²). Giảm U<sub>n</sub> lúc ngắn mạch để bảo vệ không cháy dây quấn."
   },
   {
     "id": "mba_van_hanh",
@@ -171,18 +171,18 @@ window.STUDY_TOPICS = [
     "scbTag": "SCB Tr.12–13 · ΔU% & Hiệu suất",
     "drawerTab": "formulas",
     "drawerSection": "mba",
-    "essence": "ΔU% đo mức sụt áp thứ cấp khi mang tải: tải cảm (R–L) làm sụt áp (U₂ < E₂, ΔU% > 0), còn tải dung (R–C) có thể làm nâng áp (U₂ > E₂, ΔU% < 0). Hiệu suất đạt cực đại khi tổn hao không đổi bằng tổn hao biến đổi (P₀ = β²·P_n).",
+    "essence": "ΔU% đo mức sụt áp thứ cấp khi mang tải: tải cảm (R–L) làm sụt áp (U₂ < E₂, ΔU% > 0), còn tải dung (R–C) có thể làm nâng áp (U₂ > E₂, ΔU% < 0). Hiệu suất đạt cực đại khi tổn hao không đổi bằng tổn hao biến đổi (P₀ = β²·P<sub>n</sub>).",
     "formulaHtml": "ΔU% = β(u<sub>nr</sub>%·cosφ₂ ± u<sub>nx</sub>%·sinφ₂) · η% = [1 − (P₀ + β²P<sub>n</sub>)/(βS<sub>đm</sub>cosφ₂ + P₀ + β²P<sub>n</sub>)]·100% · <b>β<sub>ηmax</sub> = √(P₀/P<sub>n</sub>)</b>",
     "mnemonic": "Nhớ dấu trong ΔU%: <b>Tải CẢM dấu (+)</b> (sụt áp: U₂ &lt; E₂); <b>Tải DUNG dấu (−)</b> (có thể U₂ &gt; E₂). Luôn kiểm tra P₁ = P₂ + P₀ + β²P<sub>n</sub>."
   },
   {
     "id": "mba_song_song",
     "chapterId": "mba",
-    "title": "Ghép các MBA làm việc song song & Phân bố tải theo U_n%",
+    "title": "Ghép các MBA làm việc song song & Phân bố tải theo U<sub>n%</sub>",
     "scbTag": "SCB Tr.13–14 · Form 2 MBA Song song",
     "drawerTab": "forms",
     "drawerSection": "form_mba",
-    "essence": "Để ghép song song không sinh dòng cân bằng phá hủy, các MBA cần: (1) Cùng tổ nối dây (<b>TUYỆT ĐỐI</b> bắt buộc!), (2) Cùng tỉ số k (U₁/U₂), (3) Cùng điện áp ngắn mạch u_n% (sai lệch ≤ 10%). Khi u_n% khác nhau, hệ số tải β_i tỉ lệ nghịch với u_ni%.",
+    "essence": "Để ghép song song không sinh dòng cân bằng phá hủy, các MBA cần: (1) Cùng tổ nối dây (<b>TUYỆT ĐỐI</b> bắt buộc!), (2) Cùng tỉ số k (U₁/U₂), (3) Cùng điện áp ngắn mạch u<sub>n%</sub> (sai lệch ≤ 10%). Khi u<sub>n%</sub> khác nhau, hệ số tải β<sub>i</sub> tỉ lệ nghịch với u<sub>ni%</sub>.",
     "formulaHtml": "β<sub>1</sub> / β<sub>2</sub> = u<sub>n2</sub>% / u<sub>n1</sub>% &nbsp;|&nbsp; a = Σ(S<sub>đmi</sub> / u<sub>ni</sub>%) &nbsp;|&nbsp; S<sub>i</sub> = (S / a)·(S<sub>đmi</sub> / u<sub>ni</sub>%)",
     "mnemonic": "<b>Bẫy siêu hay gặp:</b> Máy có <b>u<sub>n</sub>% NHỎ hơn</b> sẽ mang hệ số tải β <b>LỚN hơn</b> (gánh nặng hơn → quá tải trước)!"
   },
@@ -193,7 +193,7 @@ window.STUDY_TOPICS = [
     "scbTag": "SCB · Form 2 MBA",
     "drawerTab": "forms",
     "drawerSection": "form_mba",
-    "essence": "Tính tuần tự 4 dòng theo đúng Form 2: P₂ = β·S_đm·cosφ₂ → tổng tổn hao ΔP = P₀ + β²·P_n (đổi W sang kW chia 1000!) → P₁ = P₂ + ΔP → η% = (P₂/P₁)·100%.",
+    "essence": "Tính tuần tự 4 dòng theo đúng Form 2: P₂ = β·S<sub>đm</sub>·cosφ₂ → tổng tổn hao ΔP = P₀ + β²·P<sub>n</sub> (đổi W sang kW chia 1000!) → P₁ = P₂ + ΔP → η% = (P₂/P₁)·100%.",
     "formulaHtml": "P<sub>2</sub> = β·S<sub>đm</sub>·cosφ<sub>2</sub> · ΔP = P<sub>0</sub> + β²·P<sub>n</sub> · P<sub>1</sub> = P<sub>2</sub> + ΔP · η% = (P<sub>2</sub>/P<sub>1</sub>)·100%",
     "mnemonic": "Đừng quên đổi <b>W → kW (chia 1000)</b> và bình phương hệ số tải <b>β²</b> khi nhân P<sub>n</sub>! Ở β = 0,5 thì tổn hao đồng chỉ còn 0,25·P<sub>n</sub>."
   },
@@ -222,7 +222,7 @@ window.STUDY_TOPICS = [
   {
     "id": "dq_he_so",
     "chapterId": "dqac",
-    "title": "Hệ số dây quấn (k_r, k_n, k_dq), Rút ngắn bước & Xẻ rãnh chéo",
+    "title": "Hệ số dây quấn (k<sub>r</sub>, k<sub>n</sub>, k<sub>dq</sub>), Rút ngắn bước & Xẻ rãnh chéo",
     "scbTag": "SCB · Khử sóng hài bậc cao",
     "drawerTab": "formulas",
     "drawerSection": "dqac",
@@ -237,7 +237,7 @@ window.STUDY_TOPICS = [
     "scbTag": "SCB · S.đ.đ dây quấn AC",
     "drawerTab": "formulas",
     "drawerSection": "dqac",
-    "essence": "Sức điện động tăng dần theo 3 cấp: 1 bối dây có W_s vòng (chỉ nhân k_n) → 1 nhóm q bối dây (nhân thêm q·k_r thành k_dq) → cả 1 pha gồm W vòng (E_pha = 4,44·f·W·k_dq·Φ).",
+    "essence": "Sức điện động tăng dần theo 3 cấp: 1 bối dây có W<sub>s</sub> vòng (chỉ nhân k<sub>n</sub>) → 1 nhóm q bối dây (nhân thêm q·k<sub>r</sub> thành k<sub>dq</sub>) → cả 1 pha gồm W vòng (E<sub>pha</sub> = 4,44·f·W·k<sub>dq</sub>·Φ).",
     "formulaHtml": "1 bối: E<sub>s</sub> = 4,44·f·W<sub>s</sub>·k<sub>n</sub>·Φ · 1 nhóm q bối: E<sub>q</sub> = 4,44·f·q·W<sub>s</sub>·k<sub>dq</sub>·Φ · 1 pha: <b>E = 4,44·f·W·k<sub>dq</sub>·Φ</b>",
     "mnemonic": "Cấp bậc hệ số: <b>1 bối → chỉ có k<sub>n</sub></b> (chưa rải); <b>1 nhóm hoặc 1 pha → có đủ k<sub>dq</sub> = k<sub>r</sub>·k<sub>n</sub></b>!"
   },
@@ -255,7 +255,7 @@ window.STUDY_TOPICS = [
   {
     "id": "kdb_toc_do_truot",
     "chapterId": "kdb",
-    "title": "Tốc độ đồng bộ n₁, Hệ số trượt s, Tần số f₂ & Hệ số biến đổi k_e, k_i",
+    "title": "Tốc độ đồng bộ n₁, Hệ số trượt s, Tần số f₂ & Hệ số biến đổi k<sub>e</sub>, k<sub>i</sub>",
     "scbTag": "SCB Tr.15 · Công thức cơ bản KĐB",
     "drawerTab": "formulas",
     "drawerSection": "kdb",
@@ -266,24 +266,24 @@ window.STUDY_TOPICS = [
   {
     "id": "kdb_nang_luong",
     "chapterId": "kdb",
-    "title": "Giản đồ công suất P₁ → P_đt → P_cơ → P₂, Tổn hao & Dòng I_đm",
+    "title": "Giản đồ công suất P₁ → P<sub>đt</sub> → P<sub>cơ</sub> → P₂, Tổn hao & Dòng I<sub>đm</sub>",
     "scbTag": "SCB Tr.16 · Thần chú công suất KĐB",
     "drawerTab": "forms",
     "drawerSection": "form_kdb",
-    "essence": "Năng lượng đi một chiều qua 4 trạm: Stator lấy P₁ từ lưới → trừ (ΔP_Cu1 + ΔP_Fe) qua khe hở thành P_đt → trừ ΔP_Cu2 (= s·P_đt) thành P_cơ (= (1−s)·P_đt) → trừ (ΔP_cơ + ΔP_f) ra đầu trục là P₂ = P_đm.",
+    "essence": "Năng lượng đi một chiều qua 4 trạm: Stator lấy P₁ từ lưới → trừ (ΔP<sub>Cu1</sub> + ΔP<sub>Fe</sub>) qua khe hở thành P<sub>đt</sub> → trừ ΔP<sub>Cu2</sub> (= s·P<sub>đt</sub>) thành P<sub>cơ</sub> (= (1−s)·P<sub>đt</sub>) → trừ (ΔP<sub>cơ</sub> + ΔP<sub>f</sub>) ra đầu trục là P₂ = P<sub>đm</sub>.",
     "formulaHtml": "P<sub>1</sub> = √3U<sub>đm</sub>I<sub>đm</sub>cosφ = P<sub>đm</sub>/η · <b>P<sub>đt</sub> = P<sub>1</sub> − ΔP<sub>Cu1</sub> − ΔP<sub>Fe</sub> = ΔP<sub>Cu2</sub>/s = P<sub>cơ</sub>/(1−s)</b> · I<sub>đm</sub> = P<sub>đm</sub>/(√3U<sub>đm</sub>cosφ·η)",
-    "mnemonic": "Thần chú SCB: <b>\"Một cục sắt (Cu1+Fe) → điện từ (P_đt) → bán một củ hai (Cu2) được P_cơ → bỏ cơ thừa với phụ (cơ+f) được P_đm\"</b>!"
+    "mnemonic": "Thần chú SCB: <b>\"Một cục sắt (Cu1+Fe) → điện từ (P<sub>đt</sub>) → bán một củ hai (Cu2) được P<sub>cơ</sub> → bỏ cơ thừa với phụ (cơ+f) được P<sub>đm</sub>\"</b>!"
   },
   {
     "id": "kdb_momen",
     "chapterId": "kdb",
-    "title": "Mô-men điện từ M_đt, Mô-men mở máy M_mm & Mô-men cực đại M_max",
+    "title": "Mô-men điện từ M<sub>đt</sub>, Mô-men mở máy M<sub>mm</sub> & Mô-men cực đại M<sub>max</sub>",
     "scbTag": "SCB Tr.16 · Quan hệ M ∝ U₁²",
     "drawerTab": "formulas",
     "drawerSection": "kdb",
-    "essence": "Cả 3 mô-men (M_đt, M_mm, M_max) đều <b>tỉ lệ thuận với bình phương điện áp stator U₁²</b>! Do đó giảm áp k lần để mở máy sẽ làm mô-men tụt k² lần. Đặc biệt: M_max <b>KHÔNG phụ thuộc điện trở rotor r'₂</b>, chỉ độ trượt tới hạn s_th tỉ lệ với r'₂.",
+    "essence": "Cả 3 mô-men (M<sub>đt</sub>, M<sub>mm</sub>, M<sub>max</sub>) đều <b>tỉ lệ thuận với bình phương điện áp stator U₁²</b>! Do đó giảm áp k lần để mở máy sẽ làm mô-men tụt k² lần. Đặc biệt: M<sub>max</sub> <b>KHÔNG phụ thuộc điện trở rotor r'₂</b>, chỉ độ trượt tới hạn s<sub>th</sub> tỉ lệ với r'₂.",
     "formulaHtml": "M<sub>đt</sub> = 9,55·P<sub>đt</sub>/n<sub>1</sub> = 9,55·P<sub>cơ</sub>/n · M<sub>mm</sub>, M<sub>max</sub>, M<sub>đt</sub> <b>∝ U<sub>1</sub>²</b> · s<sub>th</sub> ≈ r'<sub>2</sub> / (x<sub>1</sub> + x'<sub>2</sub>)",
-    "mnemonic": "Nhớ nhanh: <b>M_đt chia n₁ (với P_đt)</b> hoặc chia n (với P_cơ); <b>M_đm chia n_đm (với P_đm)</b>. Giảm áp k = 0,6 → M giảm 0,6² = 0,36 lần!"
+    "mnemonic": "Nhớ nhanh: <b>M<sub>đt</sub> chia n₁ (với P<sub>đt</sub>)</b> hoặc chia n (với P<sub>cơ</sub>); <b>M<sub>đm</sub> chia n<sub>đm</sub> (với P<sub>đm</sub>)</b>. Giảm áp k = 0,6 → M giảm 0,6² = 0,36 lần!"
   },
   {
     "id": "kdb_nhan_mo_may",
@@ -292,18 +292,18 @@ window.STUDY_TOPICS = [
     "scbTag": "SCB · Đọc nhãn & Mở máy KĐB",
     "drawerTab": "forms",
     "drawerSection": "form_kdb",
-    "essence": "Nhãn ghi <b>U_Y / U_Δ</b> (số lớn đấu Y, số nhỏ đấu Δ — chính là điện áp định mức 1 pha dây quấn!). Muốn mở máy đổi nối Y → Δ thì khi làm việc bình thường máy BẮT BUỘC phải đấu <b>Δ</b> với lưới. Động cơ <b>Dahlander</b> có 1 bộ dây quấn stator duy nhất đổi cực tỉ số <b>2:1</b>.",
+    "essence": "Nhãn ghi <b>U<sub>Y</sub> / U_Δ</b> (số lớn đấu Y, số nhỏ đấu Δ — chính là điện áp định mức 1 pha dây quấn!). Muốn mở máy đổi nối Y → Δ thì khi làm việc bình thường máy BẮT BUỘC phải đấu <b>Δ</b> với lưới. Động cơ <b>Dahlander</b> có 1 bộ dây quấn stator duy nhất đổi cực tỉ số <b>2:1</b>.",
     "formulaHtml": "Lưới 380V: nhãn <b>380/220V (Y/Δ) → đấu Y</b> (không mở máy Y/Δ được!) &nbsp;|&nbsp; nhãn <b>660/380V (Y/Δ) → đấu Δ</b> (mở máy Y/Δ được!)",
-    "mnemonic": "Quy tắc vàng đọc nhãn: So <b>U_dây lưới</b> với nhãn: trùng số lớn → đấu <b>Y</b>; trùng số nhỏ → đấu <b>Δ</b>. Chỉ máy chạy bình thường kiểu <b>Δ</b> mới dùng được khởi động Y–Δ!"
+    "mnemonic": "Quy tắc vàng đọc nhãn: So <b>U<sub>dây</sub> lưới</b> với nhãn: trùng số lớn → đấu <b>Y</b>; trùng số nhỏ → đấu <b>Δ</b>. Chỉ máy chạy bình thường kiểu <b>Δ</b> mới dùng được khởi động Y–Δ!"
   },
   {
     "id": "kdb_tinh_toan",
     "chapterId": "kdb",
-    "title": "Bài tập tính toán Động cơ KĐB 3 pha (n₁, s, f₂, P_đt, M_đt, M_mm')",
+    "title": "Bài tập tính toán Động cơ KĐB 3 pha (n₁, s, f₂, P<sub>đt</sub>, M<sub>đt</sub>, M<sub>mm</sub>')",
     "scbTag": "SCB · Form 4 KĐB",
     "drawerTab": "forms",
     "drawerSection": "form_kdb",
-    "essence": "Áp dụng Form 4 KĐB: đọc 2p → p và f₁ từ đề (chú ý u = U_m·sin(100πt) ⇒ ω = 100π ⇒ f₁ = 50Hz) → tính n₁ → s → f₂ hoặc cộng ngược từ P₂ lên P_đt theo giản đồ năng lượng.",
+    "essence": "Áp dụng Form 4 KĐB: đọc 2p → p và f₁ từ đề (chú ý u = U<sub>m</sub>·sin(100πt) ⇒ ω = 100π ⇒ f₁ = 50Hz) → tính n₁ → s → f₂ hoặc cộng ngược từ P₂ lên P<sub>đt</sub> theo giản đồ năng lượng.",
     "formulaHtml": "ω = 2πf₁ → n₁ = 60f₁/p → s = (n₁−n)/n₁ → f₂ = s·f₁ · Giảm áp k: <b>M'<sub>mm</sub> = k²·M<sub>mm</sub></b>",
     "mnemonic": "Mỗi câu tính toán KĐB chỉ mất 20 giây nếu kiểm tra 3 thứ: (1) p = 2p/2, (2) đơn vị W vs kW, (3) bình phương k² cho mô-men."
   },
@@ -325,8 +325,8 @@ window.STUDY_TOPICS = [
     "scbTag": "SCB Tr.41–42 · Phân biệt MF & ĐC ĐB",
     "drawerTab": "forms",
     "drawerSection": "form_db",
-    "essence": "Máy phát đồng bộ cực ẩn không bão hòa phát sức điện động E₀ trừ đi sụt áp đồng bộ jIx_đb và Ir_ư ra điện áp đầu cực U. Công suất điện từ P_đt của <b>Máy phát</b> đứng sau tổn hao cơ/kích từ/phụ (P₁ là cơ vào), còn của <b>Động cơ</b> đứng sau tổn hao đồng/sắt stator (P₁ là điện vào).",
-    "formulaHtml": "MF cực ẩn: <b>U̇ = Ė₀ − jİx<sub>đb</sub> − İr<sub>ư</sub></b> · P<sub>đt</sub> (MF) = P₁ − (ΔP<sub>cơ</sub> + ΔP<sub>t</sub> + ΔP<sub>f</sub>) · P<sub>đt</sub> (ĐC) = P₁ − (ΔP<sub>Cu</sub> + ΔP<sub>Fe</sub>)",
+    "essence": "Máy phát đồng bộ cực ẩn không bão hòa phát sức điện động E₀ trừ đi sụt áp đồng bộ jIx_đb và Ir_ư ra điện áp đầu cực U. Công suất điện từ P<sub>đt</sub> của <b>Máy phát</b> đứng sau tổn hao cơ/kích từ/phụ (P₁ là cơ vào), còn của <b>Động cơ</b> đứng sau tổn hao đồng/sắt stator (P₁ là điện vào).",
+    "formulaHtml": "MF cực ẩn: <b><span class=\"dot\">U</span> = <span class=\"dot\">E</span>₀ − j<span class=\"dot\">I</span>x<sub>đb</sub> − <span class=\"dot\">I</span>r<sub>ư</sub></b> · P<sub>đt</sub> (MF) = P₁ − (ΔP<sub>cơ</sub> + ΔP<sub>t</sub> + ΔP<sub>f</sub>) · P<sub>đt</sub> (ĐC) = P₁ − (ΔP<sub>Cu</sub> + ΔP<sub>Fe</sub>)",
     "mnemonic": "Nhớ nhanh P<sub>đt</sub>: <b>Máy phát nhận CƠ</b> nên trừ phần cơ/kích từ trước (ΔP<sub>cơ</sub> + ΔP<sub>t</sub> + ΔP<sub>f</sub>); <b>Động cơ nhận ĐIỆN</b> nên trừ điện stator trước (ΔP<sub>Cu</sub> + ΔP<sub>Fe</sub>)!"
   },
   {
@@ -336,7 +336,7 @@ window.STUDY_TOPICS = [
     "scbTag": "SCB Tr.41–42 · Chắc chắn có trong đề CK",
     "drawerTab": "forms",
     "drawerSection": "form_db",
-    "essence": "Hòa song song MF đồng bộ vào lưới cần đủ 4 điều kiện (áp, tần số, thứ tự pha, trùng pha). Khi đã nối lưới công suất vô cùng lớn (U, f = const): muốn đổi <b>P</b> thì đổi <b>công suất cơ</b> trên trục tuốc bin; muốn đổi <b>Q</b> (cả MF lẫn ĐC) thì đổi <b>dòng kích thích I_t</b>.",
+    "essence": "Hòa song song MF đồng bộ vào lưới cần đủ 4 điều kiện (áp, tần số, thứ tự pha, trùng pha). Khi đã nối lưới công suất vô cùng lớn (U, f = const): muốn đổi <b>P</b> thì đổi <b>công suất cơ</b> trên trục tuốc bin; muốn đổi <b>Q</b> (cả MF lẫn ĐC) thì đổi <b>dòng kích thích I<sub>t</sub></b>.",
     "formulaHtml": "<b>Chỉnh P</b> ↔ Công suất cơ P<sub>cơ</sub> &nbsp;|&nbsp; <b>Chỉnh Q</b> ↔ Dòng kích thích I<sub>t</sub> &nbsp;|&nbsp; <b>3 cách mở máy ĐC ĐB:</b> Không đồng bộ (phổ biến) · Hòa đồng bộ · Biến tần",
     "mnemonic": "<b>Cặp vàng ăn điểm tuyệt đối:</b> <b>P đi với Cơ</b> (mở van nước/hơi), <b>Q đi với Kích từ I<sub>t</sub></b>. Hòa không cần so sánh áp/tần/pha = <b>Tự đồng bộ</b>!"
   }
@@ -351,7 +351,7 @@ window.SCB_FORMULAS = [
       {
         "name": "Sức điện động, Mô-men & Công suất điện từ",
         "eq": "E<sub>ư</sub> = C<sub>E</sub>Φn &nbsp;(C<sub>E</sub> = pN / 60a) &nbsp;·&nbsp; M<sub>đt</sub> = C<sub>M</sub>ΦI<sub>ư</sub> = 9,55·P<sub>đt</sub>/n &nbsp;(C<sub>M</sub> = pN / 2πa)",
-        "note": "Đính chính SCB Tr.4: Sách gốc in nhầm C_M = pN/60a; công thức vật lý đúng là C_M = pN/(2πa) ≈ 9,55·C_E. P_đt = E_ư·I_ư = M_đt·ω."
+        "note": "Đính chính SCB Tr.4: Sách gốc in nhầm C<sub>M</sub> = pN/60a; công thức vật lý đúng là C<sub>M</sub> = pN/(2πa) ≈ 9,55·C<sub>E</sub>. P<sub>đt</sub> = E<sub>ư</sub>·I<sub>ư</sub> = M<sub>đt</sub>·ω."
       },
       {
         "name": "Số đôi mạch nhánh song song (a)",
@@ -361,12 +361,12 @@ window.SCB_FORMULAS = [
       {
         "name": "Bảng so sánh Máy Phát (MF) vs Động Cơ (ĐC)",
         "eq": "<b>MF:</b> P<sub>đm</sub> = U<sub>đm</sub>I<sub>đm</sub> · E<sub>ư</sub> = U + I<sub>ư</sub>R<sub>ư</sub> · I<sub>ư</sub> = I<sub>đm</sub> + I<sub>t</sub> (//)<br><b>ĐC:</b> P<sub>đm</sub> = ηU<sub>đm</sub>I<sub>đm</sub> · E<sub>ư</sub> = U − I<sub>ư</sub>R<sub>ư</sub> · I<sub>ư</sub> = I<sub>đm</sub> − I<sub>t</sub> (//)",
-        "note": "Tổng tổn hao ΣΔP = P_1 − P_2. Với MF: P_1 = P_cơ = P_đm/η; với ĐC: P_1 = U_đm·I_đm = P_đm/η."
+        "note": "Tổng tổn hao ΣΔP = P<sub>1</sub> − P<sub>2</sub>. Với MF: P<sub>1</sub> = P<sub>cơ</sub> = P<sub>đm</sub>/η; với ĐC: P<sub>1</sub> = U<sub>đm</sub>·I<sub>đm</sub> = P<sub>đm</sub>/η."
       },
       {
         "name": "Mở máy & Điều chỉnh tốc độ Động cơ DC",
         "eq": "I<sub>mm</sub> = U / R<sub>ư</sub> &nbsp;·&nbsp; R<sub>f</sub> = U / (k·I<sub>đm</sub>) − R<sub>ư</sub> &nbsp;·&nbsp; n<sub>2</sub>/n<sub>1</sub> = (E<sub>ư2</sub>/E<sub>ư1</sub>)·(Φ<sub>1</sub>/Φ<sub>2</sub>)",
-        "note": "Hệ số từ thông khi thiếu thông số hình học: KΦ_đm = E_ư / ω = 9,55·E_ư / n_đm."
+        "note": "Hệ số từ thông khi thiếu thông số hình học: KΦ_đm = E<sub>ư</sub> / ω = 9,55·E<sub>ư</sub> / n<sub>đm</sub>."
       },
       {
         "name": "Phản ứng phần ứng & Cấp cách điện",
@@ -383,22 +383,22 @@ window.SCB_FORMULAS = [
       {
         "name": "Thần chú Sao (Y) vs Tam giác (Δ) & Công suất định mức",
         "eq": "Đấu Y: I<sub>d</sub> = I<sub>p</sub>, U<sub>d</sub> = √3·U<sub>p</sub> &nbsp;|&nbsp; Đấu Δ: U<sub>d</sub> = U<sub>p</sub>, I<sub>d</sub> = √3·I<sub>p</sub><br>S<sub>đm</sub> = √3·U<sub>1d</sub>I<sub>1d</sub> = √3·U<sub>2d</sub>I<sub>2d</sub> (3 pha) &nbsp;|&nbsp; S<sub>đm</sub> = U<sub>1</sub>I<sub>1</sub> (1 pha)",
-        "note": "SCB: \"Đấu hình sao thì I bằng, còn đấu hình tam giác thì U bằng\". Từ thông Φ_m = B_m·S (đổi cm² → m² nhân 10⁻⁴); W₁ = U₁p / (4,44·f·Φ_m)."
+        "note": "SCB: \"Đấu hình sao thì I bằng, còn đấu hình tam giác thì U bằng\". Từ thông Φ<sub>m</sub> = B<sub>m</sub>·S (đổi cm² → m² nhân 10⁻⁴); W₁ = U<sub>1p</sub> / (4,44·f·Φ<sub>m</sub>)."
       },
       {
-        "name": "Thí nghiệm Không tải (P₀) & Ngắn mạch (P_n) — tính theo 1 PHA",
+        "name": "Thí nghiệm Không tải (P₀) & Ngắn mạch (P<sub>n</sub>) — tính theo 1 PHA",
         "eq": "z<sub>0</sub> = U<sub>1p</sub>/I<sub>0p</sub>, r<sub>0</sub> = P<sub>0</sub>/(3I<sub>0p</sub>²), x<sub>0</sub> = √(z<sub>0</sub>² − r<sub>0</sub>²)<br>z<sub>n</sub> = U<sub>1np</sub>/I<sub>1p</sub>, r<sub>n</sub> = P<sub>n</sub>/(3I<sub>1p</sub>²), x<sub>n</sub> = √(z<sub>n</sub>² − r<sub>n</sub>²)",
-        "note": "Đính chính SCB Tr.11: Bảng ngắn mạch in nhầm chữ r₀ thay vì r_n; đúng là r_n = P_n / (3·I₁p²). P₀ ≈ ΔP_Fe; P_n ≈ ΔP_Cu.đm."
+        "note": "Đính chính SCB Tr.11: Bảng ngắn mạch in nhầm chữ r₀ thay vì r<sub>n</sub>; đúng là r<sub>n</sub> = P<sub>n</sub> / (3·I<sub>1p</sub>²). P₀ ≈ ΔP<sub>Fe</sub>; P<sub>n</sub> ≈ ΔP<sub>Cu.đm</sub>."
       },
       {
         "name": "Điện áp ngắn mạch %, ΔU% & Hiệu suất η",
         "eq": "u<sub>nr</sub>% = (P<sub>n</sub> / S<sub>đm</sub>)·100% = P<sub>n</sub>(W) / [10·S<sub>đm</sub>(kVA)] &nbsp;·&nbsp; u<sub>nx</sub>% = √(u<sub>n</sub>%² − u<sub>nr</sub>%²)<br>ΔU% = β(u<sub>nr</sub>%cosφ<sub>2</sub> ± u<sub>nx</sub>%sinφ<sub>2</sub>) &nbsp;·&nbsp; β<sub>ηmax</sub> = √(P<sub>0</sub>/P<sub>n</sub>)",
-        "note": "ΔU%: dấu (+) cho tải cảm (U₂ < E₂), dấu (−) cho tải dung (U₂ > E₂). P₁ = P₂ + P₀ + β²P_n."
+        "note": "ΔU%: dấu (+) cho tải cảm (U₂ < E₂), dấu (−) cho tải dung (U₂ > E₂). P₁ = P₂ + P₀ + β²P<sub>n</sub>."
       },
       {
         "name": "Nhiều MBA làm việc song song (Dạng tủ CK)",
         "eq": "a = Σ(S<sub>đmi</sub> / u<sub>ni</sub>%) &nbsp;·&nbsp; S<sub>i</sub> = (S/a)·(S<sub>đmi</sub>/u<sub>ni</sub>%) &nbsp;·&nbsp; S<sub>max</sub> = β<sub>max</sub>·u<sub>n,min</sub>%·a",
-        "note": "Máy có u_n% NHỎ nhất có β_i LỚN nhất → chạm giới hạn trước! Cho phép quá tải p% thì β_max = 1 + p/100."
+        "note": "Máy có u<sub>n%</sub> NHỎ nhất có β<sub>i</sub> LỚN nhất → chạm giới hạn trước! Cho phép quá tải p% thì β<sub>max</sub> = 1 + p/100."
       }
     ]
   },
@@ -420,7 +420,7 @@ window.SCB_FORMULAS = [
       {
         "name": "Sức điện động cơ bản dây quấn AC",
         "eq": "1 bối: E<sub>s</sub> = 4,44·f·W<sub>s</sub>·k<sub>n</sub>·Φ &nbsp;|&nbsp; 1 nhóm: E<sub>q</sub> = q·k<sub>r</sub>·E<sub>s</sub> &nbsp;|&nbsp; 1 pha: E = 4,44·f·W·k<sub>dq</sub>·Φ",
-        "note": "Ghi nhớ: 1 bối chỉ nhân k_n; từ 1 nhóm bối trở lên nhân đầy đủ k_dq = k_r·k_n."
+        "note": "Ghi nhớ: 1 bối chỉ nhân k<sub>n</sub>; từ 1 nhóm bối trở lên nhân đầy đủ k<sub>dq</sub> = k<sub>r</sub>·k<sub>n</sub>."
       }
     ]
   },
@@ -437,12 +437,12 @@ window.SCB_FORMULAS = [
       {
         "name": "Giản đồ công suất & Hệ số trượt theo công suất",
         "eq": "P<sub>1</sub> →[−ΔP<sub>Cu1</sub>, −ΔP<sub>Fe</sub>]→ P<sub>đt</sub> →[−ΔP<sub>Cu2</sub>]→ P<sub>cơ</sub> →[−ΔP<sub>cơ</sub>, −ΔP<sub>f</sub>]→ P<sub>2</sub><br>ΔP<sub>Cu2</sub> = s·P<sub>đt</sub> &nbsp;·&nbsp; P<sub>cơ</sub> = (1−s)·P<sub>đt</sub> &nbsp;·&nbsp; P<sub>1</sub> = √3U<sub>1d</sub>I<sub>1d</sub>cosφ = P<sub>đm</sub>/η",
-        "note": "Thần chú SCB: \"Một cục sắt điện từ bán một củ hai thì được P_cơ, bỏ cơ thừa với phụ được P_đm\". Đính chính SCB Tr.16: ΔP_Cu1 = 3·R₁·I₁p² (chú ý I₁p theo đấu Y/Δ)."
+        "note": "Thần chú SCB: \"Một cục sắt điện từ bán một củ hai thì được P<sub>cơ</sub>, bỏ cơ thừa với phụ được P<sub>đm</sub>\". Đính chính SCB Tr.16: ΔP<sub>Cu1</sub> = 3·R₁·I<sub>1p</sub>² (chú ý I<sub>1p</sub> theo đấu Y/Δ)."
       },
       {
         "name": "Mô-men, Điện trở phụ rôto & Công thức Kloss",
         "eq": "M<sub>đt</sub> = 9,55·P<sub>đt</sub>/n<sub>1</sub> = 9,55·P<sub>cơ</sub>/n &nbsp;·&nbsp; M<sub>đm</sub> = 9,55·P<sub>đm</sub>/n<sub>đm</sub><br>M ∝ U<sub>1</sub>² &nbsp;·&nbsp; r'<sub>f</sub> = r'<sub>2</sub>(s<sub>2</sub>/s<sub>1</sub> − 1) &nbsp;·&nbsp; M/M<sub>max</sub> = 2 / (s/s<sub>th</sub> + s<sub>th</sub>/s)",
-        "note": "M_max KHÔNG phụ thuộc r'₂, chỉ tỉ lệ U₁². Thêm r'_f vào rôto dây quấn giúp tăng s_th và tăng M_mm mà giữ nguyên M_max."
+        "note": "M<sub>max</sub> KHÔNG phụ thuộc r'₂, chỉ tỉ lệ U₁². Thêm r'<sub>f</sub> vào rôto dây quấn giúp tăng s<sub>th</sub> và tăng M<sub>mm</sub> mà giữ nguyên M<sub>max</sub>."
       }
     ]
   },
@@ -454,11 +454,11 @@ window.SCB_FORMULAS = [
       {
         "name": "Cấu tạo & Phân loại",
         "eq": "n = n<sub>1</sub> = 60f/p (s = 0) &nbsp;|&nbsp; Stator = Phần ứng · Rotor = Phần cảm",
-        "note": "Cực ẩn: khe hở đều, tốc độ cao (2p = 2, 4, tuốc bin hơi). Cực lồi: khe hở không đều (x_d > x_q), tốc độ thấp (thủy điện)."
+        "note": "Cực ẩn: khe hở đều, tốc độ cao (2p = 2, 4, tuốc bin hơi). Cực lồi: khe hở không đều (x<sub>d</sub> > x<sub>q</sub>), tốc độ thấp (thủy điện)."
       },
       {
         "name": "Phương trình điện áp & Công suất điện từ",
-        "eq": "MF cực ẩn: U̇ = Ė<sub>0</sub> − jİx<sub>đb</sub> − İr<sub>ư</sub><br>P<sub>đt</sub>(MF) = P<sub>1</sub> − (ΔP<sub>cơ</sub> + ΔP<sub>t</sub> + ΔP<sub>f</sub>) &nbsp;|&nbsp; P<sub>đt</sub>(ĐC) = P<sub>1</sub> − (ΔP<sub>Cu</sub> + ΔP<sub>Fe</sub>)",
+        "eq": "MF cực ẩn: <span class=\"dot\">U</span> = <span class=\"dot\">E</span><sub>0</sub> − j<span class=\"dot\">I</span>x<sub>đb</sub> − <span class=\"dot\">I</span>r<sub>ư</sub><br>P<sub>đt</sub>(MF) = P<sub>1</sub> − (ΔP<sub>cơ</sub> + ΔP<sub>t</sub> + ΔP<sub>f</sub>) &nbsp;|&nbsp; P<sub>đt</sub>(ĐC) = P<sub>1</sub> − (ΔP<sub>Cu</sub> + ΔP<sub>Fe</sub>)",
         "note": "Phản ứng phần ứng phụ thuộc trị số & tính chất tải: R (ngang trục), L (dọc trục khử từ), C (dọc trục trợ từ)."
       },
       {
@@ -501,9 +501,9 @@ window.SCB_FORMS = [
     "badge": "SCB Tr.17–18 · 3 Form cứng",
     "steps": [
       "<b>Bước 1 — Chốt chẵn/lẻ ngay lập tức:</b> Cùng kiểu đấu (Y/Y, Δ/Δ) → giờ <b>CHẴN</b> (12, 2, 4, 6, 8, 10). Khác kiểu (Y/Δ, Δ/Y) → giờ <b>LẺ</b> (11, 1, 3, 5, 7, 9).",
-      "<b>Bước 2 — Dựng tam giác sơ cấp:</b> Luôn vẽ mũi tên Ė<sub>AB</sub> (từ B đến A) hướng lên <b>12 giờ</b>. Kiểm tra xem cuộn sơ cấp đấu Y, Δ thuận (A–Z, B–X, C–Y) hay Δ ngược (A–Y, B–Z, C–X).",
+      "<b>Bước 2 — Dựng tam giác sơ cấp:</b> Luôn vẽ mũi tên <span class=\"dot\">E</span><sub>AB</sub> (từ B đến A) hướng lên <b>12 giờ</b>. Kiểm tra xem cuộn sơ cấp đấu Y, Δ thuận (A–Z, B–X, C–Y) hay Δ ngược (A–Y, B–Z, C–X).",
       "<b>Bước 3 — Chiếu sang thứ cấp theo cùng trụ:</b> Cuộn thứ cấp trên cùng trụ với sơ cấp sẽ <b>cùng chiều</b> nếu cực tính thuận (A–X // a–x), hoặc <b>ngược chiều 180°</b> nếu đảo cực tính (A–X // x–a).",
-      "<b>Bước 4 — Nối vectơ & đọc kim giờ:</b> Đọc góc quay từ Ė<sub>AB</sub> (12h) theo <b>chiều kim đồng hồ</b> đến Ė<sub>ab</sub>: mỗi 30° = 1 giờ.",
+      "<b>Bước 4 — Nối vectơ & đọc kim giờ:</b> Đọc góc quay từ <span class=\"dot\">E</span><sub>AB</sub> (12h) theo <b>chiều kim đồng hồ</b> đến <span class=\"dot\">E</span><sub>ab</sub>: mỗi 30° = 1 giờ.",
       "<b>Bước 5 — Kiểm tra dây trung tính:</b> Có dây trung tính đưa ra ngoài thì ghi thêm chỉ số 0 (ví dụ Δ/Y<sub>0</sub>−11 hoặc Y/Y<sub>0</sub>−12)."
     ]
   },
@@ -535,7 +535,7 @@ window.SCB_FORMS = [
 
 window.SCB_TRAPS = [
   {
-    "title": "Nhầm dấu E_ư giữa Máy phát và Động cơ DC",
+    "title": "Nhầm dấu E<sub>ư</sub> giữa Máy phát và Động cơ DC",
     "desc": "Máy phát: E<sub>ư</sub> = U + I<sub>ư</sub>R<sub>ư</sub> (E > U) và I<sub>ư</sub> = I + I<sub>t</sub>. Động cơ: E<sub>ư</sub> = U − I<sub>ư</sub>R<sub>ư</sub> (E < U) và I<sub>ư</sub> = I − I<sub>t</sub>."
   },
   {
@@ -547,16 +547,16 @@ window.SCB_TRAPS = [
     "desc": "Khi giảm điện áp stator xuống k·U<sub>đm</sub>, dòng mở máy giảm k lần nhưng mô-men mở máy & mô-men cực đại giảm <b>k²</b> lần (k = 0,6 → M giảm còn 0,36 lần)."
   },
   {
-    "title": "Lỗi đánh máy trong SCB K23 (C_M và r_n)",
+    "title": "Lỗi đánh máy trong SCB K23 (C<sub>M</sub> và r<sub>n</sub>)",
     "desc": "SCB gốc in nhầm C<sub>M</sub> = pN/60a (đúng là <b>pN/(2πa)</b>) và r<sub>0</sub> ở bảng ngắn mạch (đúng là <b>r<sub>n</sub> = P<sub>n</sub>/(3I<sub>1p</sub>²)</b>)."
   },
   {
-    "title": "Nhầm máy u_n% lớn vs nhỏ khi ghép MBA song song",
+    "title": "Nhầm máy u<sub>n%</sub> lớn vs nhỏ khi ghép MBA song song",
     "desc": "Hệ số tải β<sub>i</sub> tỉ lệ <b>nghịch</b> với u<sub>ni</sub>%. Máy có u<sub>n</sub>% <b>nhỏ hơn</b> sẽ chịu tải nặng hơn và quá tải trước!"
   },
   {
     "title": "Quên dấu trừ ở phương trình điện áp sơ cấp MBA",
-    "desc": "Sơ cấp MBA đúng là <b>U̇<sub>1</sub> = −Ė<sub>1</sub> + İ<sub>1</sub>(r<sub>1</sub> + jx<sub>1</sub>)</b>; thứ cấp là U̇<sub>2</sub> = Ė<sub>2</sub> − İ<sub>2</sub>(r<sub>2</sub> + jx<sub>2</sub>)."
+    "desc": "Sơ cấp MBA đúng là <b><span class=\"dot\">U</span><sub>1</sub> = −<span class=\"dot\">E</span><sub>1</sub> + <span class=\"dot\">I</span><sub>1</sub>(r<sub>1</sub> + jx<sub>1</sub>)</b>; thứ cấp là <span class=\"dot\">U</span><sub>2</sub> = <span class=\"dot\">E</span><sub>2</sub> − <span class=\"dot\">I</span><sub>2</sub>(r<sub>2</sub> + jx<sub>2</sub>)."
   },
   {
     "title": "Nhầm tải dung (U₂ > E₂) với tải cảm (U₂ < E₂) ở MBA",
@@ -575,7 +575,7 @@ window.SCB_TRAPS = [
     "desc": "Nối lưới công suất vô cùng lớn: chỉnh <b>P</b> = đổi <b>công suất cơ</b> trên trục; chỉnh <b>Q</b> = đổi <b>dòng kích thích I<sub>t</sub></b>. Không bao giờ đảo ngược!"
   },
   {
-    "title": "Nhầm P_đt giữa Máy phát ĐB và Động cơ ĐB",
+    "title": "Nhầm P<sub>đt</sub> giữa Máy phát ĐB và Động cơ ĐB",
     "desc": "MF Đồng bộ: P<sub>đt</sub> = P<sub>1</sub> − (ΔP<sub>cơ</sub> + ΔP<sub>t</sub> + ΔP<sub>f</sub>). ĐC Đồng bộ: P<sub>đt</sub> = P<sub>1</sub> − (ΔP<sub>Cu</sub> + ΔP<sub>Fe</sub>)."
   },
   {
@@ -603,22 +603,22 @@ window.QUESTION_META = {
     "topicId": "mba_tinh_toan",
     "isCalc": true,
     "inRealExam": true,
-    "tip": "Nhớ bình phương β² = 0,25 cho P_n và đổi 802 W = 0,802 kW → P₁ = 27,802 kW, η = 97,12%.",
-    "hint": "Tính theo 4 bước: P₂ = β·S_đm·cosφ₂ → ΔP = P₀ + β²·P_n (nhớ đổi W sang kW và bình phương β!) → P₁ = P₂ + ΔP → η% = (P₂/P₁)·100%."
+    "tip": "Nhớ bình phương β² = 0,25 cho P<sub>n</sub> và đổi 802 W = 0,802 kW → P₁ = 27,802 kW, η = 97,12%.",
+    "hint": "Tính theo 4 bước: P₂ = β·S<sub>đm</sub>·cosφ₂ → ΔP = P₀ + β²·P<sub>n</sub> (nhớ đổi W sang kW và bình phương β!) → P₁ = P₂ + ΔP → η% = (P₂/P₁)·100%."
   },
   "rd51kd:4": {
     "topicId": "db_hoa_dieu_chinh",
     "isCalc": false,
     "inRealExam": true,
-    "tip": "Nối lưới vô cùng lớn: Chỉnh P → đổi công suất cơ trên trục; Chỉnh Q → đổi kích thích I_t.",
+    "tip": "Nối lưới vô cùng lớn: Chỉnh P → đổi công suất cơ trên trục; Chỉnh Q → đổi kích thích I<sub>t</sub>.",
     "hint": "Phân biệt rõ 2 kênh điều chỉnh khi nối lưới vô cùng lớn (U, f = const): điều chỉnh công suất tác dụng P tác động vào động cơ sơ cấp, còn điều chỉnh Q tác động vào kích từ."
   },
   "rd51kd:5": {
     "topicId": "mdmc_tinh_toan",
     "isCalc": true,
     "inRealExam": true,
-    "tip": "Động cơ kích từ nối tiếp: I_ư = I_nt = I_đm và E_ư < U_đm (lấy dấu trừ!).",
-    "hint": "Đây là động cơ kích từ nối tiếp nên dòng qua phần ứng và cuộn kích từ bằng I_đm; nhớ quy tắc dấu động cơ (U > E_ư) và cộng đủ cả R_ư lẫn R_nt."
+    "tip": "Động cơ kích từ nối tiếp: I<sub>ư</sub> = I<sub>nt</sub> = I<sub>đm</sub> và E<sub>ư</sub> < U<sub>đm</sub> (lấy dấu trừ!).",
+    "hint": "Đây là động cơ kích từ nối tiếp nên dòng qua phần ứng và cuộn kích từ bằng I<sub>đm</sub>; nhớ quy tắc dấu động cơ (U > E<sub>ư</sub>) và cộng đủ cả R<sub>ư</sub> lẫn R<sub>nt</sub>."
   },
   "rd51kd:6": {
     "topicId": "kdb_toc_do_truot",
@@ -631,14 +631,14 @@ window.QUESTION_META = {
     "topicId": "mba_van_hanh",
     "isCalc": false,
     "inRealExam": true,
-    "tip": "P₂ là công suất tác dụng đầu ra thứ cấp: P₂ = √3·U₂I₂cosφ₂ (3 pha) = β·S_đm·cosφ₂.",
+    "tip": "P₂ là công suất tác dụng đầu ra thứ cấp: P₂ = √3·U<sub>2I</sub>₂cosφ₂ (3 pha) = β·S<sub>đm</sub>·cosφ₂.",
     "hint": "MBA là máy điện tĩnh nên không có tổn hao cơ; công suất ra P₂ bằng công suất vào P₁ trừ đi tổn hao đồng ở hai cuộn dây và tổn hao sắt lõi thép."
   },
   "rd51kd:8": {
     "topicId": "kdb_toc_do_truot",
     "isCalc": false,
     "inRealExam": true,
-    "tip": "k_e là tỉ số sức điện động 1 pha (không có m₁/m₂): k_e = (W₁·k_dq1)/(W₂·k_dq2).",
+    "tip": "k<sub>e</sub> là tỉ số sức điện động 1 pha (không có m₁/m₂): k<sub>e</sub> = (W₁·k<sub>dq1</sub>)/(W₂·k<sub>dq2</sub>).",
     "hint": "Hệ số biến đổi sức điện động là tỉ số E₁/E₂ của từng pha — chỉ gồm số vòng dây và hệ số dây quấn, KHÔNG chứa số pha m₁, m₂ như hệ số dòng điện."
   },
   "rd51kd:9": {
@@ -652,15 +652,15 @@ window.QUESTION_META = {
     "topicId": "mdmc_kich_tu",
     "isCalc": false,
     "inRealExam": true,
-    "tip": "Kích từ độc lập có mạch kích từ tách riêng nên dòng phần ứng đúng bằng dòng tải: I_ư = I.",
+    "tip": "Kích từ độc lập có mạch kích từ tách riêng nên dòng phần ứng đúng bằng dòng tải: I<sub>ư</sub> = I.",
     "hint": "Với kiểu kích thích độc lập, cuộn kích từ dùng nguồn DC riêng biệt nên không rẽ nhánh chung với mạch phần ứng và tải."
   },
   "rd51kd:11": {
     "topicId": "mdmc_van_hanh",
     "isCalc": false,
     "inRealExam": true,
-    "tip": "Nhìn phương trình n = (U − I_ư(R_ư+R_f))/(C_EΦ) thấy ngay 3 biến điều chỉnh: U, Φ và R_f.",
-    "hint": "Viết phương trình tốc độ n = [U − I_ư(R_ư + R_f)] / (C_e·Φ) rồi liệt kê tất cả các đại lượng có thể chủ động thay đổi trong biểu thức này."
+    "tip": "Nhìn phương trình n = (U − I<sub>ư</sub>(R<sub>ư</sub>+R<sub>f</sub>))/(C<sub>E</sub>Φ) thấy ngay 3 biến điều chỉnh: U, Φ và R<sub>f</sub>.",
+    "hint": "Viết phương trình tốc độ n = [U − I<sub>ư</sub>(R<sub>ư</sub> + R<sub>f</sub>)] / (C<sub>e</sub>·Φ) rồi liệt kê tất cả các đại lượng có thể chủ động thay đổi trong biểu thức này."
   },
   "rd51kd:12": {
     "topicId": "dq_dau_pha",
@@ -673,22 +673,22 @@ window.QUESTION_META = {
     "topicId": "mdmc_pu_dac_tinh",
     "isCalc": false,
     "inRealExam": true,
-    "tip": "Đặc tính TẢI khảo sát U = f(I_t) khi giữ I = const, n = const (khác đặc tính ngoài U(I) khi I_t = const).",
-    "hint": "Phân biệt 4 đặc tính MF một chiều dựa trên hai biến giữ không đổi: không tải (I=0), ngoài (I_t=const), tải (I=const), điều chỉnh (U=const)."
+    "tip": "Đặc tính TẢI khảo sát U = f(I<sub>t</sub>) khi giữ I = const, n = const (khác đặc tính ngoài U(I) khi I<sub>t</sub> = const).",
+    "hint": "Phân biệt 4 đặc tính MF một chiều dựa trên hai biến giữ không đổi: không tải (I=0), ngoài (I<sub>t</sub>=const), tải (I=const), điều chỉnh (U=const)."
   },
   "rd51kd:14": {
     "topicId": "kdb_nang_luong",
     "isCalc": false,
     "inRealExam": true,
-    "tip": "P₁ = P_đt + ΔP_Cu1 + ΔP_Fe = P₂ + ΣΔP (công suất đầu vào luôn lớn nhất trong chuỗi năng lượng).",
-    "hint": "Dựa vào giản đồ năng lượng ĐC KĐB: đi từ lưới P₁ qua tổn hao stator (Δp_cu1, Δp_fe) sẽ đến P_đt, rồi qua tổn hao rotor, cơ và phụ mới tới P₂."
+    "tip": "P₁ = P<sub>đt</sub> + ΔP<sub>Cu1</sub> + ΔP<sub>Fe</sub> = P₂ + ΣΔP (công suất đầu vào luôn lớn nhất trong chuỗi năng lượng).",
+    "hint": "Dựa vào giản đồ năng lượng ĐC KĐB: đi từ lưới P₁ qua tổn hao stator (Δp<sub>cu1</sub>, Δp<sub>fe</sub>) sẽ đến P<sub>đt</sub>, rồi qua tổn hao rotor, cơ và phụ mới tới P₂."
   },
   "rd51kd:15": {
     "topicId": "dq_he_so",
     "isCalc": false,
     "inRealExam": true,
-    "tip": "k_r thể hiện sụt giảm do rải dây trên q rãnh: k_r = E_q/(q·E_s) = sin(qα/2)/(q·sin(α/2)).",
-    "hint": "Hệ số quấn rải k_r so sánh sđđ tổng hình học E_q với tổng đại số q·E_s của một nhóm bối; tránh nhầm với tích k_r·k_n là hệ số dây quấn."
+    "tip": "k<sub>r</sub> thể hiện sụt giảm do rải dây trên q rãnh: k<sub>r</sub> = E<sub>q</sub>/(q·E<sub>s</sub>) = sin(qα/2)/(q·sin(α/2)).",
+    "hint": "Hệ số quấn rải k<sub>r</sub> so sánh sđđ tổng hình học E<sub>q</sub> với tổng đại số q·E<sub>s</sub> của một nhóm bối; tránh nhầm với tích k<sub>r</sub>·k<sub>n</sub> là hệ số dây quấn."
   },
   "rd51kd:16": {
     "topicId": "db_cau_tao_pu",
@@ -702,7 +702,7 @@ window.QUESTION_META = {
     "isCalc": false,
     "inRealExam": true,
     "tip": "Chọn β = y/τ = 5/6 (≈ 0,833, trong khoảng 0,8–0,83) giúp giảm mạnh đồng thời cả hài bậc 5 và bậc 7.",
-    "hint": "Tính hệ số bước ngắn k_nν = sin(ν·β·π/2) để tìm giá trị β triệt hài bậc 5 (k_n5 = 0) và hài bậc 7 (k_n7 = 0), rồi chọn giá trị trung gian hợp lý nhất."
+    "hint": "Tính hệ số bước ngắn k<sub>n</sub>ν = sin(ν·β·π/2) để tìm giá trị β triệt hài bậc 5 (k<sub>n5</sub> = 0) và hài bậc 7 (k<sub>n7</sub> = 0), rồi chọn giá trị trung gian hợp lý nhất."
   },
   "rd51kd:18": {
     "topicId": "kdb_tinh_toan",
@@ -722,8 +722,8 @@ window.QUESTION_META = {
     "topicId": "kdb_momen",
     "isCalc": false,
     "inRealExam": true,
-    "tip": "M_đt = P_đt/ω₁ (tỉ lệ thuận với U₁²); cả dạng chính xác có σ₁ và gần đúng σ₁ ≈ 1 đều đúng.",
-    "hint": "Biểu thức mô-men điện từ M_đt phải chứa biến hệ số trượt s dưới dạng r₂'/s (khác với mô-men mở máy khi thay s = 1); để ý thêm sự xuất hiện của hệ số σ₁ trong mạch hình L."
+    "tip": "M<sub>đt</sub> = P<sub>đt</sub>/ω₁ (tỉ lệ thuận với U₁²); cả dạng chính xác có σ₁ và gần đúng σ₁ ≈ 1 đều đúng.",
+    "hint": "Biểu thức mô-men điện từ M<sub>đt</sub> phải chứa biến hệ số trượt s dưới dạng r₂'/s (khác với mô-men mở máy khi thay s = 1); để ý thêm sự xuất hiện của hệ số σ₁ trong mạch hình L."
   },
   "wczd3t:1": {
     "topicId": "mdmc_dai_cuong",
@@ -736,15 +736,15 @@ window.QUESTION_META = {
     "topicId": "mdmc_pu_dac_tinh",
     "isCalc": false,
     "inRealExam": true,
-    "tip": "Đặc tính TẢI: U = f(I_t) khi giữ I = const và n = const.",
-    "hint": "Đặc tính tải khảo sát sự biến thiên điện áp đầu cực U theo dòng kích từ I_t khi giữ cố định dòng tải I và tốc độ n."
+    "tip": "Đặc tính TẢI: U = f(I<sub>t</sub>) khi giữ I = const và n = const.",
+    "hint": "Đặc tính tải khảo sát sự biến thiên điện áp đầu cực U theo dòng kích từ I<sub>t</sub> khi giữ cố định dòng tải I và tốc độ n."
   },
   "wczd3t:3": {
     "topicId": "mdmc_cong_suat",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "Máy phát: P_đm = P₂ = U_đm·I_đm (công suất điện ra) ⇒ I_đm = P_đm/U_đm (không có η ở mẫu).",
-    "hint": "Xác định P_đm của máy phát là công suất điện đầu ra hay công suất cơ đầu trục, từ đó biết có cần chia thêm hiệu suất η_đm ở mẫu hay không."
+    "tip": "Máy phát: P<sub>đm</sub> = P₂ = U<sub>đm</sub>·I<sub>đm</sub> (công suất điện ra) ⇒ I<sub>đm</sub> = P<sub>đm</sub>/U_đm (không có η ở mẫu).",
+    "hint": "Xác định P<sub>đm</sub> của máy phát là công suất điện đầu ra hay công suất cơ đầu trục, từ đó biết có cần chia thêm hiệu suất η<sub>đm</sub> ở mẫu hay không."
   },
   "wczd3t:4": {
     "topicId": "mdmc_cong_suat",
@@ -764,7 +764,7 @@ window.QUESTION_META = {
     "topicId": "mdmc_pu_dac_tinh",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "Đặc tính ĐIỀU CHỈNH: I_t = f(I) khi giữ U = const, n = const (muốn giữ U không đổi khi tải tăng thì phải tăng I_t).",
+    "tip": "Đặc tính ĐIỀU CHỈNH: I<sub>t</sub> = f(I) khi giữ U = const, n = const (muốn giữ U không đổi khi tải tăng thì phải tăng I<sub>t</sub>).",
     "hint": "Đặc tính điều chỉnh trả lời câu hỏi: muốn giữ điện áp đầu cực U không đổi khi tải thay đổi thì phải điều chỉnh dòng kích từ như thế nào?"
   },
   "wczd3t:7": {
@@ -778,22 +778,22 @@ window.QUESTION_META = {
     "topicId": "mdmc_kich_tu",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "Kích từ độc lập có nguồn kích từ riêng nên I_ư = I_đm cho cả MF lẫn ĐC.",
+    "tip": "Kích từ độc lập có nguồn kích từ riêng nên I<sub>ư</sub> = I<sub>đm</sub> cho cả MF lẫn ĐC.",
     "hint": "Trong động cơ kích thích độc lập, mạch kích từ nhận điện từ một nguồn riêng nên không chung dòng với nguồn cấp vào phần ứng."
   },
   "wczd3t:9": {
     "topicId": "mdmc_cong_suat",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "MF độc lập: P_đt = P₂ + ΔP_Cu.ư = P₁ − (ΔP_Fe + ΔP_cơ + ΔP_f) (không dính ΔP_t vì nguồn kích từ riêng).",
-    "hint": "Lần theo giản đồ công suất máy phát DC kích từ độc lập: từ công suất cơ đầu vào P₁ trừ các tổn hao cơ, sắt, phụ sẽ tới P_đt (trước khi trừ tổn hao đồng phần ứng)."
+    "tip": "MF độc lập: P<sub>đt</sub> = P₂ + ΔP<sub>Cu.ư</sub> = P₁ − (ΔP<sub>Fe</sub> + ΔP<sub>cơ</sub> + ΔP<sub>f</sub>) (không dính ΔP<sub>t</sub> vì nguồn kích từ riêng).",
+    "hint": "Lần theo giản đồ công suất máy phát DC kích từ độc lập: từ công suất cơ đầu vào P₁ trừ các tổn hao cơ, sắt, phụ sẽ tới P<sub>đt</sub> (trước khi trừ tổn hao đồng phần ứng)."
   },
   "wczd3t:10": {
     "topicId": "mdmc_cong_suat",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "ĐC song song: P_đt = P₁ − ΔP_Cu.ư − ΔP_Cu.t = P₂ + ΔP_Fe + ΔP_cơ + ΔP_f.",
-    "hint": "Ở động cơ DC kích từ song song, công suất điện vào P₁ tách ra cấp tổn hao đồng phần ứng và tổn hao đồng kích từ trước khi biến thành công suất điện từ P_đt."
+    "tip": "ĐC song song: P<sub>đt</sub> = P₁ − ΔP<sub>Cu.ư</sub> − ΔP<sub>Cu.t</sub> = P₂ + ΔP<sub>Fe</sub> + ΔP<sub>cơ</sub> + ΔP<sub>f</sub>.",
+    "hint": "Ở động cơ DC kích từ song song, công suất điện vào P₁ tách ra cấp tổn hao đồng phần ứng và tổn hao đồng kích từ trước khi biến thành công suất điện từ P<sub>đt</sub>."
   },
   "wczd3t:11": {
     "topicId": "mdmc_day_quan",
@@ -806,36 +806,36 @@ window.QUESTION_META = {
     "topicId": "mdmc_sdd_momen",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "E_ư = C_E·Φ·n = (pN / 60a)·Φ·n (tỉ lệ thuận với tốc độ n và từ thông Φ).",
-    "hint": "Sức điện động phần ứng cảm ứng trong dây dẫn chuyển động cắt từ trường phải tỉ lệ thuận với từ thông khe hở Φ_δ và tốc độ quay n."
+    "tip": "E<sub>ư</sub> = C<sub>E</sub>·Φ·n = (pN / 60a)·Φ·n (tỉ lệ thuận với tốc độ n và từ thông Φ).",
+    "hint": "Sức điện động phần ứng cảm ứng trong dây dẫn chuyển động cắt từ trường phải tỉ lệ thuận với từ thông khe hở Φ<sub>δ</sub> và tốc độ quay n."
   },
   "wczd3t:13": {
     "topicId": "mdmc_pu_dac_tinh",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "Dịch chổi than khoảng β làm xuất hiện thành phần dọc trục khử/trợ từ: F_ưd = (2β/τ)·F_ưmax = β·A.",
+    "tip": "Dịch chổi than khoảng β làm xuất hiện thành phần dọc trục khử/trợ từ: F<sub>ưd</sub> = (2β/τ)·F<sub>ưmax</sub> = β·A.",
     "hint": "Khi dịch chổi than một đoạn b khỏi đường trung tính hình học, sức từ động phần ứng tách thành thành phần dọc trục (tỉ lệ với 2b) và ngang trục (tỉ lệ với phần còn lại của bước cực τ)."
   },
   "wczd3t:14": {
     "topicId": "mdmc_sdd_momen",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "M_đt = C_M·Φ·I_ư = (pN / 2πa)·Φ·I_ư (phụ thuộc từ thông Φ và dòng phần ứng I_ư).",
-    "hint": "Mô-men điện từ sinh ra do tương tác giữa từ trường khe hở Φ_δ và dòng điện chạy trong dây quấn phần ứng I_ư."
+    "tip": "M<sub>đt</sub> = C<sub>M</sub>·Φ·I<sub>ư</sub> = (pN / 2πa)·Φ·I<sub>ư</sub> (phụ thuộc từ thông Φ và dòng phần ứng I<sub>ư</sub>).",
+    "hint": "Mô-men điện từ sinh ra do tương tác giữa từ trường khe hở Φ<sub>δ</sub> và dòng điện chạy trong dây quấn phần ứng I<sub>ư</sub>."
   },
   "wczd3t:15": {
     "topicId": "mdmc_pu_dac_tinh",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "Thành phần ngang trục giảm từ F_ưmax xuống còn: F_ưq = (1 − 2β/τ)·F_ưmax (khi β = 0 thì F_ưq = F_ưmax).",
+    "tip": "Thành phần ngang trục giảm từ F<sub>ưmax</sub> xuống còn: F<sub>ưq</sub> = (1 − 2β/τ)·F<sub>ưmax</sub> (khi β = 0 thì F<sub>ưq</sub> = F<sub>ưmax</sub>).",
     "hint": "Tổng phần chu vi dưới một bước cực τ gồm đoạn 2b gây phản ứng dọc trục và đoạn còn lại (τ − 2b) gây phản ứng ngang trục."
   },
   "wczd3t:16": {
     "topicId": "mdmc_sdd_momen",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "Nhớ đính chính SCB Tr.4: C_M = pN / (2πa) (còn C_E = pN / 60a).",
-    "hint": "Phân biệt mẫu số của hai hằng số máy: C_e liên hệ với tốc độ vòng/phút (nên có 60a), còn C_M liên hệ với tốc độ góc rad/s (nên có 2πa)."
+    "tip": "Nhớ đính chính SCB Tr.4: C<sub>M</sub> = pN / (2πa) (còn C<sub>E</sub> = pN / 60a).",
+    "hint": "Phân biệt mẫu số của hai hằng số máy: C<sub>e</sub> liên hệ với tốc độ vòng/phút (nên có 60a), còn C<sub>M</sub> liên hệ với tốc độ góc rad/s (nên có 2πa)."
   },
   "wczd3t:17": {
     "topicId": "mdmc_day_quan",
@@ -848,14 +848,14 @@ window.QUESTION_META = {
     "topicId": "mdmc_tinh_toan",
     "isCalc": true,
     "inRealExam": false,
-    "tip": "ĐC song song: I_ư = I_đm − I_t = 14,8 − 4,8 = 10 A → E_ư = 220 − 10×1,5 = 205 V.",
-    "hint": "Động cơ kích từ song song chia dòng lưới vào hai nhánh (I_đm = I_ư + I_t) để tìm I_ư trước; sau đó áp dụng phương trình điện áp động cơ (E_ư < U_đm)."
+    "tip": "ĐC song song: I<sub>ư</sub> = I<sub>đm</sub> − I<sub>t</sub> = 14,8 − 4,8 = 10 A → E<sub>ư</sub> = 220 − 10×1,5 = 205 V.",
+    "hint": "Động cơ kích từ song song chia dòng lưới vào hai nhánh (I<sub>đm</sub> = I<sub>ư</sub> + I<sub>t</sub>) để tìm I<sub>ư</sub> trước; sau đó áp dụng phương trình điện áp động cơ (E<sub>ư</sub> < U<sub>đm</sub>)."
   },
   "wczd3t:19": {
     "topicId": "mdmc_day_quan",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "Lực điện từ / mô-men điện từ luôn dùng quy tắc BÀN TAY TRÁI (trong MF, M_đt là mô-men hãm ngược chiều quay).",
+    "tip": "Lực điện từ / mô-men điện từ luôn dùng quy tắc BÀN TAY TRÁI (trong MF, M<sub>đt</sub> là mô-men hãm ngược chiều quay).",
     "hint": "Mô-men điện từ xuất phát từ lực điện từ tác dụng lên thanh dẫn mang dòng điện đặt trong từ trường — áp dụng quy tắc xác định chiều lực."
   },
   "wczd3t:20": {
@@ -876,22 +876,22 @@ window.QUESTION_META = {
     "topicId": "mdmc_van_hanh",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "3 phương pháp mở máy ĐC DC: mở máy trực tiếp (máy nhỏ), nối điện trở phụ R_f vào phần ứng, hoặc giảm điện áp đặt vào phần ứng.",
-    "hint": "Lúc mở máy n = 0 nên E_ư = 0, dòng mở máy I_mm = U / (R_ư + R_f) rất lớn; hãy nghĩ các biện pháp làm giảm tử số U hoặc tăng mẫu số R."
+    "tip": "3 phương pháp mở máy ĐC DC: mở máy trực tiếp (máy nhỏ), nối điện trở phụ R<sub>f</sub> vào phần ứng, hoặc giảm điện áp đặt vào phần ứng.",
+    "hint": "Lúc mở máy n = 0 nên E<sub>ư</sub> = 0, dòng mở máy I<sub>mm</sub> = U / (R<sub>ư</sub> + R<sub>f</sub>) rất lớn; hãy nghĩ các biện pháp làm giảm tử số U hoặc tăng mẫu số R."
   },
   "wczd3t:23": {
     "topicId": "mdmc_tinh_toan",
     "isCalc": true,
     "inRealExam": true,
-    "tip": "ĐC nối tiếp: I_ư = I_đm = 14,8 A → E_ư = 220 − 14,8×(1 + 0,7) = 194,84 V.",
-    "hint": "Với động cơ kích từ nối tiếp, cùng một dòng I_đm đi qua cả phần ứng R_ư và cuộn kích từ R_nt; lấy U_đm trừ tổng sụt áp trên hai điện trở."
+    "tip": "ĐC nối tiếp: I<sub>ư</sub> = I<sub>đm</sub> = 14,8 A → E<sub>ư</sub> = 220 − 14,8×(1 + 0,7) = 194,84 V.",
+    "hint": "Với động cơ kích từ nối tiếp, cùng một dòng I<sub>đm</sub> đi qua cả phần ứng R<sub>ư</sub> và cuộn kích từ R<sub>nt</sub>; lấy U<sub>đm</sub> trừ tổng sụt áp trên hai điện trở."
   },
   "wczd3t:24": {
     "topicId": "mdmc_van_hanh",
     "isCalc": false,
     "inRealExam": true,
-    "tip": "3 cách chỉnh tốc độ ĐC DC: thay đổi U đặt vào phần ứng, thay đổi Φ (kích từ), thêm R_f vào mạch phần ứng.",
-    "hint": "Nhìn vào công thức tốc độ n = [U − I_ư(R_ư + R_f)] / (C_e·Φ) để xác định đúng 3 thông số có thể điều chỉnh."
+    "tip": "3 cách chỉnh tốc độ ĐC DC: thay đổi U đặt vào phần ứng, thay đổi Φ (kích từ), thêm R<sub>f</sub> vào mạch phần ứng.",
+    "hint": "Nhìn vào công thức tốc độ n = [U − I<sub>ư</sub>(R<sub>ư</sub> + R<sub>f</sub>)] / (C<sub>e</sub>·Φ) để xác định đúng 3 thông số có thể điều chỉnh."
   },
   "wczd3t:25": {
     "topicId": "mdmc_day_quan",
@@ -904,140 +904,140 @@ window.QUESTION_META = {
     "topicId": "mdmc_pu_dac_tinh",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "Đặc tính tốc độ n = f(I_ư): n = U/(C_EΦ) − (R_ư/(C_EΦ))·I_ư (rút trực tiếp từ E_ư = U − I_ưR_ư).",
-    "hint": "Phân biệt đặc tính tốc độ n = f(I_ư) với đặc tính cơ n = f(M): chỉ biểu thức theo M mới xuất hiện Φ² và C_M ở mẫu số."
+    "tip": "Đặc tính tốc độ n = f(I<sub>ư</sub>): n = U/(C<sub>E</sub>Φ) − (R<sub>ư</sub>/(C<sub>E</sub>Φ))·I<sub>ư</sub> (rút trực tiếp từ E<sub>ư</sub> = U − I<sub>ưR</sub>_ư).",
+    "hint": "Phân biệt đặc tính tốc độ n = f(I<sub>ư</sub>) với đặc tính cơ n = f(M): chỉ biểu thức theo M mới xuất hiện Φ² và C<sub>M</sub> ở mẫu số."
   },
   "wczd3t:27": {
     "topicId": "mdmc_sdd_momen",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "Từ thông dưới 1 cực = từ cảm trung bình × diện tích cực từ: Φ = B_δtb · τ · l_δ.",
-    "hint": "Từ thông tổng do cực từ chính sinh ra gồm hai phần: từ thông hữu ích qua khe hở Φ₀ và từ thông tản Φ_σ (tỉ số tổng trên chính là hệ số từ tản σ_t)."
+    "tip": "Từ thông dưới 1 cực = từ cảm trung bình × diện tích cực từ: Φ = B<sub>δtb</sub> · τ · l<sub>δ</sub>.",
+    "hint": "Từ thông tổng do cực từ chính sinh ra gồm hai phần: từ thông hữu ích qua khe hở Φ₀ và từ thông tản Φ_σ (tỉ số tổng trên chính là hệ số từ tản σ<sub>t</sub>)."
   },
   "wczd3t:28": {
     "topicId": "mdmc_sdd_momen",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "Công suất điện từ là tích sức điện động và dòng phần ứng: P_đt = E_ư · I_ư = M_đt · ω.",
+    "tip": "Công suất điện từ là tích sức điện động và dòng phần ứng: P<sub>đt</sub> = E<sub>ư</sub> · I<sub>ư</sub> = M<sub>đt</sub> · ω.",
     "hint": "Công suất điện từ là cầu nối năng lượng trong khe hở không khí, viết được cả theo đại lượng điện (sđđ và dòng phần ứng) lẫn đại lượng cơ (mô-men và tốc độ góc)."
   },
   "wczd3t:29": {
     "topicId": "mdmc_cong_suat",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "Động cơ: P_đm = P₂ = η·U_đm·I_đm (công suất cơ đầu trục) ⇒ I_đm = P_đm / (η·U_đm).",
-    "hint": "Với động cơ, P_đm là công suất cơ trên đầu trục P₂ nên phải chia hiệu suất η_đm trước khi chia cho điện áp định mức U_đm."
+    "tip": "Động cơ: P<sub>đm</sub> = P₂ = η·U<sub>đm</sub>·I<sub>đm</sub> (công suất cơ đầu trục) ⇒ I<sub>đm</sub> = P<sub>đm</sub> / (η·U<sub>đm</sub>).",
+    "hint": "Với động cơ, P<sub>đm</sub> là công suất cơ trên đầu trục P₂ nên phải chia hiệu suất η<sub>đm</sub> trước khi chia cho điện áp định mức U<sub>đm</sub>."
   },
   "wczd3t:30": {
     "topicId": "mdmc_kich_tu",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "Động cơ nhận U từ lưới thắng sức phản điện động E_ư: U = E_ư + I_ưR_ư + 2ΔU_tx ⇔ E_ư = U − I_ưR_ư − 2ΔU_tx.",
-    "hint": "Nhớ dấu ở chế độ động cơ: điện áp lưới đặt vào phải lớn hơn sức phản điện động E_ư để thắng sụt áp trên điện trở phần ứng."
+    "tip": "Động cơ nhận U từ lưới thắng sức phản điện động E<sub>ư</sub>: U = E<sub>ư</sub> + I<sub>ưR</sub>_ư + 2ΔU<sub>tx</sub> ⇔ E<sub>ư</sub> = U − I<sub>ưR</sub>_ư − 2ΔU<sub>tx</sub>.",
+    "hint": "Nhớ dấu ở chế độ động cơ: điện áp lưới đặt vào phải lớn hơn sức phản điện động E<sub>ư</sub> để thắng sụt áp trên điện trở phần ứng."
   },
   "wczd3t:31": {
     "topicId": "mdmc_kich_tu",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "Máy phát tạo E_ư lớn hơn U để bù sụt áp nội: E_ư = U + I_ưR_ư + 2ΔU_tx.",
-    "hint": "Nhớ dấu ở chế độ máy phát: sức điện động phát ra E_ư phải lớn hơn điện áp đầu cực U vì bị tổn hao một phần trên điện trở phần ứng."
+    "tip": "Máy phát tạo E<sub>ư</sub> lớn hơn U để bù sụt áp nội: E<sub>ư</sub> = U + I<sub>ưR</sub>_ư + 2ΔU<sub>tx</sub>.",
+    "hint": "Nhớ dấu ở chế độ máy phát: sức điện động phát ra E<sub>ư</sub> phải lớn hơn điện áp đầu cực U vì bị tổn hao một phần trên điện trở phần ứng."
   },
   "wczd3t:32": {
     "topicId": "mdmc_sdd_momen",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "M_đm = P_đm / ω_đm = 9,55 · P_đm / n_đm (dùng P_đm và n_đm).",
+    "tip": "M<sub>đm</sub> = P<sub>đm</sub> / ω<sub>đm</sub> = 9,55 · P<sub>đm</sub> / n<sub>đm</sub> (dùng P<sub>đm</sub> và n<sub>đm</sub>).",
     "hint": "Từ M = P / ω với ω = 2πn / 60, quy đổi hằng số 60 / (2π) để đối chiếu cả hai dạng viết theo ω và theo n."
   },
   "wczd3t:33": {
     "topicId": "mdmc_kich_tu",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "MF kích từ song song phải phát dòng cho cả tải I và cuộn kích từ I_t ⇒ I_ư = I + I_t.",
+    "tip": "MF kích từ song song phải phát dòng cho cả tải I và cuộn kích từ I<sub>t</sub> ⇒ I<sub>ư</sub> = I + I<sub>t</sub>.",
     "hint": "Ở máy phát kích thích song song, phần ứng là nguồn phát nên dòng phần ứng phải đủ lớn để cấp đồng thời cho cả tải và cuộn kích từ."
   },
   "wczd3t:34": {
     "topicId": "mdmc_pu_dac_tinh",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "Phụ tải đường A = tổng dòng phần ứng phân bố trên chu vi ngoài phần ứng: A = (I_ư·N) / (2a·πD_ư).",
-    "hint": "Phụ tải đường A là tổng dòng điện (A) trên một đơn vị chiều dài chu vi phần ứng πD; chú ý dòng trong mỗi thanh dẫn là i_ư = I_ư / (2a)."
+    "tip": "Phụ tải đường A = tổng dòng phần ứng phân bố trên chu vi ngoài phần ứng: A = (I<sub>ư</sub>·N) / (2a·πD<sub>ư</sub>).",
+    "hint": "Phụ tải đường A là tổng dòng điện (A) trên một đơn vị chiều dài chu vi phần ứng πD; chú ý dòng trong mỗi thanh dẫn là i<sub>ư</sub> = I<sub>ư</sub> / (2a)."
   },
   "wczd3t:35": {
     "topicId": "mdmc_kich_tu",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "MF kích từ nối tiếp mắc nối tiếp 1 vòng duy nhất ⇒ I_ư = I_ktnt = I.",
+    "tip": "MF kích từ nối tiếp mắc nối tiếp 1 vòng duy nhất ⇒ I<sub>ư</sub> = I<sub>ktnt</sub> = I.",
     "hint": "Trong mạch mắc nối tiếp (phần ứng – cuộn kích từ – tải), dòng điện qua tất cả các phần tử có quan hệ như thế nào?"
   },
   "wczd3t:36": {
     "topicId": "mdmc_pu_dac_tinh",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "Đặc tính KHÔNG TẢI: E₀ = f(I_t) khi hở mạch tải (I = 0) và n = n_đm = const (có dạng đường từ hóa).",
+    "tip": "Đặc tính KHÔNG TẢI: E₀ = f(I<sub>t</sub>) khi hở mạch tải (I = 0) và n = n<sub>đm</sub> = const (có dạng đường từ hóa).",
     "hint": "Khi không tải (dòng tải bằng 0), điện áp đầu cực U₀ bằng đúng sức điện động E₀ và phụ thuộc vào dòng kích từ khi quay ở tốc độ không đổi."
   },
   "wczd3t:37": {
     "topicId": "mdmc_sdd_momen",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "M_đt = P_đt / ω = 9,55 · P_đt / n (cẩn thận phân biệt P_đt với P_đm!).",
-    "hint": "Mô-men điện từ có thể viết trực tiếp theo hệ số C_M, từ thông Φ, dòng I_ư hoặc suy ra từ công suất điện từ P_đt = E_ư·I_ư chia cho tốc độ góc ω."
+    "tip": "M<sub>đt</sub> = P<sub>đt</sub> / ω = 9,55 · P<sub>đt</sub> / n (cẩn thận phân biệt P<sub>đt</sub> với P<sub>đm</sub>!).",
+    "hint": "Mô-men điện từ có thể viết trực tiếp theo hệ số C<sub>M</sub>, từ thông Φ, dòng I<sub>ư</sub> hoặc suy ra từ công suất điện từ P<sub>đt</sub> = E<sub>ư</sub>·I<sub>ư</sub> chia cho tốc độ góc ω."
   },
   "wczd3t:38": {
     "topicId": "mdmc_cong_suat",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "Tổng tổn hao gồm 5 thành phần: ΣΔP = ΔP_Cu.ư + ΔP_Cu.t + ΔP_Fe + ΔP_cơ + ΔP_f.",
+    "tip": "Tổng tổn hao gồm 5 thành phần: ΣΔP = ΔP<sub>Cu.ư</sub> + ΔP<sub>Cu.t</sub> + ΔP<sub>Fe</sub> + ΔP<sub>cơ</sub> + ΔP<sub>f</sub>.",
     "hint": "Đếm đủ 5 nhóm tổn hao trong động cơ DC: đồng kích từ, đồng phần ứng (kể cả tiếp xúc chổi than), sắt từ lõi thép, cơ khí và tổn hao phụ."
   },
   "wczd3t:39": {
     "topicId": "mdmc_pu_dac_tinh",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "Đặc tính CƠ n = f(M): thay I_ư = M/(C_MΦ) vào đặc tính tốc độ ⇒ n = U/(C_EΦ) − [R_ư/(C_E·C_M·Φ²)]·M.",
-    "hint": "Xuất phát từ đặc tính tốc độ n(I_ư) rồi thay I_ư = M / (C_M·Φ) để rút ra biểu thức n = f(M); để ý lũy thừa của Φ ở mẫu số."
+    "tip": "Đặc tính CƠ n = f(M): thay I<sub>ư</sub> = M/(C<sub>M</sub>Φ) vào đặc tính tốc độ ⇒ n = U/(C<sub>E</sub>Φ) − [R<sub>ư</sub>/(C<sub>E</sub>·C<sub>M</sub>·Φ²)]·M.",
+    "hint": "Xuất phát từ đặc tính tốc độ n(I<sub>ư</sub>) rồi thay I<sub>ư</sub> = M / (C<sub>M</sub>·Φ) để rút ra biểu thức n = f(M); để ý lũy thừa của Φ ở mẫu số."
   },
   "wczd3t:40": {
     "topicId": "mdmc_van_hanh",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "Đủ 3 điều kiện tự kích MF song song: (1) có từ dư, (2) nối kích từ trợ từ với từ dư, (3) R_t < R_th (n > n_th).",
+    "tip": "Đủ 3 điều kiện tự kích MF song song: (1) có từ dư, (2) nối kích từ trợ từ với từ dư, (3) R<sub>t</sub> < R_th (n > n<sub>th</sub>).",
     "hint": "Để điện áp tự mồi tăng dần lên ổn định, máy phát tự kích cần đủ 4 yếu tố: từ dư, chiều nối dây kích từ, giới hạn điện trở mạch kích từ và tốc độ quay."
   },
   "wczd3t:41": {
     "topicId": "mdmc_sdd_momen",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "C_E = pN / (60a) (mẫu 60a do tốc độ n tính bằng vòng/phút).",
-    "hint": "Trong công thức E_ư = C_e·Φ·n với n tính bằng vòng/phút, mẫu số của C_e phải có thừa số 60 (tránh nhầm sang 2π của C_M)."
+    "tip": "C<sub>E</sub> = pN / (60a) (mẫu 60a do tốc độ n tính bằng vòng/phút).",
+    "hint": "Trong công thức E<sub>ư</sub> = C<sub>e</sub>·Φ·n với n tính bằng vòng/phút, mẫu số của C<sub>e</sub> phải có thừa số 60 (tránh nhầm sang 2π của C<sub>M</sub>)."
   },
   "wczd3t:42": {
     "topicId": "mdmc_kich_tu",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "ĐC song song nhận dòng lưới I chia thành 2 nhánh I_ư và I_t ⇒ I_ư = I − I_t.",
-    "hint": "Ở động cơ kích thích song song, dòng tổng I_đm từ lưới đi vào nút chung rồi chia ra hai nhánh là phần ứng và kích từ."
+    "tip": "ĐC song song nhận dòng lưới I chia thành 2 nhánh I<sub>ư</sub> và I<sub>t</sub> ⇒ I<sub>ư</sub> = I − I<sub>t</sub>.",
+    "hint": "Ở động cơ kích thích song song, dòng tổng I<sub>đm</sub> từ lưới đi vào nút chung rồi chia ra hai nhánh là phần ứng và kích từ."
   },
   "wczd3t:43": {
     "topicId": "mdmc_pu_dac_tinh",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "Đặc tính NGOÀI: U = f(I) khi giữ I_t = const (hoặc R_t = const) và n = const.",
+    "tip": "Đặc tính NGOÀI: U = f(I) khi giữ I<sub>t</sub> = const (hoặc R<sub>t</sub> = const) và n = const.",
     "hint": "Đặc tính ngoài thể hiện độ sụt điện áp đầu cực U khi dòng tải I thay đổi trong lúc giữ nguyên tốc độ và dòng kích từ."
   },
   "wczd3t:44": {
     "topicId": "mdmc_kich_tu",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "ĐC kích từ nối tiếp mắc 1 mạch nối tiếp duy nhất ⇒ I_ư = I_ktnt = I.",
+    "tip": "ĐC kích từ nối tiếp mắc 1 mạch nối tiếp duy nhất ⇒ I<sub>ư</sub> = I<sub>ktnt</sub> = I.",
     "hint": "Vì cuộn kích từ mắc nối tiếp với phần ứng nên chỉ có duy nhất một nhánh mạch dòng điện chạy qua cả nguồn, phần ứng và kích từ."
   },
   "wczd3t:45": {
     "topicId": "mdmc_kich_tu",
     "isCalc": false,
     "inRealExam": true,
-    "tip": "MF kích từ độc lập có mạch kích từ tách rời nguồn ngoài ⇒ I_ư = I.",
+    "tip": "MF kích từ độc lập có mạch kích từ tách rời nguồn ngoài ⇒ I<sub>ư</sub> = I.",
     "hint": "Mạch kích từ độc lập dùng nguồn riêng bên ngoài nên toàn bộ dòng điện phát ra từ phần ứng đều đi thẳng ra tải."
   },
   "wczd3t:46": {
@@ -1045,20 +1045,20 @@ window.QUESTION_META = {
     "isCalc": false,
     "inRealExam": false,
     "tip": "Bước dây quấn phần ứng y₁ = Z/(2p) ± ε (chọn gần bước cực τ để sđđ lớn nhất).",
-    "hint": "Bước phần tử thứ nhất y₁ xấp xỉ bằng một bước cực tính theo số rãnh nguyên tố (chia cho 2p) kèm phân số hiệu chỉnh ε; tránh nhầm với bước cổ góp y_k."
+    "hint": "Bước phần tử thứ nhất y₁ xấp xỉ bằng một bước cực tính theo số rãnh nguyên tố (chia cho 2p) kèm phân số hiệu chỉnh ε; tránh nhầm với bước cổ góp y<sub>k</sub>."
   },
   "wczd3t:47": {
     "topicId": "mdmc_cong_suat",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "P_đm luôn là công suất ĐẦU RA: công suất điện đầu cực (MF) hoặc công suất cơ đầu trục (ĐC).",
+    "tip": "P<sub>đm</sub> luôn là công suất ĐẦU RA: công suất điện đầu cực (MF) hoặc công suất cơ đầu trục (ĐC).",
     "hint": "Công suất định mức ghi trên nhãn máy điện luôn là công suất hữu ích ĐẦU RA P₂ — suy nghĩ riêng cho đầu ra của máy phát và đầu ra của động cơ."
   },
   "wczd3t:48": {
     "topicId": "mdmc_pu_dac_tinh",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "Khi chổi than đúng đường trung tính hình học (β = 0), phản ứng phần ứng chỉ có ngang trục: F_ưmax = A·τ/2.",
+    "tip": "Khi chổi than đúng đường trung tính hình học (β = 0), phản ứng phần ứng chỉ có ngang trục: F<sub>ưmax</sub> = A·τ/2.",
     "hint": "Khi chổi than nằm đúng đường trung tính hình học (b = 0), chỉ có phản ứng phần ứng ngang trục tỉ lệ với tích phụ tải đường A và bước cực τ."
   },
   "wczd3t:49": {
@@ -1079,29 +1079,29 @@ window.QUESTION_META = {
     "topicId": "mba_thi_nghiem",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "u_nx% = (I₁x_n/U₁)·100% = u_n%·sinφ_n = √(u_n%² − u_nr%²) (thành phần phản kháng).",
-    "hint": "U_nx% là cạnh góc vuông ứng với điện kháng X_n trong tam giác điện áp ngắn mạch (cạnh huyền U_n%, cạnh kia U_nr%, góc φ_n)."
+    "tip": "u<sub>nx%</sub> = (I<sub>1x</sub><sub>n</sub>/U₁)·100% = u<sub>n%</sub>·sinφ<sub>n</sub> = √(u<sub>n%</sub>² − u<sub>nr%</sub>²) (thành phần phản kháng).",
+    "hint": "U<sub>nx%</sub> là cạnh góc vuông ứng với điện kháng X<sub>n</sub> trong tam giác điện áp ngắn mạch (cạnh huyền U<sub>n%</sub>, cạnh kia U<sub>nr%</sub>, góc φ<sub>n</sub>)."
   },
   "4bcddd:2": {
     "topicId": "mba_to_noi_day",
     "isCalc": true,
     "inRealExam": false,
     "tip": "Δ/Y₀−11 có 15/0,4 kV là điện áp DÂY sơ/thứ cấp, số 11 là góc lệch 330°, Y₀ là thứ cấp có dây trung tính.",
-    "hint": "Đọc từng ký hiệu trên nhãn MBA 3 pha: S_đm, kiểu đấu Δ/Y₀, chỉ số giờ tổ nối dây (lệch pha bội 30°), và điện áp dây sơ/thứ cấp để tính tỉ số biến áp."
+    "hint": "Đọc từng ký hiệu trên nhãn MBA 3 pha: S<sub>đm</sub>, kiểu đấu Δ/Y₀, chỉ số giờ tổ nối dây (lệch pha bội 30°), và điện áp dây sơ/thứ cấp để tính tỉ số biến áp."
   },
   "4bcddd:3": {
     "topicId": "mba_co_ban",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "MBA 1 pha không có hệ số √3: I_1đm = S_đm/U_1đm và I_2đm = S_đm/U_2đm.",
-    "hint": "Chú ý đây là MBA 1 pha nên công suất biểu kiến chỉ là S_đm = U_đm·I_đm (khác với MBA 3 pha có thêm thừa số √3)."
+    "tip": "MBA 1 pha không có hệ số √3: I<sub>1đm</sub> = S<sub>đm</sub>/U_1đm và I<sub>2đm</sub> = S<sub>đm</sub>/U_2đm.",
+    "hint": "Chú ý đây là MBA 1 pha nên công suất biểu kiến chỉ là S<sub>đm</sub> = U<sub>đm</sub>·I<sub>đm</sub> (khác với MBA 3 pha có thêm thừa số √3)."
   },
   "4bcddd:4": {
     "topicId": "mba_van_hanh",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "ΔU% = β(u_nr%·cosφ₂ + u_nx%·sinφ₂) với tải cảm (dấu − nếu tải dung).",
-    "hint": "Độ biến thiên điện áp ΔU% tỉ lệ với hệ số tải β và tổng hình chiếu của hai thành phần U_nr% (theo cosφ₂) và U_nx% (theo sinφ₂)."
+    "tip": "ΔU% = β(u<sub>nr%</sub>·cosφ₂ + u<sub>nx%</sub>·sinφ₂) với tải cảm (dấu − nếu tải dung).",
+    "hint": "Độ biến thiên điện áp ΔU% tỉ lệ với hệ số tải β và tổng hình chiếu của hai thành phần U<sub>nr%</sub> (theo cosφ₂) và U<sub>nx%</sub> (theo sinφ₂)."
   },
   "4bcddd:5": {
     "topicId": "mba_co_ban",
@@ -1114,15 +1114,15 @@ window.QUESTION_META = {
     "topicId": "mba_thi_nghiem",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "Thí nghiệm ngắn mạch giảm U_n xuống 4–10% U_đm để giới hạn I₁ = I_1đm tránh cháy dây quấn, đồng thời ΔP_Fe ≈ 0 nên P_n ≈ ΔP_Cu.đm.",
-    "hint": "Khi nối tắt thứ cấp, tổng trở MBA chỉ còn Z_n rất nhỏ; nếu đặt nguyên U_1đm thì dòng ngắn mạch sẽ lớn gấp hàng chục lần định mức."
+    "tip": "Thí nghiệm ngắn mạch giảm U<sub>n</sub> xuống 4–10% U<sub>đm</sub> để giới hạn I₁ = I<sub>1đm</sub> tránh cháy dây quấn, đồng thời ΔP<sub>Fe</sub> ≈ 0 nên P<sub>n</sub> ≈ ΔP<sub>Cu.đm</sub>.",
+    "hint": "Khi nối tắt thứ cấp, tổng trở MBA chỉ còn Z<sub>n</sub> rất nhỏ; nếu đặt nguyên U<sub>1đm</sub> thì dòng ngắn mạch sẽ lớn gấp hàng chục lần định mức."
   },
   "4bcddd:7": {
     "topicId": "mba_tinh_toan",
     "isCalc": true,
     "inRealExam": false,
-    "tip": "P₂ = β·S_đm·cosφ₂ = 0,5 × 60 × 0,9 = 27 kW (cẩn thận không cộng tổn hao vào P₂!).",
-    "hint": "Công suất tác dụng thứ cấp ở hệ số tải β tính trực tiếp theo P₂ = β · S_đm · cosφ₂; nhớ kiểm tra kỹ kết quả trước khi so với các phương án số!"
+    "tip": "P₂ = β·S<sub>đm</sub>·cosφ₂ = 0,5 × 60 × 0,9 = 27 kW (cẩn thận không cộng tổn hao vào P₂!).",
+    "hint": "Công suất tác dụng thứ cấp ở hệ số tải β tính trực tiếp theo P₂ = β · S<sub>đm</sub> · cosφ₂; nhớ kiểm tra kỹ kết quả trước khi so với các phương án số!"
   },
   "4bcddd:8": {
     "topicId": "mba_to_noi_day",
@@ -1142,21 +1142,21 @@ window.QUESTION_META = {
     "topicId": "mba_tinh_toan",
     "isCalc": true,
     "inRealExam": false,
-    "tip": "Ở β = 1: tính gần đúng trực tiếp P₁ = S_đm·cosφ₁ = 60×0,9 = 54 kW (nếu cộng thêm tổn hao thì P₁ = 55,702 kW).",
-    "hint": "Đề không nêu hệ số tải tức xét chế độ định mức (β = 1); tính trực tiếp S_đm·cosφ₁ và đối chiếu thêm trường hợp cộng tổn hao P₀ + P_n."
+    "tip": "Ở β = 1: tính gần đúng trực tiếp P₁ = S<sub>đm</sub>·cosφ₁ = 60×0,9 = 54 kW (nếu cộng thêm tổn hao thì P₁ = 55,702 kW).",
+    "hint": "Đề không nêu hệ số tải tức xét chế độ định mức (β = 1); tính trực tiếp S<sub>đm</sub>·cosφ₁ và đối chiếu thêm trường hợp cộng tổn hao P₀ + P<sub>n</sub>."
   },
   "4bcddd:11": {
     "topicId": "mba_co_ban",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "MBA 3 pha: k = U_1p/U_2p = W₁/W₂ (nếu viết theo U_dây phải nhân/chia thêm √3 khi khác kiểu đấu Y/Δ!).",
+    "tip": "MBA 3 pha: k = U<sub>1p</sub>/U_2p = W₁/W₂ (nếu viết theo U<sub>dây</sub> phải nhân/chia thêm √3 khi khác kiểu đấu Y/Δ!).",
     "hint": "Phân biệt tỉ số biến áp pha (tính theo sức điện động và số vòng dây mỗi pha) với tỉ số biến áp dây (có thể xuất hiện thêm thừa số √3 khi sơ/thứ cấp đấu khác kiểu Y/Δ)."
   },
   "4bcddd:12": {
     "topicId": "mba_van_hanh",
     "isCalc": false,
     "inRealExam": true,
-    "tip": "P₂ = √3·U₂I₂cosφ₂ = β·S_đm·cosφ₂ (3 pha) — công suất tác dụng cấp ra tải.",
+    "tip": "P₂ = √3·U<sub>2I</sub>₂cosφ₂ = β·S<sub>đm</sub>·cosφ₂ (3 pha) — công suất tác dụng cấp ra tải.",
     "hint": "Công suất ra P₂ của máy biến áp luôn nhỏ hơn công suất vào P₁ đúng bằng tổng 3 thành phần tổn hao đồng sơ cấp, sắt từ và đồng thứ cấp."
   },
   "4bcddd:13": {
@@ -1164,7 +1164,7 @@ window.QUESTION_META = {
     "isCalc": false,
     "inRealExam": false,
     "tip": "Cùng TỔ NỐI DÂY là điều kiện TUYỆT ĐỐI không được phép sai lệch (lệch chỉ 30° cũng sinh dòng ngắn mạch cháy máy!).",
-    "hint": "So sánh hậu quả khi vi phạm 3 điều kiện ghép song song: sai lệch nhỏ về k hay U_n% có thể chấp nhận trong ngưỡng, nhưng lệch góc pha dù chỉ 30° sẽ gây ngắn mạch."
+    "hint": "So sánh hậu quả khi vi phạm 3 điều kiện ghép song song: sai lệch nhỏ về k hay U<sub>n%</sub> có thể chấp nhận trong ngưỡng, nhưng lệch góc pha dù chỉ 30° sẽ gây ngắn mạch."
   },
   "4bcddd:14": {
     "topicId": "mba_to_noi_day",
@@ -1177,49 +1177,49 @@ window.QUESTION_META = {
     "topicId": "mba_van_hanh",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "Hiệu suất cực đại khi tổn hao sắt bằng tổn hao đồng (P₀ = β²·P_n) ⇒ β_ηmax = √(P₀/P_n).",
-    "hint": "Hiệu suất MBA đạt cực đại khi tổn hao không đổi (P₀) bằng tổn hao biến đổi theo tải (β²·P_n) — từ đẳng thức này rút ra hệ số tải β_max."
+    "tip": "Hiệu suất cực đại khi tổn hao sắt bằng tổn hao đồng (P₀ = β²·P<sub>n</sub>) ⇒ β<sub>ηmax</sub> = √(P₀/P_n).",
+    "hint": "Hiệu suất MBA đạt cực đại khi tổn hao không đổi (P₀) bằng tổn hao biến đổi theo tải (β²·P<sub>n</sub>) — từ đẳng thức này rút ra hệ số tải β<sub>max</sub>."
   },
   "4bcddd:16": {
     "topicId": "mba_thi_nghiem",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "u_nr% = (I₁r_n/U₁)·100% = (P_n/S_đm)·100% = u_n%·cosφ_n (thành phần tác dụng).",
-    "hint": "U_nr% là thành phần điện trở trong tam giác điện áp ngắn mạch: liên hệ được qua I_1đm·R_n/U_1đm, qua P_n/S_đm hoặc chiếu từ U_n% theo cosφ_n."
+    "tip": "u<sub>nr%</sub> = (I<sub>1r</sub><sub>n</sub>/U₁)·100% = (P<sub>n</sub>/S_đm)·100% = u<sub>n%</sub>·cosφ<sub>n</sub> (thành phần tác dụng).",
+    "hint": "U<sub>nr%</sub> là thành phần điện trở trong tam giác điện áp ngắn mạch: liên hệ được qua I<sub>1đm</sub>·R<sub>n</sub>/U_1đm, qua P<sub>n</sub>/S_đm hoặc chiếu từ U<sub>n%</sub> theo cosφ<sub>n</sub>."
   },
   "4bcddd:17": {
     "topicId": "mba_van_hanh",
     "isCalc": false,
     "inRealExam": false,
     "tip": "Tải dung (cosφ₂ sớm) làm góc lệch mang dấu trừ trong ΔU% nên điện áp đầu cực có thể dâng cao hơn sđđ (U₂ > E₂).",
-    "hint": "Với tải điện dung, góc φ₂ âm nên sinφ₂ âm; xét dấu của ΔU% = β(U_nr%·cosφ₂ + U_nx%·sinφ₂) để so sánh U₂ với E₂."
+    "hint": "Với tải điện dung, góc φ₂ âm nên sinφ₂ âm; xét dấu của ΔU% = β(U<sub>nr%</sub>·cosφ₂ + U<sub>nx%</sub>·sinφ₂) để so sánh U₂ với E₂."
   },
   "4bcddd:18": {
     "topicId": "mba_song_song",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "Đủ điều kiện ghép // MBA: cùng tổ nối dây (tuyệt đối), cùng tỉ số biến đổi k (U₁/U₂), cùng u_n% (lệch ≤ 10%).",
-    "hint": "Nhớ đủ 3 điều kiện ghép song song MBA liên quan đến tổ nối dây, tỉ số biến áp và điện áp ngắn mạch phần trăm (không bắt buộc bằng nhau về S_đm)."
+    "tip": "Đủ điều kiện ghép // MBA: cùng tổ nối dây (tuyệt đối), cùng tỉ số biến đổi k (U₁/U₂), cùng u<sub>n%</sub> (lệch ≤ 10%).",
+    "hint": "Nhớ đủ 3 điều kiện ghép song song MBA liên quan đến tổ nối dây, tỉ số biến áp và điện áp ngắn mạch phần trăm (không bắt buộc bằng nhau về S<sub>đm</sub>)."
   },
   "4bcddd:19": {
     "topicId": "mba_van_hanh",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "η = P₂/P₁ = P₂/(P₂ + P₀ + β²P_n) = 1 − (P₀ + β²P_n)/(βS_đm·cosφ₂ + P₀ + β²P_n).",
-    "hint": "Kiểm tra cả công thức định nghĩa cơ bản P₂/P₁ lẫn dạng khai triển theo hệ số tải β, tổn hao không tải P₀ và tổn hao ngắn mạch P_n."
+    "tip": "η = P₂/P₁ = P₂/(P₂ + P₀ + β²P<sub>n</sub>) = 1 − (P₀ + β²P<sub>n</sub>)/(βS<sub>đm</sub>·cosφ₂ + P₀ + β²P<sub>n</sub>).",
+    "hint": "Kiểm tra cả công thức định nghĩa cơ bản P₂/P₁ lẫn dạng khai triển theo hệ số tải β, tổn hao không tải P₀ và tổn hao ngắn mạch P<sub>n</sub>."
   },
   "4bcddd:20": {
     "topicId": "mba_co_ban",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "Thứ cấp như nguồn phát ra tải: U̇₂ = Ė₂ − İ₂(r₂ + jx₂) (dấu + trước Ė₂, dấu − trước sụt áp).",
+    "tip": "Thứ cấp như nguồn phát ra tải: <span class=\"dot\">U</span>₂ = <span class=\"dot\">E</span>₂ − <span class=\"dot\">I</span>₂(r₂ + jx₂) (dấu + trước <span class=\"dot\">E</span>₂, dấu − trước sụt áp).",
     "hint": "Mạch thứ cấp MBA đóng vai trò nguồn cấp điện ra tải nên điện áp đầu cực U₂ nhỏ hơn (theo vectơ) sức điện động E₂ đúng bằng sụt áp I₂·Z₂."
   },
   "4bcddd:21": {
     "topicId": "mba_van_hanh",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "P₁ = P₂ + ΔP = P₂ + P₀ + β²P_n = √3·U₁I₁cosφ₁.",
+    "tip": "P₁ = P₂ + ΔP = P₂ + P₀ + β²P<sub>n</sub> = √3·U<sub>1I</sub>₁cosφ₁.",
     "hint": "Bảo toàn công suất trong máy biến áp (không có bộ phận quay): công suất đầu vào sơ cấp P₁ bằng công suất đầu ra P₂ cộng tổng tổn hao điện từ."
   },
   "4bcddd:22": {
@@ -1233,50 +1233,50 @@ window.QUESTION_META = {
     "topicId": "mba_thi_nghiem",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "u_n% = (U_n/U_đm)·100% = (I_đm·z_n/U_đm)·100% = √(u_nr%² + u_nx%²).",
-    "hint": "U_n% có thể viết theo định nghĩa tỉ lệ điện áp ngắn mạch trên điện áp định mức, hoặc dùng định lý Pytago từ hai thành phần U_nr% và U_nx%."
+    "tip": "u<sub>n%</sub> = (U<sub>n</sub>/U_đm)·100% = (I<sub>đm</sub>·z<sub>n</sub>/U_đm)·100% = √(u<sub>nr%</sub>² + u<sub>nx%</sub>²).",
+    "hint": "U<sub>n%</sub> có thể viết theo định nghĩa tỉ lệ điện áp ngắn mạch trên điện áp định mức, hoặc dùng định lý Pytago từ hai thành phần U<sub>nr%</sub> và U<sub>nx%</sub>."
   },
   "4bcddd:24": {
     "topicId": "mba_tinh_toan",
     "isCalc": true,
     "inRealExam": false,
-    "tip": "Áp dụng thẳng Form 2: P₂ = β·S_đm·cosφ₂ = 0,5 × 180 × 0,87 = 78,3 kW.",
-    "hint": "Áp dụng trực tiếp công thức công suất tác dụng thứ cấp ở hệ số tải β: P₂ = β · S_đm · cosφ₂ (đơn vị kW)."
+    "tip": "Áp dụng thẳng Form 2: P₂ = β·S<sub>đm</sub>·cosφ₂ = 0,5 × 180 × 0,87 = 78,3 kW.",
+    "hint": "Áp dụng trực tiếp công thức công suất tác dụng thứ cấp ở hệ số tải β: P₂ = β · S<sub>đm</sub> · cosφ₂ (đơn vị kW)."
   },
   "4bcddd:25": {
     "topicId": "mba_tinh_toan",
     "isCalc": true,
     "inRealExam": true,
     "tip": "β = 0,5 → P₂ = 27 kW, ΔP = 0,502 + 0,25×1,2 = 0,802 kW → P₁ = 27,802 kW, η = 97,12%.",
-    "hint": "Tính lần lượt P₂ = β·S_đm·cosφ₂ → ΔP = P₀ + β²·P_n (đổi sang kW) → P₁ = P₂ + ΔP → η% = (P₂/P₁)·100%, rồi đối chiếu kỹ với các đáp án số."
+    "hint": "Tính lần lượt P₂ = β·S<sub>đm</sub>·cosφ₂ → ΔP = P₀ + β²·P<sub>n</sub> (đổi sang kW) → P₁ = P₂ + ΔP → η% = (P₂/P₁)·100%, rồi đối chiếu kỹ với các đáp án số."
   },
   "4bcddd:26": {
     "topicId": "mba_song_song",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "Vì β₁/β₂ = u_n2%/u_n1%: nếu máy u_n% lớn chạy định mức thì máy kia quá tải (> đm); ngược lại máy u_n% nhỏ chạy đm thì máy kia non tải (< đm).",
-    "hint": "Nhớ quy luật tỉ lệ nghịch β₁/β₂ = U_n2% / U_n1%: máy nào có U_n% nhỏ hơn sẽ mang hệ số tải lớn hơn, và ngược lại."
+    "tip": "Vì β₁/β₂ = u<sub>n2%</sub>/u_n1%: nếu máy u<sub>n%</sub> lớn chạy định mức thì máy kia quá tải (> đm); ngược lại máy u<sub>n%</sub> nhỏ chạy đm thì máy kia non tải (< đm).",
+    "hint": "Nhớ quy luật tỉ lệ nghịch β₁/β₂ = U<sub>n2%</sub> / U<sub>n1%</sub>: máy nào có U<sub>n%</sub> nhỏ hơn sẽ mang hệ số tải lớn hơn, và ngược lại."
   },
   "4bcddd:27": {
     "topicId": "mba_co_ban",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "Sơ cấp MBA: U̇₁ = −Ė₁ + İ₁(r₁ + jx₁) — nhớ kỹ dấu TRỪ trước Ė₁!",
-    "hint": "Viết định luật Kirchhoff 2 cho vòng mạch sơ cấp MBA (điện áp nguồn cân bằng sức phản điện động và sụt áp trên tổng trở sơ cấp), đặc biệt chú ý dấu trước Ė₁."
+    "tip": "Sơ cấp MBA: <span class=\"dot\">U</span>₁ = −<span class=\"dot\">E</span>₁ + <span class=\"dot\">I</span>₁(r₁ + jx₁) — nhớ kỹ dấu TRỪ trước <span class=\"dot\">E</span>₁!",
+    "hint": "Viết định luật Kirchhoff 2 cho vòng mạch sơ cấp MBA (điện áp nguồn cân bằng sức phản điện động và sụt áp trên tổng trở sơ cấp), đặc biệt chú ý dấu trước <span class=\"dot\">E</span>₁."
   },
   "4bcddd:28": {
     "topicId": "mba_co_ban",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "MBA 3 pha luôn chia thêm √3: I_1đm = S_đm/(√3·U_1đm), I_2đm = S_đm/(√3·U_2đm).",
-    "hint": "Với MBA 3 pha, công suất biểu kiến theo đại lượng dây là S_đm = √3·U_dđm·I_dđm — đừng quên thừa số √3 ở mẫu số."
+    "tip": "MBA 3 pha luôn chia thêm √3: I<sub>1đm</sub> = S<sub>đm</sub>/(√3·U<sub>1đm</sub>), I<sub>2đm</sub> = S<sub>đm</sub>/(√3·U<sub>2đm</sub>).",
+    "hint": "Với MBA 3 pha, công suất biểu kiến theo đại lượng dây là S<sub>đm</sub> = √3·U<sub>dđm</sub>·I<sub>dđm</sub> — đừng quên thừa số √3 ở mẫu số."
   },
   "4bcddd:29": {
     "topicId": "mba_van_hanh",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "Công thức triển khai đầy đủ: η% = [1 − (P₀ + β²P_n)/(βS_đm·cosφ₂ + P₀ + β²P_n)]·100%.",
-    "hint": "Biến đổi qua lại giữa P₂/P₁, P₂/(P₂ + ΔP) và 1 − ΔP/P₁ (với ΔP = P₀ + β²P_n) để kiểm tra sự tương đương giữa các biểu thức."
+    "tip": "Công thức triển khai đầy đủ: η% = [1 − (P₀ + β²P<sub>n</sub>)/(βS<sub>đm</sub>·cosφ₂ + P₀ + β²P<sub>n</sub>)]·100%.",
+    "hint": "Biến đổi qua lại giữa P₂/P₁, P₂/(P₂ + ΔP) và 1 − ΔP/P₁ (với ΔP = P₀ + β²P<sub>n</sub>) để kiểm tra sự tương đương giữa các biểu thức."
   },
   "4bcddd:30": {
     "topicId": "mba_to_noi_day",
@@ -1289,15 +1289,15 @@ window.QUESTION_META = {
     "topicId": "mba_thi_nghiem",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "Khi không tải I₀ rất nhỏ nên ΔP_Cu0 ≈ 0 ⇒ P₀ thực chất là tổn hao sắt từ ΔP_Fe trong lõi thép (tổn hao từ trễ + dòng xoáy).",
+    "tip": "Khi không tải I₀ rất nhỏ nên ΔP<sub>Cu0</sub> ≈ 0 ⇒ P₀ thực chất là tổn hao sắt từ ΔP<sub>Fe</sub> trong lõi thép (tổn hao từ trễ + dòng xoáy).",
     "hint": "Khi không tải, thứ cấp hở (I₂ = 0) và dòng sơ cấp I₀ rất nhỏ nên tổn hao đồng hầu như không đáng kể; chỉ còn lại tổn hao trong lõi thép."
   },
   "jsja88:1": {
     "topicId": "dq_sdd",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "1 nhóm gồm q bối dây rải trên q rãnh ⇒ nhân thêm q và hệ số quấn rải k_r: E_q = 4,44·f·q·W_s·k_dq·Φ.",
-    "hint": "Sđđ của một nhóm q bối dây nối tiếp bằng q·k_r·E_s; thay E_s = 4,44·f·w_s·k_n·Φ và nhớ k_dq = k_r·k_n."
+    "tip": "1 nhóm gồm q bối dây rải trên q rãnh ⇒ nhân thêm q và hệ số quấn rải k<sub>r</sub>: E<sub>q</sub> = 4,44·f·q·W<sub>s</sub>·k<sub>dq</sub>·Φ.",
+    "hint": "Sđđ của một nhóm q bối dây nối tiếp bằng q·k<sub>r</sub>·E<sub>s</sub>; thay E<sub>s</sub> = 4,44·f·w<sub>s</sub>·k<sub>n</sub>·Φ và nhớ k<sub>dq</sub> = k<sub>r</sub>·k<sub>n</sub>."
   },
   "jsja88:2": {
     "topicId": "dq_phan_loai",
@@ -1310,8 +1310,8 @@ window.QUESTION_META = {
     "topicId": "dq_he_so",
     "isCalc": false,
     "inRealExam": true,
-    "tip": "k_r = sin(qα/2) / (q·sin(α/2)) = E_q / (q·E_s). Khi q = 1 (tập trung) thì k_r = 1.",
-    "hint": "Hệ số quấn rải k_r bằng tỉ số sđđ tổng vectơ trên tổng đại số của nhóm q bối dây, đồng thời có công thức lượng giác theo q và góc rãnh α."
+    "tip": "k<sub>r</sub> = sin(qα/2) / (q·sin(α/2)) = E<sub>q</sub> / (q·E<sub>s</sub>). Khi q = 1 (tập trung) thì k<sub>r</sub> = 1.",
+    "hint": "Hệ số quấn rải k<sub>r</sub> bằng tỉ số sđđ tổng vectơ trên tổng đại số của nhóm q bối dây, đồng thời có công thức lượng giác theo q và góc rãnh α."
   },
   "jsja88:4": {
     "topicId": "dq_phan_loai",
@@ -1380,8 +1380,8 @@ window.QUESTION_META = {
     "topicId": "dq_sdd",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "1 bối dây đơn lẻ chưa rải nên CHỈ có hệ số bước ngắn k_n: E_s = 4,44·f·W_s·k_n·Φ.",
-    "hint": "Một bối dây đơn lẻ chỉ nằm trong 2 rãnh (chưa rải trên q rãnh) nên chỉ nhân với hệ số bước ngắn k_n, chưa có hệ số quấn rải k_r!"
+    "tip": "1 bối dây đơn lẻ chưa rải nên CHỈ có hệ số bước ngắn k<sub>n</sub>: E<sub>s</sub> = 4,44·f·W<sub>s</sub>·k<sub>n</sub>·Φ.",
+    "hint": "Một bối dây đơn lẻ chỉ nằm trong 2 rãnh (chưa rải trên q rãnh) nên chỉ nhân với hệ số bước ngắn k<sub>n</sub>, chưa có hệ số quấn rải k<sub>r</sub>!"
   },
   "jsja88:14": {
     "topicId": "dq_phan_loai",
@@ -1422,8 +1422,8 @@ window.QUESTION_META = {
     "topicId": "dq_he_so",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "Rút ngắn 1/5·τ tức β = 4/5 ⇒ k_n5 = sin(5 × (4/5) × 90°) = sin(360°) = 0 ⇒ triệt hoàn toàn hài bậc 5!",
-    "hint": "Rút ngắn đi 1/5 τ nghĩa là β = 1 − 1/5 = 4/5; thay β vào hệ số bước ngắn bậc ν: k_nν = sin(ν·β·π/2) để xem bậc hài nào triệt tiêu."
+    "tip": "Rút ngắn 1/5·τ tức β = 4/5 ⇒ k<sub>n5</sub> = sin(5 × (4/5) × 90°) = sin(360°) = 0 ⇒ triệt hoàn toàn hài bậc 5!",
+    "hint": "Rút ngắn đi 1/5 τ nghĩa là β = 1 − 1/5 = 4/5; thay β vào hệ số bước ngắn bậc ν: k<sub>n</sub>ν = sin(ν·β·π/2) để xem bậc hài nào triệt tiêu."
   },
   "jsja88:20": {
     "topicId": "dq_phan_loai",
@@ -1464,8 +1464,8 @@ window.QUESTION_META = {
     "topicId": "dq_he_so",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "Hệ số dây quấn bằng tích hệ số quấn rải và hệ số bước ngắn: k_dq = k_r · k_n.",
-    "hint": "Hệ số dây quấn k_dq là tích của hệ số quấn rải k_r và hệ số bước ngắn k_n — đối chiếu cả dạng tích ký hiệu lẫn dạng khai triển lượng giác."
+    "tip": "Hệ số dây quấn bằng tích hệ số quấn rải và hệ số bước ngắn: k<sub>dq</sub> = k<sub>r</sub> · k<sub>n</sub>.",
+    "hint": "Hệ số dây quấn k<sub>dq</sub> là tích của hệ số quấn rải k<sub>r</sub> và hệ số bước ngắn k<sub>n</sub> — đối chiếu cả dạng tích ký hiệu lẫn dạng khai triển lượng giác."
   },
   "jsja88:26": {
     "topicId": "dq_dau_pha",
@@ -1478,8 +1478,8 @@ window.QUESTION_META = {
     "topicId": "dq_sdd",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "S.đ.đ 1 pha dây quấn do từ trường cơ bản: E = 4,44·f·W·k_dq·Φ (W là số vòng nối tiếp 1 pha).",
-    "hint": "Sđđ một pha chứa tổng số vòng dây pha w, tần số f, từ thông Φ và tích hệ số dây quấn đầy đủ k_dq = k_r·k_n (không thừa hệ số β)."
+    "tip": "S.đ.đ 1 pha dây quấn do từ trường cơ bản: E = 4,44·f·W·k<sub>dq</sub>·Φ (W là số vòng nối tiếp 1 pha).",
+    "hint": "Sđđ một pha chứa tổng số vòng dây pha w, tần số f, từ thông Φ và tích hệ số dây quấn đầy đủ k<sub>dq</sub> = k<sub>r</sub>·k<sub>n</sub> (không thừa hệ số β)."
   },
   "jsja88:28": {
     "topicId": "dq_he_so",
@@ -1499,29 +1499,29 @@ window.QUESTION_META = {
     "topicId": "dq_he_so",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "k_r = sin(qα/2) / (q·sin(α/2)) — luôn nhỏ hơn 1 khi q ≥ 2.",
+    "tip": "k<sub>r</sub> = sin(qα/2) / (q·sin(α/2)) — luôn nhỏ hơn 1 khi q ≥ 2.",
     "hint": "Nhớ dạng phân thức lượng giác của hệ số quấn rải theo q và α/2, luôn đảm bảo giá trị nhỏ hơn hoặc bằng 1."
   },
   "jsja88:31": {
     "topicId": "dq_he_so",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "k_n = sin(β·90°) = sin((y/τ)·π/2) — bằng 1 khi đủ bước (y = τ), nhỏ hơn 1 khi rút ngắn bước.",
+    "tip": "k<sub>n</sub> = sin(β·90°) = sin((y/τ)·π/2) — bằng 1 khi đủ bước (y = τ), nhỏ hơn 1 khi rút ngắn bước.",
     "hint": "Hệ số bước ngắn bậc cơ bản là hàm sin của nửa góc điện bước dây quấn theo hệ số rút ngắn β = y/τ — đối chiếu cả hai dạng viết theo β và theo tỉ số y/τ."
   },
   "jsja88:32": {
     "topicId": "dq_sdd",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "E_pha = 4,44·f·W·k_dq·Φ (chú ý hệ số 4,44 = π√2 ≈ 4,443).",
-    "hint": "Đối chiếu biểu thức sđđ 1 pha chuẩn chứa tổng số vòng dây w và hệ số dây quấn k_dq = k_r·k_n; cẩn thận phát hiện ý bị dư thừa hệ số β."
+    "tip": "E<sub>pha</sub> = 4,44·f·W·k<sub>dq</sub>·Φ (chú ý hệ số 4,44 = π√2 ≈ 4,443).",
+    "hint": "Đối chiếu biểu thức sđđ 1 pha chuẩn chứa tổng số vòng dây w và hệ số dây quấn k<sub>dq</sub> = k<sub>r</sub>·k<sub>n</sub>; cẩn thận phát hiện ý bị dư thừa hệ số β."
   },
   "dwapon:1": {
     "topicId": "kdb_nang_luong",
     "isCalc": false,
     "inRealExam": true,
-    "tip": "P₁ = P_đt + ΔP_Cu1 + ΔP_Fe = P₂ + ΣΔP = √3·U_đm·I_đm·cosφ.",
-    "hint": "Theo giản đồ năng lượng ĐC KĐB, P₁ bằng P_đt cộng tổn hao stator, hoặc bằng P₂ cộng toàn bộ 5 thành phần tổn hao trong máy."
+    "tip": "P₁ = P<sub>đt</sub> + ΔP<sub>Cu1</sub> + ΔP<sub>Fe</sub> = P₂ + ΣΔP = √3·U<sub>đm</sub>·I<sub>đm</sub>·cosφ.",
+    "hint": "Theo giản đồ năng lượng ĐC KĐB, P₁ bằng P<sub>đt</sub> cộng tổn hao stator, hoặc bằng P₂ cộng toàn bộ 5 thành phần tổn hao trong máy."
   },
   "dwapon:2": {
     "topicId": "kdb_toc_do_truot",
@@ -1541,8 +1541,8 @@ window.QUESTION_META = {
     "topicId": "kdb_momen",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "M_max tỉ lệ thuận với U₁² và KHÔNG phụ thuộc điện trở rotor r'₂ (chỉ phụ thuộc điện kháng tản x₁ + x'₂).",
-    "hint": "Đặc điểm nổi bật của mô-men cực đại M_max là KHÔNG phụ thuộc điện trở rotor r₂'; kiểm tra cả dạng đầy đủ (có r₁) và dạng gần đúng (bỏ qua r₁)."
+    "tip": "M<sub>max</sub> tỉ lệ thuận với U₁² và KHÔNG phụ thuộc điện trở rotor r'₂ (chỉ phụ thuộc điện kháng tản x₁ + x'₂).",
+    "hint": "Đặc điểm nổi bật của mô-men cực đại M<sub>max</sub> là KHÔNG phụ thuộc điện trở rotor r₂'; kiểm tra cả dạng đầy đủ (có r₁) và dạng gần đúng (bỏ qua r₁)."
   },
   "dwapon:5": {
     "topicId": "kdb_nhan_mo_may",
@@ -1555,14 +1555,14 @@ window.QUESTION_META = {
     "topicId": "kdb_toc_do_truot",
     "isCalc": false,
     "inRealExam": true,
-    "tip": "k_e = E₁/E₂ = (W₁k_dq1)/(W₂k_dq2) (tỉ số sđđ 1 pha lúc đứng yên).",
-    "hint": "Hệ số biến đổi sức điện động k_e chỉ là tỉ số tích số vòng dây và hệ số dây quấn giữa 1 pha stator và 1 pha rotor (không chứa m₁, m₂)."
+    "tip": "k<sub>e</sub> = E₁/E₂ = (W<sub>1k</sub><sub>dq1</sub>)/(W<sub>2k</sub><sub>dq2</sub>) (tỉ số sđđ 1 pha lúc đứng yên).",
+    "hint": "Hệ số biến đổi sức điện động k<sub>e</sub> chỉ là tỉ số tích số vòng dây và hệ số dây quấn giữa 1 pha stator và 1 pha rotor (không chứa m₁, m₂)."
   },
   "dwapon:7": {
     "topicId": "kdb_nhan_mo_may",
     "isCalc": true,
     "inRealExam": false,
-    "tip": "Nhãn 380/220V (Y/Δ) nghĩa là U_pha.đm = 220V: nối lưới U_dây = 380V thì bắt buộc đấu Y; nối lưới 220V thì đấu Δ.",
+    "tip": "Nhãn 380/220V (Y/Δ) nghĩa là U<sub>pha.đm</sub> = 220V: nối lưới U<sub>dây</sub> = 380V thì bắt buộc đấu Y; nối lưới 220V thì đấu Δ.",
     "hint": "Trên nhãn 380V/220V – Y/Δ, điện áp nhỏ hơn là điện áp định mức của mỗi pha dây quấn; đối chiếu điện áp dây lưới 380V để chọn cách đấu tương ứng."
   },
   "dwapon:8": {
@@ -1577,28 +1577,28 @@ window.QUESTION_META = {
     "isCalc": true,
     "inRealExam": false,
     "tip": "Nhãn 380/220V (Y/Δ): điện áp định mức mỗi pha dây quấn stator là 220V → lưới 380V phải đấu Y.",
-    "hint": "Nhãn 380V/220V – Y/Δ cho biết mỗi pha chịu U_pđm = 220V; khi điện áp dây lưới bằng đúng 220V thì chọn kiểu đấu sao cho U_p = U_d."
+    "hint": "Nhãn 380V/220V – Y/Δ cho biết mỗi pha chịu U<sub>pđm</sub> = 220V; khi điện áp dây lưới bằng đúng 220V thì chọn kiểu đấu sao cho U<sub>p</sub> = U<sub>d</sub>."
   },
   "dwapon:10": {
     "topicId": "kdb_nang_luong",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "Công suất lấy từ lưới P₁ = √3·U_đm·I_đm·cosφ = P_đm / η (phân biệt với P_đm đầu trục!).",
-    "hint": "Phân biệt công suất lấy từ lưới P_1đm (không nhân η_đm) với công suất cơ đầu trục P_đm = P₂ (có nhân thêm η_đm)."
+    "tip": "Công suất lấy từ lưới P₁ = √3·U<sub>đm</sub>·I<sub>đm</sub>·cosφ = P<sub>đm</sub> / η (phân biệt với P<sub>đm</sub> đầu trục!).",
+    "hint": "Phân biệt công suất lấy từ lưới P<sub>1đm</sub> (không nhân η<sub>đm</sub>) với công suất cơ đầu trục P<sub>đm</sub> = P₂ (có nhân thêm η<sub>đm</sub>)."
   },
   "dwapon:11": {
     "topicId": "kdb_toc_do_truot",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "k_i = (m₁·W₁·k_dq1)/(m₂·W₂·k_dq2) = (m₁/m₂)·k_e (có thêm tỉ số pha m₁/m₂!).",
-    "hint": "Rút ra từ cân bằng sức từ động giữa stator (m₁ pha) và rotor (m₂ pha) nên ngoài w·k_dq còn xuất hiện tỉ số số pha m₁/m₂."
+    "tip": "k<sub>i</sub> = (m₁·W₁·k<sub>dq1</sub>)/(m₂·W₂·k<sub>dq2</sub>) = (m₁/m₂)·k<sub>e</sub> (có thêm tỉ số pha m₁/m₂!).",
+    "hint": "Rút ra từ cân bằng sức từ động giữa stator (m₁ pha) và rotor (m₂ pha) nên ngoài w·k<sub>dq</sub> còn xuất hiện tỉ số số pha m₁/m₂."
   },
   "dwapon:12": {
     "topicId": "kdb_nang_luong",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "ΣΔP = ΔP_Cu1 + ΔP_Fe + ΔP_Cu2 + ΔP_cơ + ΔP_f (đủ 5 loại tổn hao dọc chuỗi năng lượng).",
-    "hint": "Động cơ KĐB lấy kích từ qua lưới stator nên không có tổn hao kích từ riêng Δp_t; liệt kê đủ 5 tổn hao ở stator, rotor, cơ và phụ."
+    "tip": "ΣΔP = ΔP<sub>Cu1</sub> + ΔP<sub>Fe</sub> + ΔP<sub>Cu2</sub> + ΔP<sub>cơ</sub> + ΔP<sub>f</sub> (đủ 5 loại tổn hao dọc chuỗi năng lượng).",
+    "hint": "Động cơ KĐB lấy kích từ qua lưới stator nên không có tổn hao kích từ riêng Δp<sub>t</sub>; liệt kê đủ 5 tổn hao ở stator, rotor, cơ và phụ."
   },
   "dwapon:13": {
     "topicId": "kdb_toc_do_truot",
@@ -1611,35 +1611,35 @@ window.QUESTION_META = {
     "topicId": "kdb_momen",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "M_mm thay s = 1 vào công thức M_đt: tỉ lệ thuận U₁² và phụ thuộc r'₂ (khác M_max!).",
-    "hint": "Lúc mở máy rotor còn đứng yên (n = 0 ⇒ s = 1): thay s = 1 vào công thức M_đt ở cả dạng chính xác (có σ₁) và dạng gần đúng."
+    "tip": "M<sub>mm</sub> thay s = 1 vào công thức M<sub>đt</sub>: tỉ lệ thuận U₁² và phụ thuộc r'₂ (khác M<sub>max</sub>!).",
+    "hint": "Lúc mở máy rotor còn đứng yên (n = 0 ⇒ s = 1): thay s = 1 vào công thức M<sub>đt</sub> ở cả dạng chính xác (có σ₁) và dạng gần đúng."
   },
   "dwapon:15": {
     "topicId": "kdb_nang_luong",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "P_đm của động cơ KĐB luôn là công suất CƠ có ích trên đầu trục: P_đm = P₂ = √3·U_đm·I_đm·cosφ·η.",
-    "hint": "Công suất định mức ghi trên nhãn động cơ là công suất cơ hữu ích trên đầu trục P₂ = η_đm·P_1đm — nhớ đủ cả √3, cosφ_đm và η_đm."
+    "tip": "P<sub>đm</sub> của động cơ KĐB luôn là công suất CƠ có ích trên đầu trục: P<sub>đm</sub> = P₂ = √3·U<sub>đm</sub>·I<sub>đm</sub>·cosφ·η.",
+    "hint": "Công suất định mức ghi trên nhãn động cơ là công suất cơ hữu ích trên đầu trục P₂ = η<sub>đm</sub>·P<sub>1đm</sub> — nhớ đủ cả √3, cosφ<sub>đm</sub> và η<sub>đm</sub>."
   },
   "dwapon:16": {
     "topicId": "kdb_nhan_mo_may",
     "isCalc": true,
     "inRealExam": false,
-    "tip": "Cẩn thận đọc đề: lưới có U_PHA = 380V ⇒ U_DÂY = 380√3 ≈ 660V! Nhãn Y/Δ = 660/380V ⇒ đấu Y!",
+    "tip": "Cẩn thận đọc đề: lưới có U<sub>PHA</sub> = 380V ⇒ U<sub>DÂY</sub> = 380√3 ≈ 660V! Nhãn Y/Δ = 660/380V ⇒ đấu Y!",
     "hint": "Đọc cực kỹ bẫy chữ: đề cho điện áp PHA của lưới 3 pha là 380V! Phải tính ra điện áp DÂY của lưới trước rồi mới đối chiếu nhãn Y/Δ."
   },
   "dwapon:17": {
     "topicId": "kdb_nang_luong",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "P_đt = P₁ − ΔP_Cu1 − ΔP_Fe = P₂ + ΔP_cơ + ΔP_f + ΔP_Cu2 = ΔP_Cu2 / s.",
-    "hint": "Từ giản đồ năng lượng ĐC KĐB, công suất điện từ P_đt đứng ở giữa stator và rotor nên có thể tính từ P₁ trừ tổn hao stator hoặc từ P₂ cộng tổn hao phía rotor."
+    "tip": "P<sub>đt</sub> = P₁ − ΔP<sub>Cu1</sub> − ΔP<sub>Fe</sub> = P₂ + ΔP<sub>cơ</sub> + ΔP<sub>f</sub> + ΔP<sub>Cu2</sub> = ΔP<sub>Cu2</sub> / s.",
+    "hint": "Từ giản đồ năng lượng ĐC KĐB, công suất điện từ P<sub>đt</sub> đứng ở giữa stator và rotor nên có thể tính từ P₁ trừ tổn hao stator hoặc từ P₂ cộng tổn hao phía rotor."
   },
   "dwapon:18": {
     "topicId": "kdb_toc_do_truot",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "Hệ số trượt: s = (n₁ − n) / n₁ (hoặc = ΔP_Cu2 / P_đt).",
+    "tip": "Hệ số trượt: s = (n₁ − n) / n₁ (hoặc = ΔP<sub>Cu2</sub> / P<sub>đt</sub>).",
     "hint": "Hệ số trượt s là độ chênh tốc độ tương đối so với tốc độ đồng bộ — kiểm tra các dạng tương đương theo n, tốc độ góc ω và tần số f₂/f₁."
   },
   "dwapon:19": {
@@ -1653,7 +1653,7 @@ window.QUESTION_META = {
     "topicId": "kdb_nhan_mo_may",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "Từ n = (60f/p)(1−s) ⇒ 4 cách chỉnh tốc độ: đổi tần số f (biến tần), đổi số đôi cực p, đổi áp U₁, thêm r'_f vào rotor dây quấn.",
+    "tip": "Từ n = (60f/p)(1−s) ⇒ 4 cách chỉnh tốc độ: đổi tần số f (biến tần), đổi số đôi cực p, đổi áp U₁, thêm r'<sub>f</sub> vào rotor dây quấn.",
     "hint": "Từ công thức tốc độ n = (1 − s)·60f₁/p, xác định 4 yếu tố tác động được: p, f₁, điện áp stator U₁ và điện trở mạch rotor."
   },
   "dwapon:21": {
@@ -1667,7 +1667,7 @@ window.QUESTION_META = {
     "topicId": "kdb_nang_luong",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "P_đm = P₂ = η·P₁ = √3·U_đm·I_đm·cosφ·η (công suất cơ đầu trục).",
+    "tip": "P<sub>đm</sub> = P₂ = η·P₁ = √3·U<sub>đm</sub>·I<sub>đm</sub>·cosφ·η (công suất cơ đầu trục).",
     "hint": "Nhớ quy ước chung cho mọi động cơ điện: công suất định mức trên nhãn luôn là công suất hữu ích ở đầu ra (trục cơ)."
   },
   "dwapon:23": {
@@ -1688,14 +1688,14 @@ window.QUESTION_META = {
     "topicId": "kdb_nang_luong",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "Rút từ P_đm = √3·U_đm·I_đm·cosφ·η ⇒ I_đm = P_đm / (√3·U_đm·cosφ·η).",
-    "hint": "Rút I_đm từ hai biểu thức công suất 3 pha: theo P_đm = P₂ (có η_đm ở mẫu) và theo P_1đm (không có η_đm ở mẫu)."
+    "tip": "Rút từ P<sub>đm</sub> = √3·U<sub>đm</sub>·I<sub>đm</sub>·cosφ·η ⇒ I<sub>đm</sub> = P<sub>đm</sub> / (√3·U<sub>đm</sub>·cosφ·η).",
+    "hint": "Rút I<sub>đm</sub> từ hai biểu thức công suất 3 pha: theo P<sub>đm</sub> = P₂ (có η<sub>đm</sub> ở mẫu) và theo P<sub>1đm</sub> (không có η<sub>đm</sub> ở mẫu)."
   },
   "dwapon:26": {
     "topicId": "kdb_momen",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "Với f và tham số cố định, M_đt, M_mm và M_max đều tỉ lệ thuận với bình phương điện áp stator U₁².",
+    "tip": "Với f và tham số cố định, M<sub>đt</sub>, M<sub>mm</sub> và M<sub>max</sub> đều tỉ lệ thuận với bình phương điện áp stator U₁².",
     "hint": "Quan sát biểu thức mô-men động cơ KĐB: bậc của điện áp U₁ trên tử số là bậc mấy và điện kháng nằm ở tử hay mẫu?"
   },
   "dwapon:27": {
@@ -1730,15 +1730,15 @@ window.QUESTION_META = {
     "topicId": "kdb_momen",
     "isCalc": false,
     "inRealExam": true,
-    "tip": "M_đt = P_đt / ω₁ = (m₁·p·U₁²·r'₂/s) / [2πf₁((r₁ + σ₁r'₂/s)² + (x₁ + σ₁x'₂)²)].",
-    "hint": "Trong công thức M_đt, kiểm tra sự có mặt của r₂'/s cùng hai dạng biểu diễn: dạng chính xác có σ₁ và dạng gần đúng σ₁ ≈ 1."
+    "tip": "M<sub>đt</sub> = P<sub>đt</sub> / ω₁ = (m₁·p·U₁²·r'₂/s) / [2πf₁((r₁ + σ<sub>1r</sub>'₂/s)² + (x₁ + σ<sub>1x</sub>'₂)²)].",
+    "hint": "Trong công thức M<sub>đt</sub>, kiểm tra sự có mặt của r₂'/s cùng hai dạng biểu diễn: dạng chính xác có σ₁ và dạng gần đúng σ₁ ≈ 1."
   },
   "dwapon:32": {
     "topicId": "kdb_tinh_toan",
     "isCalc": true,
     "inRealExam": false,
-    "tip": "Đi ngược chuỗi công suất: P_đt = P₂ + ΔP_cơ + ΔP_f + ΔP_Cu2 = 12,62 kW; p = 3 → n₁ = 1000 → M_đt = 9,55×12620/1000 = 120,52 Nm.",
-    "hint": "Tính P_đt từ P₂ cộng các tổn hao phía rotor (Δp_cơ + Δp_f + Δp_cu2), tìm n₁ = 60f/p từ 2p = 6, rồi tính M_đt = 9,55·P_đt / n₁ (nhớ dùng n₁ chứ không phải n!)."
+    "tip": "Đi ngược chuỗi công suất: P<sub>đt</sub> = P₂ + ΔP<sub>cơ</sub> + ΔP<sub>f</sub> + ΔP<sub>Cu2</sub> = 12,62 kW; p = 3 → n₁ = 1000 → M<sub>đt</sub> = 9,55×12620/1000 = 120,52 Nm.",
+    "hint": "Tính P<sub>đt</sub> từ P₂ cộng các tổn hao phía rotor (Δp<sub>cơ</sub> + Δp<sub>f</sub> + Δp<sub>cu2</sub>), tìm n₁ = 60f/p từ 2p = 6, rồi tính M<sub>đt</sub> = 9,55·P<sub>đt</sub> / n₁ (nhớ dùng n₁ chứ không phải n!)."
   },
   "dwapon:33": {
     "topicId": "kdb_tinh_toan",
@@ -1751,7 +1751,7 @@ window.QUESTION_META = {
     "topicId": "kdb_nhan_mo_may",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "Mở máy KĐB: trực tiếp, giảm áp stator (Y–Δ, cuộn kháng, biến áp tự ngẫu), thêm r'_f vào rotor (chỉ rotor dây quấn).",
+    "tip": "Mở máy KĐB: trực tiếp, giảm áp stator (Y–Δ, cuộn kháng, biến áp tự ngẫu), thêm r'<sub>f</sub> vào rotor (chỉ rotor dây quấn).",
     "hint": "Nhớ 3 nhóm phương pháp mở máy ĐC KĐB 3 pha: trực tiếp, giảm điện áp stator (Y/Δ, điện kháng, biến áp tự ngẫu) và thêm điện trở vào mạch rotor dây quấn."
   },
   "dwapon:35": {
@@ -1765,15 +1765,15 @@ window.QUESTION_META = {
     "topicId": "kdb_tinh_toan",
     "isCalc": true,
     "inRealExam": true,
-    "tip": "u = U_m·sin(100πt) → f₁ = 50Hz; 2p = 4 → n₁ = 1500 → s = 0,1 → f₂ = s·f₁ = 5 Hz.",
+    "tip": "u = U<sub>m</sub>·sin(100πt) → f₁ = 50Hz; 2p = 4 → n₁ = 1500 → s = 0,1 → f₂ = s·f₁ = 5 Hz.",
     "hint": "Rút f₁ từ ω = 100π và p từ 2p → tính n₁ = 60f₁/p → tính hệ số trượt s → nhân s với f₁ để tìm tần số rotor f₂."
   },
   "dwapon:37": {
     "topicId": "kdb_tinh_toan",
     "isCalc": true,
     "inRealExam": false,
-    "tip": "Bẫy k²: M_đm = 98,79 Nm → M_mm = 118,55 Nm → giảm áp k = 0,6 thì M'_mm = 0,6² × 118,55 = 42,68 Nm!",
-    "hint": "Tính M_đm = 9,55·P_đm/n_đm → nhân 1,2 ra M_mm trực tiếp → khi hạ áp qua điện kháng hệ số k, chú ý mô-men tỉ lệ với k² chứ KHÔNG phải k!"
+    "tip": "Bẫy k²: M<sub>đm</sub> = 98,79 Nm → M<sub>mm</sub> = 118,55 Nm → giảm áp k = 0,6 thì M'<sub>mm</sub> = 0,6² × 118,55 = 42,68 Nm!",
+    "hint": "Tính M<sub>đm</sub> = 9,55·P<sub>đm</sub>/n_đm → nhân 1,2 ra M<sub>mm</sub> trực tiếp → khi hạ áp qua điện kháng hệ số k, chú ý mô-men tỉ lệ với k² chứ KHÔNG phải k!"
   },
   "i0krsw:1": {
     "topicId": "db_hoa_dieu_chinh",
@@ -1800,8 +1800,8 @@ window.QUESTION_META = {
     "topicId": "db_hoa_dieu_chinh",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "Giữ P = const, muốn chỉnh Q của MF đồng bộ nối lưới → thay đổi dòng điện kích thích I_t (thừa phát Q, thiếu nhận Q).",
-    "hint": "Khi giữ P không đổi trong lưới vô cùng lớn, điều chỉnh dòng kích từ I_t làm thay đổi sức điện động E₀ và qua đó điều chỉnh Q phát hay nhận."
+    "tip": "Giữ P = const, muốn chỉnh Q của MF đồng bộ nối lưới → thay đổi dòng điện kích thích I<sub>t</sub> (thừa phát Q, thiếu nhận Q).",
+    "hint": "Khi giữ P không đổi trong lưới vô cùng lớn, điều chỉnh dòng kích từ I<sub>t</sub> làm thay đổi sức điện động E₀ và qua đó điều chỉnh Q phát hay nhận."
   },
   "i0krsw:5": {
     "topicId": "db_hoa_dieu_chinh",
@@ -1821,22 +1821,22 @@ window.QUESTION_META = {
     "topicId": "db_hoa_dieu_chinh",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "Chỉnh Q của ĐỘNG CƠ đồng bộ cũng bằng thay đổi dòng kích thích I_t (đường cong chữ V; kích thích thừa để bù cosφ!).",
+    "tip": "Chỉnh Q của ĐỘNG CƠ đồng bộ cũng bằng thay đổi dòng kích thích I<sub>t</sub> (đường cong chữ V; kích thích thừa để bù cosφ!).",
     "hint": "Động cơ đồng bộ thay đổi chế độ quá kích từ / thiếu kích từ (đường cong hình chữ V) để điều chỉnh Q bằng đại lượng nào?"
   },
   "i0krsw:8": {
     "topicId": "db_pt_cs",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "MF đồng bộ cực ẩn không bão hòa: U̇ = Ė₀ − jİx_đb − İr_ư (cả 2 sụt áp đều mang dấu TRỪ!).",
-    "hint": "Ở máy phát đồng bộ cực ẩn không bão hòa, điện áp đầu cực U̇ bằng sđđ không tải Ė₀ trừ sụt áp trên điện kháng đồng bộ jx_đb và điện trở phần ứng r_ư."
+    "tip": "MF đồng bộ cực ẩn không bão hòa: <span class=\"dot\">U</span> = <span class=\"dot\">E</span>₀ − j<span class=\"dot\">I</span>x<sub>đb</sub> − <span class=\"dot\">I</span>r<sub>ư</sub> (cả 2 sụt áp đều mang dấu TRỪ!).",
+    "hint": "Ở máy phát đồng bộ cực ẩn không bão hòa, điện áp đầu cực <span class=\"dot\">U</span> bằng sđđ không tải <span class=\"dot\">E</span>₀ trừ sụt áp trên điện kháng đồng bộ jx_đb và điện trở phần ứng r<sub>ư</sub>."
   },
   "i0krsw:9": {
     "topicId": "db_pt_cs",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "ĐỘNG CƠ đồng bộ lấy điện từ lưới ở stator → P_đt = P₁ − (ΔP_Cu + ΔP_Fe) (trừ tổn hao điện stator trước!).",
-    "hint": "Với động cơ đồng bộ, P₁ là công suất điện vào stator — trừ các tổn hao trên stator (đồng và sắt) sẽ thu được công suất điện từ P_đt."
+    "tip": "ĐỘNG CƠ đồng bộ lấy điện từ lưới ở stator → P<sub>đt</sub> = P₁ − (ΔP<sub>Cu</sub> + ΔP<sub>Fe</sub>) (trừ tổn hao điện stator trước!).",
+    "hint": "Với động cơ đồng bộ, P₁ là công suất điện vào stator — trừ các tổn hao trên stator (đồng và sắt) sẽ thu được công suất điện từ P<sub>đt</sub>."
   },
   "i0krsw:10": {
     "topicId": "db_hoa_dieu_chinh",
@@ -1856,8 +1856,8 @@ window.QUESTION_META = {
     "topicId": "db_pt_cs",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "MÁY PHÁT đồng bộ nhận cơ ở trục → P_đt = P₁ − (ΔP_cơ + ΔP_t + ΔP_f) (trừ tổn hao cơ & kích từ trước!).",
-    "hint": "Với máy phát đồng bộ, P₁ là công suất cơ đưa vào trục — trừ tổn hao cơ, tổn hao phụ (và kích từ nếu đồng trục) sẽ ra P_đt."
+    "tip": "MÁY PHÁT đồng bộ nhận cơ ở trục → P<sub>đt</sub> = P₁ − (ΔP<sub>cơ</sub> + ΔP<sub>t</sub> + ΔP<sub>f</sub>) (trừ tổn hao cơ & kích từ trước!).",
+    "hint": "Với máy phát đồng bộ, P₁ là công suất cơ đưa vào trục — trừ tổn hao cơ, tổn hao phụ (và kích từ nếu đồng trục) sẽ ra P<sub>đt</sub>."
   },
   "i0krsw:13": {
     "topicId": "db_cau_tao_pu",

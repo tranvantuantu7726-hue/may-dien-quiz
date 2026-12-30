@@ -1282,3 +1282,10 @@ html[data-font="lg"] { --q-scale: 1.12; }
 /* Prevent wide Datasheet tables or flex children from overflowing mobile grid tracks */
 .exam-layout > *, .exam-main, .q-card { min-width: 0; max-width: 100%; }
 .ds-wrap { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* Crisp mathematical subscripts, superscripts, and phasor dots */
+sub, sup { font-size: 0.74em; line-height: 0; position: relative; vertical-align: baseline; }
+sup { top: -0.42em; }
+sub { bottom: -0.22em; }
+.dot { position: relative; display: inline-block; }
+.dot::after { content: "·"; position: absolute; top: -0.58em; left: 50%; transform: translateX(-50%); font-weight: 700; }

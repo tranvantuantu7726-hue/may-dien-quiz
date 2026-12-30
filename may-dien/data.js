@@ -388,7 +388,7 @@ window.EXAM_SETS = [
         ],
         "ans": "b",
         "exp": "Hệ số quấn rải <strong>k<sub>r</sub> = E<sub>q</sub> / (q·E<sub>s</sub>) = sin(qα/2) / [q·sin(α/2)]</strong> (cả hai dạng định nghĩa và lượng giác đều đúng; còn tích k<sub>r</sub>·k<sub>n</sub> là hệ số dây quấn k<sub>dq</sub>).",
-        "warn": "Cảnh báo lỗi trộn đáp án trên Azota: 'Cả câu a và b đều đúng' xuất phát từ đề gốc đặt 2 công thức đúng kᵣ = E_q/(qE_s) và sin(qα/2)/[q sin(α/2)] ở vị trí a và b."
+        "warn": "Cảnh báo lỗi trộn đáp án trên Azota: 'Cả câu a và b đều đúng' xuất phát từ đề gốc đặt 2 công thức đúng kᵣ = E<sub>q</sub>/(qE_s) và sin(qα/2)/[q sin(α/2)] ở vị trí a và b."
       },
       {
         "id": 16,
@@ -2318,7 +2318,7 @@ window.EXAM_SETS = [
           }
         ],
         "ans": "a",
-        "exp": "Mạch thứ cấp MBA đóng vai trò nguồn cấp điện cho tải nên điện áp đầu cực thứ cấp bằng sđđ thứ cấp trừ sụt áp trong: <strong>U̇<sub>2</sub> = Ė<sub>2</sub> − İ<sub>2</sub>·Z<sub>2</sub></strong>."
+        "exp": "Mạch thứ cấp MBA đóng vai trò nguồn cấp điện cho tải nên điện áp đầu cực thứ cấp bằng sđđ thứ cấp trừ sụt áp trong: <strong><span class=\"dot\">U</span><sub>2</sub> = <span class=\"dot\">E</span><sub>2</sub> − <span class=\"dot\">I</span><sub>2</sub>·Z<sub>2</sub></strong>."
       },
       {
         "id": 21,
@@ -2500,7 +2500,7 @@ window.EXAM_SETS = [
           }
         ],
         "ans": "a",
-        "exp": "Theo định luật Kirchhoff 2 cho mạch sơ cấp MBA (U̇<sub>1</sub> + Ė<sub>1</sub> = İ<sub>1</sub>Z<sub>1</sub>): <strong>U̇<sub>1</sub> = −Ė<sub>1</sub> + İ<sub>1</sub>·Z<sub>1</sub></strong>."
+        "exp": "Theo định luật Kirchhoff 2 cho mạch sơ cấp MBA (<span class=\"dot\">U</span><sub>1</sub> + <span class=\"dot\">E</span><sub>1</sub> = <span class=\"dot\">I</span><sub>1</sub>Z<sub>1</sub>): <strong><span class=\"dot\">U</span><sub>1</sub> = −<span class=\"dot\">E</span><sub>1</sub> + <span class=\"dot\">I</span><sub>1</sub>·Z<sub>1</sub></strong>."
       },
       {
         "id": 28,
@@ -4656,8 +4656,8 @@ window.EXAM_SETS = [
           }
         ],
         "ans": "b",
-        "exp": "Với máy phát điện đồng bộ cực ẩn khi mạch từ không bão hòa, tổng trở đồng bộ Z<sub>đb</sub> = r<sub>ư</sub> + jx<sub>đb</sub> nên phương trình điện áp là: <strong>U̇ = Ė<sub>0</sub> − jİx<sub>đb</sub> − İr<sub>ư</sub></strong>.",
-        "warn": "Lưu ý nguyên bản trên Azota: Cả hai ảnh công thức ở đáp án (b) và (d) trên Azota đều hiển thị giống hệt nhau (U̇ = Ė₀ − jİx_đb − İr_ư)!"
+        "exp": "Với máy phát điện đồng bộ cực ẩn khi mạch từ không bão hòa, tổng trở đồng bộ Z<sub>đb</sub> = r<sub>ư</sub> + jx<sub>đb</sub> nên phương trình điện áp là: <strong><span class=\"dot\">U</span> = <span class=\"dot\">E</span><sub>0</sub> − j<span class=\"dot\">I</span>x<sub>đb</sub> − <span class=\"dot\">I</span>r<sub>ư</sub></strong>.",
+        "warn": "Lưu ý nguyên bản trên Azota: Cả hai ảnh công thức ở đáp án (b) và (d) trên Azota đều hiển thị giống hệt nhau (<span class=\"dot\">U</span> = <span class=\"dot\">E</span>₀ − j<span class=\"dot\">I</span>x<sub>đb</sub> − <span class=\"dot\">I</span>r<sub>ư</sub>)!"
       },
       {
         "id": 9,

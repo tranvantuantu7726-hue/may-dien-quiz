@@ -716,6 +716,9 @@
       background: var(--border); margin: 8px auto 0; flex-shrink: 0;
     }
   }
+  sub, sup { font-size: 0.74em; line-height: 0; position: relative; vertical-align: baseline; }
+  sup { top: -0.42em; }
+  sub { bottom: -0.22em; }
 </style>
 </head>
 <body>
@@ -735,15 +738,15 @@
 <div class="container" id="app"></div>
 <div class="mobile-timer-badge" id="mobile-timer-badge"></div>
 <div class="mobile-exam-bar" id="mobile-exam-bar"></div>
-<button class="mobile-fab" id="mobile-fab" onclick="toggleMobileSidebar()" title="Bảng câu hỏi">☰</button>
+<button class="mobile-fab" id="mobile-fab" onclick="toggleMobileSidebar()" title="Bảng câu hỏi">📋</button>
 
 <!-- SCB Formula, Forms & Traps Drawer -->
 <div class="drawer-backdrop" id="drawer-backdrop" onclick="closeScbDrawer()"></div>
 <aside class="formula-drawer" id="scb-drawer" role="dialog" aria-label="Công thức, Form giải & Bẫy Siêu Chiến Binh"></aside>
 
-<script src="data.js?v=20261230c"></script>
-<script src="normalize.js?v=20261230c"></script>
-<script src="study-data.js?v=20261230c"></script>
+<script src="data.js?v=20261230d"></script>
+<script src="normalize.js?v=20261230d"></script>
+<script src="study-data.js?v=20261230d"></script>
 <script>
 const STORAGE_KEY = "maydien_hcmute_hub_v1";
 const MIX_EXAM_ID = "mix_random";
@@ -1571,7 +1574,7 @@ function renderExam() {
   `;
   document.getElementById("topbar-right").innerHTML = `
     <span class="pill">${doneCount}/${allOrdered.length}</span>
-    <button class="btn btn-sm" onclick="openScbDrawer('formulas')" title="Sổ tay Công thức & Form SCB">📖<span class="hide-sm"> SCB</span></button>
+    <button class="btn btn-sm" onclick="openScbDrawer('formulas')" title="Sổ tay Công thức & Form SCB">📖<span class="hide-sm"> Sổ tay SCB</span></button>
     <div class="settings-wrap">
       <button class="btn btn-sm ${settingsOpen ? "btn-active" : ""}" id="settings-btn" onclick="toggleSettings(event)" title="Tùy chỉnh đề thi">⚙<span class="settings-btn-txt"> Tùy chỉnh</span></button>
       <div class="settings-popover ${settingsOpen ? "open" : ""}" id="settings-popover" style="${(settingsOpen && window.innerWidth <= 680) ? `top:${((document.querySelector(".topbar")?.getBoundingClientRect().bottom || 56) + 8)}px` : ""}" onclick="event.stopPropagation()">
@@ -1585,8 +1588,8 @@ function renderExam() {
         <div class="pop-sec">
           <div class="pop-lbl">Kiểu hiển thị</div>
           <div class="pop-seg">
-            <button class="${session.view === "list" ? "active" : ""}" onclick="setView('list')">☰ Danh sách</button>
-            <button class="${session.view === "single" ? "active" : ""}" onclick="setView('single')">▤ Từng câu</button>
+            <button class="${session.view === "list" ? "active" : ""}" onclick="setView('list')">📋 Danh sách</button>
+            <button class="${session.view === "single" ? "active" : ""}" onclick="setView('single')">📄 Từng câu</button>
           </div>
         </div>
         <div class="pop-sec">
@@ -1626,19 +1629,19 @@ function renderExam() {
       mbar.className = "mobile-exam-bar show";
       mbar.innerHTML = `
         <button class="mbar-btn" onclick="stepSingle(-1)" ${session.curIdx <= 0 ? "disabled" : ""}>← Trước</button>
-        <button class="mbar-btn" onclick="toggleMobileSidebar()">☰ ${session.curIdx + 1}/${visible.length}</button>
-        ${!curRev ? `<button class="mbar-btn ${curHintOn ? "hint-on" : ""}" onclick="toggleExamHint(${curQ.id})">💡 Gợi ý</button>` : `<button class="mbar-btn" onclick="openScbDrawer('formulas')">📖 SCB</button>`}
+        <button class="mbar-btn" onclick="toggleMobileSidebar()">📋 ${session.curIdx + 1}/${visible.length}</button>
+        ${!curRev ? `<button class="mbar-btn ${curHintOn ? "hint-on" : ""}" onclick="toggleExamHint(${curQ.id})">💡 Gợi ý</button>` : `<button class="mbar-btn" onclick="openScbDrawer('formulas')">📖 Sổ tay</button>`}
         ${session.curIdx < visible.length - 1
           ? `<button class="mbar-btn primary" onclick="stepSingle(1)">Tiếp →</button>`
           : (!session.submitted
-              ? `<button class="mbar-btn primary" onclick="submitExam(false)">✔ Nộp</button>`
-              : `<button class="mbar-btn primary" onclick="resetExam()">↻ Lại</button>`)}
+              ? `<button class="mbar-btn primary" onclick="submitExam(false)">✔ Nộp bài</button>`
+              : `<button class="mbar-btn primary" onclick="resetExam()">↻ Làm lại</button>`)}
       `;
     } else {
       mbar.className = "mobile-exam-bar show";
       mbar.innerHTML = `
-        <button class="mbar-btn" onclick="toggleMobileSidebar()">☰ Câu (${doneCount}/${allOrdered.length})</button>
-        <button class="mbar-btn" onclick="openScbDrawer('formulas')">📖 Công thức SCB</button>
+        <button class="mbar-btn" onclick="toggleMobileSidebar()">📋 Bảng câu (${doneCount}/${allOrdered.length})</button>
+        <button class="mbar-btn" onclick="openScbDrawer('formulas')">📖 Sổ tay SCB</button>
         ${!session.submitted
           ? `<button class="mbar-btn primary" onclick="submitExam(false)">✔ Gửi bài</button>`
           : `<button class="mbar-btn primary" onclick="resetExam()">↻ Làm lại</button>`}

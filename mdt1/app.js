@@ -151,6 +151,13 @@
   function escapeHtml(s) {
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
+  function safeMathHtml(s) {
+    return escapeHtml(s)
+      .replace(/&lt;(\/?(?:sub|sup|b|strong|em))&gt;/gi, "<$1>")
+      .replace(/&lt;br\s*\/?&gt;/gi, "<br>")
+      .replace(/&lt;span class="dot"&gt;/gi, '<span class="dot">')
+      .replace(/&lt;\/span&gt;/gi, "</span>");
+  }
   function shuffleArr(arr) {
     const a = arr.slice();
     for (let i = a.length - 1; i > 0; i--) {
@@ -893,9 +900,9 @@
       explainHtml = `
         <div class="explain-box ${isRight ? "ok" : "bad"}">
           <div class="explain-title">${isRight ? "✔ Chính xác!" : (typeof chosen === "number" ? `✘ Chưa đúng — Đáp án đúng: ${dispLetter}` : `⚪ Chưa chọn — Đáp án đúng: ${dispLetter}`)}</div>
-          ${q.warnNote ? `<div class="warn-banner">⚠ <strong>Lưu ý:</strong> ${escapeHtml(q.warnNote)}</div>` : ""}
+          ${q.warnNote ? `<div class="warn-banner">⚠ <strong>Lưu ý:</strong> ${safeMathHtml(q.warnNote)}</div>` : ""}
           ${q.explain ? `<div>${q.explain}</div>` : ""}
-          ${tip ? `<div class="tip-line">💡 <strong>Mẹo nhớ:</strong> ${escapeHtml(tip)}</div>` : ""}
+          ${tip ? `<div class="tip-line">💡 <strong>Mẹo nhớ:</strong> ${safeMathHtml(tip)}</div>` : ""}
         </div>
       `;
     }
@@ -916,7 +923,7 @@
           </div>
         </div>
         <div class="q-stem">${q.text}</div>
-        ${(!revealed && hintOn && hintText) ? `<div class="hint-box">💡 <strong>Gợi ý tư duy:</strong> ${escapeHtml(hintText)}</div>` : ""}
+        ${(!revealed && hintOn && hintText) ? `<div class="hint-box">💡 <strong>Gợi ý tư duy:</strong> ${safeMathHtml(hintText)}</div>` : ""}
         ${stemImgsHtml}
         ${tableHtml}
         <div class="opts">${optsHtml}</div>
@@ -1066,15 +1073,15 @@
         const curHintOn = !!hintsOpen[curIt.id];
         $mobileExamBar.innerHTML = `
           <button class="mbar-btn" id="mbarPrev" ${pos <= 0 ? "disabled" : ""}>← Trước</button>
-          <button class="mbar-btn" id="mbarPal">☰ ${pos + 1}/${visible.length}</button>
+          <button class="mbar-btn" id="mbarPal">📋 ${pos + 1}/${visible.length}</button>
           ${(!curRev && curQ.hint)
             ? `<button class="mbar-btn ${curHintOn ? "hint-on" : ""}" id="mbarHint">💡 Gợi ý</button>`
             : `<button class="mbar-btn" id="mbarForm">📄 Tờ A4</button>`}
           ${pos < visible.length - 1
             ? `<button class="mbar-btn primary" id="mbarNext">Tiếp →</button>`
             : (!session.submitted
-                ? `<button class="mbar-btn primary" id="mbarSubmit">✔ Nộp</button>`
-                : `<button class="mbar-btn primary" id="mbarRestart">↻ Lại</button>`)}
+                ? `<button class="mbar-btn primary" id="mbarSubmit">✔ Nộp bài</button>`
+                : `<button class="mbar-btn primary" id="mbarRestart">↻ Làm lại</button>`)}
         `;
         const mp = document.getElementById("mbarPrev"); if (mp) mp.onclick = () => moveSingle(-1);
         const mn = document.getElementById("mbarNext"); if (mn) mn.onclick = () => moveSingle(1);
@@ -1085,7 +1092,7 @@
         const mr = document.getElementById("mbarRestart"); if (mr) mr.onclick = restartCurrent;
       } else {
         $mobileExamBar.innerHTML = `
-          <button class="mbar-btn" id="mbarPal">☰ Câu (${answered}/${total})</button>
+          <button class="mbar-btn" id="mbarPal">📋 Bảng câu (${answered}/${total})</button>
           <button class="mbar-btn" id="mbarForm">📄 Tờ A4</button>
           ${!session.submitted
             ? `<button class="mbar-btn primary" id="mbarSubmit">✔ Nộp bài</button>`
@@ -1162,8 +1169,8 @@
       <div class="pop-sec">
         <div class="pop-lbl">Kiểu hiển thị</div>
         <div class="pop-seg seg">
-          <button data-l="list" class="${p.layout === "list" ? "active" : ""}">☰ Danh sách</button>
-          <button data-l="single" class="${p.layout === "single" ? "active" : ""}">▤ Từng câu</button>
+          <button data-l="list" class="${p.layout === "list" ? "active" : ""}">📋 Danh sách</button>
+          <button data-l="single" class="${p.layout === "single" ? "active" : ""}">📄 Từng câu</button>
         </div>
       </div>
       <div class="pop-sec">
@@ -1235,10 +1242,10 @@
     } else if (drawerTab === "formulas") {
       bodyHtml = DATA.formulas.map(sec => `
         <div class="f-cat">
-          <h4>${escapeHtml(sec.cat)}</h4>
+          <h4>${safeMathHtml(sec.cat)}</h4>
           ${sec.items.map(([name, eq, note]) => `
             <div class="f-item">
-              <div class="f-name">${escapeHtml(name)}</div>
+              <div class="f-name">${safeMathHtml(name)}</div>
               <div class="f-eq">${eq}</div>
               <div class="f-note">💡 ${note}</div>
             </div>
@@ -1249,7 +1256,7 @@
       bodyHtml = DATA.traps.map((tr, i) => `
         <div class="trap-item">
           <span>${i + 1}.</span>
-          <span>${tr}</span>
+          <span>${safeMathHtml(tr)}</span>
         </div>
       `).join("");
     }
