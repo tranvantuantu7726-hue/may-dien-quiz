@@ -864,11 +864,36 @@
   .study-tab { padding: 5px 11px; font-size: 12px; }
   .study-filters { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
   .study-filters.collapsed { display: none; }
+  .topic-block { margin-bottom: 10px; }
+  .topic-block.is-open { margin-bottom: 20px; }
   .topic-head-card {
-    border: 1px solid var(--border); border-left: 3.5px solid var(--primary);
-    border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; box-shadow: var(--shadow);
+    border: 1px solid var(--border); border-left: 3.5px solid var(--border);
+    border-radius: 13px; padding: 12px 14px; margin-bottom: 0; box-shadow: var(--shadow);
+    transition: border-color .15s, background .15s;
   }
-  .topic-title { font-size: 15px; margin: 0; }
+  .topic-block.is-done .topic-head-card { border-left-color: var(--ok); }
+  .topic-block.is-open .topic-head-card { border-left-color: var(--primary); margin-bottom: 12px; padding: 14px 15px; }
+  .topic-toggle-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
+  }
+  .topic-head-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .topic-chevron {
+    width: 28px; height: 28px; border-radius: 8px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    color: var(--muted); display: grid; place-items: center; font-size: 12px; flex-shrink: 0;
+  }
+  .topic-block.is-open .topic-chevron { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+  .topic-title { font-size: 14.5px; margin: 0; line-height: 1.38; }
+  .topic-sub-meta {
+    font-size: 11.5px; font-weight: 600; color: var(--muted); margin-bottom: 3px;
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  }
+  .topic-badge-ok { color: var(--ok); }
+  .topic-badge-rev { color: var(--flag); }
+  .topic-expanded-foot {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px;
+  }
   .topic-formula-only {
     margin-top: 10px; padding: 10px 12px; border-radius: 10px;
     background: var(--surface-2); border: 1px solid var(--border);
@@ -942,10 +967,10 @@
 <div class="drawer-backdrop" id="drawer-backdrop" onclick="closeScbDrawer()"></div>
 <aside class="formula-drawer" id="scb-drawer" role="dialog" aria-label="Công thức, Form giải & Bẫy Siêu Chiến Binh"></aside>
 
-<script src="data.js?v=20261230i"></script>
-<script src="normalize.js?v=20261230i"></script>
-<script src="study-data.js?v=20261230i"></script>
-<script src="../guide/guide.js?v=20261230i"></script>
+<script src="data.js?v=20261230j"></script>
+<script src="normalize.js?v=20261230j"></script>
+<script src="study-data.js?v=20261230j"></script>
+<script src="../guide/guide.js?v=20261230j"></script>
 <script>
 const STORAGE_KEY = "maydien_hcmute_hub_v1";
 const MIX_EXAM_ID = "mix_random";
@@ -974,6 +999,7 @@ let timerHandle = null;
 let settingsOpen = false;
 let mixExpandedMobile = false;
 let studyFiltersOpen = false;
+let homeScrollY = 0;
 let examHintsOpen = {};
 let studyHintsOpen = {};
 let currentPage = "home"; // "home" | "exam" | "study"
@@ -983,7 +1009,10 @@ let studyState = {
   search: "",
   recallMode: false,    // false = show answers & explanations; true = hide answers until tapped
   revealedMap: {},      // key -> true (in recallMode)
-  pickedMap: {}         // key -> picked option k or { itemK: bool } (in recallMode)
+  pickedMap: {},        // key -> picked option k or { itemK: bool } (in recallMode)
+  openTopics: {},       // topicId -> true (collapsed by default)
+  savedScrollY: 0,      // restored when returning from topic quiz
+  lastQuizTopicId: null
 };
 let drawerState = { open: false, tab: "formulas" };
 
@@ -1250,6 +1279,7 @@ function toggleMixTopic(tid) {
 }
 
 function startMixExam(resume) {
+  if (currentPage === "home") homeScrollY = window.scrollY;
   if (resume && store.drafts[MIX_EXAM_ID] && store.drafts[MIX_EXAM_ID].mixQuestions?.length) {
     session = store.drafts[MIX_EXAM_ID];
   } else {
@@ -1270,10 +1300,11 @@ function startMixExam(resume) {
   }
   startTimer();
   renderExam();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({ top: 0, behavior: "auto" });
 }
 
 function openExam(examId, resume) {
+  if (currentPage === "home") homeScrollY = window.scrollY;
   const exam = getExamById(examId);
   if (resume && store.drafts[examId]) {
     session = store.drafts[examId];
@@ -1291,10 +1322,11 @@ function openExam(examId, resume) {
   }
   startTimer();
   renderExam();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({ top: 0, behavior: "auto" });
 }
 
 function goHome() {
+  const wasHome = currentPage === "home";
   stopTimer();
   settingsOpen = false;
   closeScbDrawer();
@@ -1309,6 +1341,9 @@ function goHome() {
   const mob = document.getElementById("mobile-timer-badge");
   if (mob) { mob.className = "mobile-timer-badge"; mob.textContent = ""; }
   renderHome();
+  const targetY = wasHome ? 0 : (homeScrollY || 0);
+  if (wasHome) homeScrollY = 0;
+  requestAnimationFrame(() => window.scrollTo({ top: targetY, behavior: "auto" }));
 }
 
 function getExamStudyChapterId(examId) {
@@ -1329,7 +1364,7 @@ function renderHome() {
     </button>
   `;
   document.getElementById("topbar-right").innerHTML = `
-    <button class="btn btn-sm" onclick="openAppGuide(0)" title="Hướng dẫn sử dụng">❓<span class="hide-sm"> Hướng dẫn</span></button>
+    <button class="btn btn-sm" onclick="openAppGuide(0)" title="Hướng dẫn sử dụng">Hướng dẫn</button>
     <button class="btn btn-sm" onclick="openScbDrawer('formulas')" title="Sổ tay Công thức SCB">📖<span class="hide-sm"> Sổ tay SCB</span></button>
     <button class="btn btn-sm" id="theme-btn" onclick="toggleTheme()" title="Đổi Sáng / Tối">${store.theme === "dark" ? "☀️" : "🌙"}<span class="hide-sm"> ${store.theme === "dark" ? "Sáng" : "Tối"}</span></button>
   `;
@@ -1536,10 +1571,21 @@ function isRevealed(q) {
   return session.mode === "instant" && isAnswered(q);
 }
 
+function syncTopicQuizStudyStatus(q) {
+  if (!session || !session.isTopicQuiz || !q || !q._studyKey) return;
+  if (!isAnswered(q)) return;
+  store.study[q._studyKey] = isCorrect(q) ? "mastered" : "review";
+  saveStore(store);
+}
+
 function pickMcq(qId, k) {
   if (session.submitted) return;
   if (session.mode === "instant" && session.ans[qId]) return;
   session.ans[qId] = k;
+  if (session.isTopicQuiz && session.mode === "instant") {
+    const raw = getSessionQuestions().find(x => x.id === qId);
+    if (raw) syncTopicQuizStudyStatus(resolveQ(session.examId, raw));
+  }
   persistDraft();
   renderExam();
 }
@@ -1548,6 +1594,13 @@ function pickTf(qId, itemK, val) {
   if (!session.ans[qId]) session.ans[qId] = {};
   if (session.mode === "instant" && typeof session.ans[qId][itemK] === "boolean") return;
   session.ans[qId][itemK] = val;
+  if (session.isTopicQuiz && session.mode === "instant") {
+    const raw = getSessionQuestions().find(x => x.id === qId);
+    if (raw) {
+      const rq = resolveQ(session.examId, raw);
+      if (isAnswered(rq)) syncTopicQuizStudyStatus(rq);
+    }
+  }
   persistDraft();
   renderExam();
 }
@@ -1561,6 +1614,13 @@ function submitExam(isAuto = false) {
   const ok = resolved.filter(isCorrect).length;
   const total = resolved.length;
   const pct = Math.round(ok / total * 100);
+  if (session.isTopicQuiz) {
+    resolved.forEach(q => {
+      if (q._studyKey && isAnswered(q)) {
+        store.study[q._studyKey] = isCorrect(q) ? "mastered" : "review";
+      }
+    });
+  }
   store.attempts[session.examId] = (store.attempts[session.examId] || 0) + 1;
   if (!store.best[session.examId] || pct > store.best[session.examId].pct || (pct === store.best[session.examId].pct && ok > store.best[session.examId].score)) {
     store.best[session.examId] = { score: ok, total, pct };
@@ -1958,6 +2018,7 @@ function getStudyUniqueItems() {
 }
 
 function openStudy(chapterId = "all") {
+  if (currentPage === "home") homeScrollY = window.scrollY;
   stopTimer();
   settingsOpen = false;
   session = null;
@@ -1965,6 +2026,9 @@ function openStudy(chapterId = "all") {
   studyState.chapter = chapterId || "all";
   studyState.filter = "all";
   studyState.search = "";
+  studyState.openTopics = {};
+  studyState.savedScrollY = 0;
+  studyState.lastQuizTopicId = null;
   document.body.classList.remove("in-exam");
   document.getElementById("mobile-fab").style.display = "none";
   const mbar = document.getElementById("mobile-exam-bar");
@@ -1972,7 +2036,7 @@ function openStudy(chapterId = "all") {
   const mob = document.getElementById("mobile-timer-badge");
   if (mob) { mob.className = "mobile-timer-badge"; mob.textContent = ""; }
   renderStudy();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({ top: 0, behavior: "auto" });
 }
 
 function returnToStudy() {
@@ -1987,7 +2051,8 @@ function returnToStudy() {
   const mob = document.getElementById("mobile-timer-badge");
   if (mob) { mob.className = "mobile-timer-badge"; mob.textContent = ""; }
   renderStudy();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  const y = studyState.savedScrollY || 0;
+  requestAnimationFrame(() => window.scrollTo({ top: y, behavior: "auto" }));
 }
 
 function setStudyChapter(ch) {
@@ -2001,6 +2066,17 @@ function setStudyFilter(f) {
 function setStudySearch(val) {
   studyState.search = val || "";
   renderStudyList();
+}
+function toggleStudyTopic(topicId) {
+  const y = window.scrollY;
+  if (studyState.openTopics[topicId]) delete studyState.openTopics[topicId];
+  else studyState.openTopics[topicId] = true;
+  renderStudy();
+  requestAnimationFrame(() => window.scrollTo({ top: y, behavior: "auto" }));
+}
+function collapseAllStudyTopics() {
+  studyState.openTopics = {};
+  renderStudy();
 }
 function toggleStudyRecall(isRecall) {
   studyState.recallMode = !!isRecall;
@@ -2031,6 +2107,7 @@ function studyPickTf(key, itemK, val) {
   renderStudyList();
 }
 function setStudyStatus(key, status) {
+  const y = window.scrollY;
   if (store.study[key] === status) {
     delete store.study[key];
   } else {
@@ -2038,8 +2115,10 @@ function setStudyStatus(key, status) {
   }
   saveStore(store);
   renderStudy();
+  requestAnimationFrame(() => window.scrollTo({ top: y, behavior: "auto" }));
 }
 function resetTopicStudyStatus(topicId) {
+  const y = window.scrollY;
   const items = getStudyUniqueItems().filter(it => it.topicId === topicId);
   const allMastered = items.every(it => store.study[it.key] === "mastered");
   items.forEach(it => {
@@ -2048,18 +2127,24 @@ function resetTopicStudyStatus(topicId) {
   });
   saveStore(store);
   renderStudy();
+  requestAnimationFrame(() => window.scrollTo({ top: y, behavior: "auto" }));
 }
 
 function startTopicQuiz(topicId) {
   const topic = getTopicById(topicId);
   const items = getStudyUniqueItems().filter(it => it.topicId === topicId);
   if (!topic || !items.length) return;
+  if (currentPage === "study") {
+    studyState.savedScrollY = window.scrollY;
+    studyState.lastQuizTopicId = topicId;
+  }
   const qs = shuffleArr(items).map((it, idx) => ({
     ...it.q,
     id: idx + 1,
     _srcExamId: it.examId,
     _srcTitle: it.examTitle,
-    _origId: it.origId
+    _origId: it.origId,
+    _studyKey: it.key
   }));
   const { order, optOrders } = buildOrders(qs, false, false);
   session = {
@@ -2088,7 +2173,7 @@ function startTopicQuiz(topicId) {
   };
   startTimer();
   renderExam();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({ top: 0, behavior: "auto" });
 }
 
 function updateStudyTopStats() {
@@ -2147,11 +2232,13 @@ function renderStudy() {
   const safeSearch = studyState.search.replace(/"/g, "&quot;");
   const filterActive = studyState.filter !== "all";
   const showFilters = studyFiltersOpen || filterActive;
+  const openCount = Object.keys(studyState.openTopics || {}).length;
+  const autoExpand = !!studyState.search.trim() || filterActive;
 
   document.getElementById("app").innerHTML = `
     <div class="study-controls">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-        <div style="font-size:12.5px;color:var(--muted);">Đã hiểu <strong style="color:var(--text)">${mCount}/${pool.length}</strong> (${pct}%)</div>
+        <div style="font-size:12.5px;color:var(--muted);">Đã hiểu <strong style="color:var(--text)">${mCount}/${pool.length}</strong> (${pct}%)${rCount ? ` · <span style="color:var(--flag);font-weight:700;">⚑ ${rCount}</span>` : ""}</div>
         <div class="seg">
           <button class="${!studyState.recallMode ? "active" : ""}" onclick="toggleStudyRecall(false)">Hiện đáp án</button>
           <button class="${studyState.recallMode ? "active" : ""}" onclick="toggleStudyRecall(true)">Tự nhẩm</button>
@@ -2164,6 +2251,10 @@ function renderStudy() {
         <button class="btn btn-sm ${filterActive ? "btn-active" : ""}" onclick="toggleStudyFilters()">Lọc${filterActive ? " •" : ""} ${showFilters ? "▴" : "▾"}</button>
       </div>
       <div class="study-filters ${showFilters ? "" : "collapsed"}">${filters}</div>
+      <div id="study-open-bar" style="display:${(openCount > 0 && !autoExpand) ? "flex" : "none"};align-items:center;justify-content:space-between;gap:8px;margin-top:9px;padding-top:9px;border-top:1px solid var(--border);font-size:12.5px;color:var(--muted);">
+        <span>Đang mở <strong style="color:var(--text)">${openCount}</strong> dạng</span>
+        <button class="btn btn-sm" id="btn-collapse-all" onclick="collapseAllStudyTopics()">Thu gọn tất cả</button>
+      </div>
     </div>
     <div id="study-list"></div>
   `;
@@ -2275,6 +2366,13 @@ function renderStudyList() {
 
   const pool = getStudyUniqueItems();
   const qTerm = studyState.search.trim().toLowerCase();
+  const autoExpand = !!qTerm || studyState.filter !== "all";
+  const openBar = document.getElementById("study-open-bar");
+  if (openBar) {
+    const openCount = Object.keys(studyState.openTopics || {}).length;
+    openBar.style.display = (openCount > 0 && !autoExpand) ? "flex" : "none";
+  }
+
   const chById = Object.fromEntries((window.STUDY_CHAPTERS || []).map(c => [c.id, c]));
 
   const filtered = pool.filter(it => {
@@ -2315,21 +2413,11 @@ function renderStudyList() {
     const ch = chById[topic.chapterId] || { code: "", color: "#1e40af" };
     const topicAll = pool.filter(x => x.topicId === topic.id);
     const topicOk = topicAll.filter(x => store.study[x.key] === "mastered").length;
+    const topicRev = topicAll.filter(x => store.study[x.key] === "review").length;
     const allOk = topicOk === topicAll.length && topicAll.length > 0;
+    const isOpen = autoExpand || !!studyState.openTopics[topic.id];
 
-    html += `
-      <section class="topic-block" id="topic-${topic.id}">
-        <div class="topic-head-card">
-          <div class="topic-top" style="margin-bottom:0;">
-            <div style="min-width:0;flex:1;">
-              <div style="font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:3px;">${ch.code} · ${topicOk}/${topicAll.length} đã hiểu</div>
-              <h3 class="topic-title">${topic.title}</h3>
-            </div>
-            <div class="topic-actions">
-              <button class="btn btn-sm btn-teal" onclick="startTopicQuiz('${topic.id}')">▶ Test (${topicAll.length})</button>
-              <button class="btn btn-sm ${allOk ? "btn-ok-active" : ""}" onclick="resetTopicStudyStatus('${topic.id}')" title="Đánh dấu đã hiểu cả nhóm">✓</button>
-            </div>
-          </div>
+    const expandedHeadBody = isOpen ? `
           <div class="topic-formula-only">
             <div class="topic-box-lbl" style="margin-bottom:2px;color:var(--muted);">Công thức SCB</div>
             <div class="f-eq" style="margin:0;">${topic.formulaHtml}</div>
@@ -2341,8 +2429,32 @@ function renderStudyList() {
               <div class="topic-more-tip"><strong>Mẹo &amp; bẫy:</strong> ${topic.mnemonic}</div>
             </div>
           </details>
+          <div class="topic-expanded-foot">
+            <button class="btn btn-sm ${allOk ? "btn-ok-active" : ""}" onclick="resetTopicStudyStatus('${topic.id}')">${allOk ? "✓ Đã hiểu cả nhóm" : "✓ Hiểu cả nhóm"}</button>
+            <button class="btn btn-sm" onclick="openScbDrawer('${topic.drawerTab}', '${topic.drawerSection}')">📖 Form SCB</button>
+          </div>` : "";
+
+    html += `
+      <section class="topic-block ${isOpen ? "is-open" : ""} ${allOk ? "is-done" : ""}" id="topic-${topic.id}">
+        <div class="topic-head-card">
+          <div class="topic-toggle-head" onclick="toggleStudyTopic('${topic.id}')" role="button" aria-expanded="${isOpen ? "true" : "false"}">
+            <div style="min-width:0;flex:1;">
+              <div class="topic-sub-meta">
+                <span>${ch.code}</span>
+                <span class="${allOk ? "topic-badge-ok" : ""}">· ✓ ${topicOk}/${topicAll.length}</span>
+                ${topicRev > 0 ? `<span class="topic-badge-rev">· ⚑ ${topicRev}</span>` : ""}
+                ${list.length !== topicAll.length ? `<span>· khớp ${list.length}</span>` : ""}
+              </div>
+              <h3 class="topic-title">${topic.title}</h3>
+            </div>
+            <div class="topic-head-right">
+              <button class="btn btn-sm btn-teal" onclick="event.stopPropagation(); startTopicQuiz('${topic.id}')">▶ Test (${topicAll.length})</button>
+              <span class="topic-chevron" aria-hidden="true">${isOpen ? "▴" : "▾"}</span>
+            </div>
+          </div>
+          ${expandedHeadBody}
         </div>
-        ${list.map((it, idx) => renderStudyQuestionCard(it, idx + 1, topic)).join("")}
+        ${isOpen ? list.map((it, idx) => renderStudyQuestionCard(it, idx + 1, topic)).join("") : ""}
       </section>`;
   });
 

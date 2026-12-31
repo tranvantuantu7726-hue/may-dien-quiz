@@ -60,6 +60,7 @@
   let mobilePaletteOpen = false;
   let filterMode = "all"; // "all" | "flagged" | "wrong"
   let mixExpandedMobile = false;
+  let homeScrollY = 0;
   let hintsOpen = {};
 
   // DOM refs
@@ -275,6 +276,7 @@
   }
 
   function startSession({ key, title, questions, minutes = 0, lockFormulas = false, isOfficialPreset = false }) {
+    if (view === "home") homeScrollY = window.scrollY;
     const ordered = buildOrderedItems(questions, store.prefs.shuffleQ, store.prefs.shuffleO);
     session = {
       key,
@@ -305,6 +307,7 @@
     if (!t) return;
     const saved = store.savedSessions[topicId];
     if (saved && !saved.submitted) {
+      if (view === "home") homeScrollY = window.scrollY;
       session = saved;
       filterMode = "all";
       view = "exam";
@@ -420,6 +423,7 @@
   function resumeRandom() {
     const saved = store.savedSessions["random"];
     if (!saved) return;
+    if (view === "home") homeScrollY = window.scrollY;
     session = saved;
     filterMode = "all";
     view = "exam";
@@ -429,6 +433,7 @@
   }
 
   function goHome() {
+    const wasHome = view === "home";
     stopTimer();
     closeOverlays();
     setMobilePalette(false);
@@ -438,7 +443,9 @@
     $mobileTimer.classList.add("hidden");
     $mobileFab.classList.add("hidden");
     render();
-    window.scrollTo(0, 0);
+    const targetY = wasHome ? 0 : (homeScrollY || 0);
+    if (wasHome) homeScrollY = 0;
+    requestAnimationFrame(() => window.scrollTo({ top: targetY, behavior: "auto" }));
   }
 
   function restartCurrent() {
@@ -622,7 +629,7 @@
           </button>
           <div class="top-actions">
             ${wrongCount > 0 ? `<button class="btn btn-sm btn-danger-soft" id="btnWrongTop">✘ Ôn sai (${wrongCount})</button>` : ""}
-            <button class="btn btn-sm" id="btnGuideTop" title="Hướng dẫn sử dụng">❓<span class="hide-sm"> Hướng dẫn</span></button>
+            <button class="btn btn-sm" id="btnGuideTop" title="Hướng dẫn sử dụng">Hướng dẫn</button>
             <button class="btn btn-sm" id="btnFormulaTop">📐 <span class="hide-sm">Công thức</span></button>
             <button class="btn btn-sm" id="btnTheme" title="Đổi giao diện Sáng / Tối">${themeIcon} <span class="hide-sm">${store.theme === "dark" ? "Sáng" : "Tối"}</span></button>
           </div>

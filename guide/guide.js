@@ -19,9 +19,9 @@
       title: "Bước 2 · Học Hiểu SCB & Công thức khung",
       img: BASE + "step2-study.png?v=" + VER,
       bullets: [
-        "Trong môn <b>Máy Điện</b>, bấm <b>Vào học hiểu</b> để học 164 câu độc nhất gom theo <b>27 dạng chuẩn sách SCB K23</b>.",
-        "Mỗi dạng hiện sẵn <b>Công thức SCB</b> (chữ toán học chuẩn sách). Chạm <b>Xem bản chất &amp; mẹo né bẫy ▾</b> khi muốn đọc chi tiết.",
-        "Bật chế độ <b>Tự nhẩm</b> ở đầu trang để che đáp án luyện nhớ, xong bấm <b>▶ Test</b> để kiểm tra nhanh riêng dạng đó."
+        "Trong môn <b>Máy Điện</b>, bấm <b>Vào học hiểu</b> để xem gọn <b>27 dạng chuẩn sách SCB K23</b> — chạm vào từng dạng để mở <b>Công thức SCB</b> và bộ câu hỏi tương ứng.",
+        "Bật <b>Tự nhẩm</b> để che đáp án luyện nhớ, hoặc gõ từ khóa vào ô tìm kiếm (dạng khớp sẽ tự động mở sẵn).",
+        "Bấm <b>▶ Test</b> để làm nhanh riêng dạng đó — câu làm đúng tự đánh dấu <b>✓ Đã hiểu</b>, câu sai tự gắn <b>⚑ Cần ôn</b> và thoát ra vẫn giữ đúng vị trí đang cuộn."
       ]
     },
     {
@@ -253,7 +253,7 @@
     el.innerHTML = `
       <div class="ug-modal" id="ugModal">
         <div class="ug-head">
-          <h2 class="ug-head-title">❓ Hướng dẫn sử dụng</h2>
+          <h2 class="ug-head-title">Hướng dẫn sử dụng</h2>
           <div class="ug-head-acts">
             <button type="button" class="ug-btn" id="ugToggleAll">${viewAll ? "Từng bước" : "Xem tất cả"}</button>
             <button type="button" class="ug-btn" id="ugCloseBtn" aria-label="Đóng">✕</button>
