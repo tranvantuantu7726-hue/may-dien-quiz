@@ -2,6 +2,7 @@
 (() => {
   const DATA = window.DLCB_DATA;
   const STORE_KEY = "dlcb_ute_quiz_v1";
+  const SHARED_PREFS_KEY = "ute_quiz_shared_prefs_v1";
   const LABELS = ["a", "b", "c", "d"];
 
   // Map topicId -> topic object & questionId -> {q, topicId}
@@ -27,11 +28,21 @@
     prefs: {
       grading: "submit",   // "submit" | "instant"
       layout: "list",      // "list" | "single"
+      fontScale: "md",     // "sm" | "md" | "lg"
       shuffleQ: false,
       shuffleO: false,
       showOrig: false,
+      lockFormulas: null,  // null = default per exam; boolean = user-remembered toggle
     },
   };
+
+  function readSharedPrefs() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(SHARED_PREFS_KEY) || "null");
+      if (raw && typeof raw === "object") return raw;
+    } catch {}
+    return null;
+  }
 
   function loadStore() {
     try {
@@ -50,6 +61,59 @@
   const store = loadStore();
   function saveStore() {
     try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch {}
+  }
+
+  function applySharedPrefsToStore(raw) {
+    if (!raw || typeof raw !== "object") return false;
+    let changed = false;
+    if ((raw.theme === "dark" || raw.theme === "light") && raw.theme !== store.theme) { store.theme = raw.theme; changed = true; }
+    if ((raw.fontScale === "sm" || raw.fontScale === "md" || raw.fontScale === "lg") && raw.fontScale !== store.prefs.fontScale) { store.prefs.fontScale = raw.fontScale; changed = true; }
+    if ((raw.grading === "instant" || raw.grading === "submit") && raw.grading !== store.prefs.grading) { store.prefs.grading = raw.grading; changed = true; }
+    if ((raw.layout === "single" || raw.layout === "list") && raw.layout !== store.prefs.layout) { store.prefs.layout = raw.layout; changed = true; }
+    if (typeof raw.shuffleQ === "boolean" && raw.shuffleQ !== store.prefs.shuffleQ) { store.prefs.shuffleQ = raw.shuffleQ; changed = true; }
+    if (typeof raw.shuffleO === "boolean" && raw.shuffleO !== store.prefs.shuffleO) { store.prefs.shuffleO = raw.shuffleO; changed = true; }
+    if (typeof raw.showOrig === "boolean" && raw.showOrig !== store.prefs.showOrig) { store.prefs.showOrig = raw.showOrig; changed = true; }
+    return changed;
+  }
+
+  function buildSharedSnapshot() {
+    return {
+      theme: store.theme,
+      fontScale: store.prefs.fontScale || "md",
+      grading: store.prefs.grading,
+      layout: store.prefs.layout,
+      shuffleQ: !!store.prefs.shuffleQ,
+      shuffleO: !!store.prefs.shuffleO,
+      showOrig: !!store.prefs.showOrig,
+    };
+  }
+
+  function syncFromSharedPrefs(incoming) {
+    const raw = incoming || readSharedPrefs();
+    const changed = applySharedPrefsToStore(raw);
+    if (changed) saveStore();
+    return changed;
+  }
+
+  function pushSharedPrefs(patch = {}) {
+    applySharedPrefsToStore(patch);
+    saveStore();
+    const cur = readSharedPrefs() || {};
+    const merged = { ...cur, ...buildSharedSnapshot(), ...patch };
+    try { localStorage.setItem(SHARED_PREFS_KEY, JSON.stringify(merged)); } catch {}
+    if (window.parent && window.parent !== window) {
+      try {
+        window.parent.postMessage({ type: "ute-hub-prefs", subject: "dlcb", prefs: merged }, "*");
+      } catch {}
+    }
+  }
+
+  // Hydrate from shared prefs on startup (or seed shared prefs if first visit)
+  const _initShared = readSharedPrefs();
+  if (_initShared) {
+    syncFromSharedPrefs(_initShared);
+  } else {
+    try { localStorage.setItem(SHARED_PREFS_KEY, JSON.stringify(buildSharedSnapshot())); } catch {}
   }
 
   // Runtime state
@@ -99,7 +163,7 @@
     });
   }
 
-  // Hub iframe bridge (auto-hide bottom bar in exam mode & sync Light/Dark theme)
+  // Hub iframe bridge (auto-hide bottom bar in exam mode & sync shared settings)
   if (window.parent && window.parent !== window) {
     document.body.classList.add("in-hub");
   }
@@ -110,12 +174,26 @@
       } catch {}
     }
   }
+  function handleIncomingPrefs(raw) {
+    const changed = syncFromSharedPrefs(raw);
+    applyTheme();
+    applyFontScale();
+    if (changed) {
+      if (!$popover.classList.contains("hidden")) renderPopover();
+      render();
+    }
+  }
   window.addEventListener("message", e => {
-    if (e.data && e.data.type === "ute-hub-set-theme" && (e.data.theme === "dark" || e.data.theme === "light") && e.data.theme !== store.theme) {
-      store.theme = e.data.theme;
-      applyTheme();
-      saveStore();
-      renderTopbar();
+    if (!e.data) return;
+    if (e.data.type === "ute-hub-set-prefs" && e.data.prefs) {
+      handleIncomingPrefs(e.data.prefs);
+    } else if (e.data.type === "ute-hub-set-theme" && (e.data.theme === "dark" || e.data.theme === "light") && e.data.theme !== store.theme) {
+      handleIncomingPrefs({ theme: e.data.theme });
+    }
+  });
+  window.addEventListener("storage", e => {
+    if (e.key === SHARED_PREFS_KEY && e.newValue) {
+      try { handleIncomingPrefs(JSON.parse(e.newValue)); } catch {}
     }
   });
 
@@ -129,11 +207,12 @@
   function toggleTheme() {
     store.theme = store.theme === "dark" ? "light" : "dark";
     applyTheme();
-    saveStore();
+    pushSharedPrefs({ theme: store.theme });
     renderTopbar();
     notifyHub();
   }
   applyTheme();
+  applyFontScale();
 
   // Helpers
   function escapeHtml(s) {
@@ -277,6 +356,10 @@
 
   function startSession({ key, title, questions, minutes = 0, lockFormulas = false, isOfficialPreset = false }) {
     if (view === "home") homeScrollY = window.scrollY;
+    syncFromSharedPrefs();
+    applyTheme();
+    applyFontScale();
+    const effectiveLock = typeof store.prefs.lockFormulas === "boolean" ? store.prefs.lockFormulas : !!lockFormulas;
     const ordered = buildOrderedItems(questions, store.prefs.shuffleQ, store.prefs.shuffleO);
     session = {
       key,
@@ -288,7 +371,7 @@
       currentIdx: 0,
       timeLimitSec: minutes > 0 ? minutes * 60 : 0,
       remainingSec: minutes > 0 ? minutes * 60 : 0,
-      lockFormulas: !!lockFormulas,
+      lockFormulas: effectiveLock,
       isOfficialPreset: !!isOfficialPreset,
       startedAt: Date.now(),
     };
@@ -308,7 +391,11 @@
     const saved = store.savedSessions[topicId];
     if (saved && !saved.submitted) {
       if (view === "home") homeScrollY = window.scrollY;
+      syncFromSharedPrefs();
+      applyTheme();
+      applyFontScale();
       session = saved;
+      if (typeof store.prefs.lockFormulas === "boolean") session.lockFormulas = store.prefs.lockFormulas;
       filterMode = "all";
       view = "exam";
       render();
@@ -424,7 +511,11 @@
     const saved = store.savedSessions["random"];
     if (!saved) return;
     if (view === "home") homeScrollY = window.scrollY;
+    syncFromSharedPrefs();
+    applyTheme();
+    applyFontScale();
     session = saved;
+    if (typeof store.prefs.lockFormulas === "boolean") session.lockFormulas = store.prefs.lockFormulas;
     filterMode = "all";
     view = "exam";
     render();
@@ -1299,19 +1390,19 @@
       </div>
     `;
     $popover.querySelectorAll("[data-g]").forEach(btn => {
-      btn.onclick = () => { store.prefs.grading = btn.dataset.g; saveStore(); renderPopover(); render(); };
+      btn.onclick = () => { pushSharedPrefs({ grading: btn.dataset.g }); renderPopover(); render(); };
     });
     $popover.querySelectorAll("[data-l]").forEach(btn => {
-      btn.onclick = () => { store.prefs.layout = btn.dataset.l; saveStore(); renderPopover(); render(); };
+      btn.onclick = () => { pushSharedPrefs({ layout: btn.dataset.l }); renderPopover(); render(); };
     });
     $popover.querySelectorAll("[data-fs]").forEach(btn => {
-      btn.onclick = () => { store.prefs.fontScale = btn.dataset.fs; saveStore(); applyFontScale(); renderPopover(); };
+      btn.onclick = () => { pushSharedPrefs({ fontScale: btn.dataset.fs }); applyFontScale(); renderPopover(); };
     });
     $popover.querySelectorAll("[data-th]").forEach(btn => {
       btn.onclick = () => { if (store.theme !== btn.dataset.th) { toggleTheme(); renderPopover(); } };
     });
     document.getElementById("popShuffleQ").onchange = (e) => {
-      store.prefs.shuffleQ = e.target.checked; saveStore();
+      pushSharedPrefs({ shuffleQ: e.target.checked });
       if (session && !session.submitted) {
         const qs = session.items.map(it => Q_MAP[it.id].q);
         session.items = buildOrderedItems(qs, store.prefs.shuffleQ, store.prefs.shuffleO);
@@ -1320,7 +1411,7 @@
       }
     };
     document.getElementById("popShuffleO").onchange = (e) => {
-      store.prefs.shuffleO = e.target.checked; saveStore();
+      pushSharedPrefs({ shuffleO: e.target.checked });
       if (session && !session.submitted) {
         session.items.forEach(it => { it.optOrder = buildOptOrderForQ(Q_MAP[it.id].q, store.prefs.shuffleO); });
         persistSession();
@@ -1328,9 +1419,11 @@
       }
     };
     document.getElementById("popShowOrig").onchange = (e) => {
-      store.prefs.showOrig = e.target.checked; saveStore(); render();
+      pushSharedPrefs({ showOrig: e.target.checked }); render();
     };
     document.getElementById("popLockF").onchange = (e) => {
+      store.prefs.lockFormulas = e.target.checked;
+      saveStore();
       if (session) { session.lockFormulas = e.target.checked; persistSession(); renderTopbar(); }
     };
     document.getElementById("popRestart").onclick = () => { closeOverlays(); restartCurrent(); };
@@ -1391,7 +1484,7 @@
     if (dh) dh.onclick = closeOverlays;
     document.getElementById("btnCloseDrawer").onclick = closeOverlays;
     const u = document.getElementById("btnUnlockDrawer");
-    if (u) u.onclick = () => { session.lockFormulas = false; persistSession(); renderTopbar(); renderDrawer(); };
+    if (u) u.onclick = () => { store.prefs.lockFormulas = false; saveStore(); session.lockFormulas = false; persistSession(); renderTopbar(); renderDrawer(); };
     const tf = document.getElementById("tabFormulas");
     if (tf) tf.onclick = () => { drawerTab = "formulas"; renderDrawer(); };
     const tt = document.getElementById("tabTraps");

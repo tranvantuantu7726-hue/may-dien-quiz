@@ -218,19 +218,19 @@
       id="frame-may-dien"
       class="subject-frame"
       title="Kho Trắc Nghiệm Máy Điện HCMUTE"
-      data-src="may-dien/index.html?v=20261230j"
+      data-src="may-dien/index.html?v=20261230k"
     ></iframe>
     <iframe
       id="frame-dlcb"
       class="subject-frame"
       title="Kho Trắc Nghiệm Đo Lường & Cảm Biến HCMUTE"
-      data-src="dlcb/index.html?v=20261230j"
+      data-src="dlcb/index.html?v=20261230k"
     ></iframe>
     <iframe
       id="frame-mdt1"
       class="subject-frame"
       title="Kho Trắc Nghiệm Mạch Điện Tử 1 HCMUTE"
-      data-src="mdt1/index.html?v=20261230j"
+      data-src="mdt1/index.html?v=20261230k"
     ></iframe>
   </div>
 
@@ -260,10 +260,11 @@
     </nav>
   </div>
 
-  <script src="guide/guide.js?v=20261230j"></script>
+  <script src="guide/guide.js?v=20261230k"></script>
   <script>
     (() => {
       const HUB_KEY = "ute_quiz_hub_subject_v1";
+      const SHARED_PREFS_KEY = "ute_quiz_shared_prefs_v1";
       const SUBJECTS = {
         "may-dien": {
           title: "Máy Điện — Kho Trắc Nghiệm HCMUTE",
@@ -283,10 +284,21 @@
       };
 
       const viewBySubject = { "may-dien": "home", "dlcb": "home", "mdt1": "home" };
+
+      function readSharedPrefs() {
+        try {
+          const p = JSON.parse(localStorage.getItem(SHARED_PREFS_KEY) || "null");
+          if (p && typeof p === "object") return p;
+        } catch {}
+        return null;
+      }
+
       let currentTheme = detectInitialTheme();
       let activeSubject = detectInitialSubject();
 
       function detectInitialTheme() {
+        const sp = readSharedPrefs();
+        if (sp && (sp.theme === "dark" || sp.theme === "light")) return sp.theme;
         try {
           for (const k of ["maydien_hcmute_hub_v1", "dlcb_ute_quiz_v1", "mdt1_ute_quiz_v1"]) {
             const o = JSON.parse(localStorage.getItem(k) || "null");
@@ -312,6 +324,18 @@
           if (saved && SUBJECTS[saved]) return saved;
         } catch {}
         return "may-dien";
+      }
+
+      function broadcastPrefs(prefs, exceptSubject = null) {
+        if (!prefs || typeof prefs !== "object") return;
+        Object.entries(SUBJECTS).forEach(([key, s]) => {
+          if (key === exceptSubject) return;
+          if (s.frame.src && s.frame.contentWindow) {
+            try {
+              s.frame.contentWindow.postMessage({ type: "ute-hub-set-prefs", prefs }, "*");
+            } catch {}
+          }
+        });
       }
 
       function applyTheme(theme, broadcast = false) {
@@ -356,7 +380,13 @@
 
         document.title = SUBJECTS[id].title;
         syncBarVisibility();
-        applyTheme(currentTheme, true);
+        const sp = readSharedPrefs();
+        if (sp) {
+          if (sp.theme === "dark" || sp.theme === "light") applyTheme(sp.theme, false);
+          broadcastPrefs(sp);
+        } else {
+          applyTheme(currentTheme, true);
+        }
       }
 
       window.addEventListener("message", e => {
@@ -364,6 +394,15 @@
         if (!d) return;
         if (d.type === "ute-hub-open-guide") {
           if (window._openAppGuideLocal) window._openAppGuideLocal(d.step || 0);
+          return;
+        }
+        if (d.type === "ute-hub-prefs" && d.prefs && typeof d.prefs === "object") {
+          try {
+            const merged = { ...(readSharedPrefs() || {}), ...d.prefs };
+            localStorage.setItem(SHARED_PREFS_KEY, JSON.stringify(merged));
+            if (merged.theme === "dark" || merged.theme === "light") applyTheme(merged.theme, false);
+            broadcastPrefs(merged, d.subject || null);
+          } catch {}
           return;
         }
         if (d.type !== "ute-hub-state") return;
@@ -382,7 +421,12 @@
         cfg.frame.addEventListener("load", () => {
           if (cfg.frame.contentWindow) {
             try {
-              cfg.frame.contentWindow.postMessage({ type: "ute-hub-set-theme", theme: currentTheme }, "*");
+              const sp = readSharedPrefs();
+              if (sp) {
+                cfg.frame.contentWindow.postMessage({ type: "ute-hub-set-prefs", prefs: sp }, "*");
+              } else {
+                cfg.frame.contentWindow.postMessage({ type: "ute-hub-set-theme", theme: currentTheme }, "*");
+              }
             } catch {}
           }
         });

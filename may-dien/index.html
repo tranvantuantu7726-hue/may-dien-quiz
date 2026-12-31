@@ -967,14 +967,24 @@
 <div class="drawer-backdrop" id="drawer-backdrop" onclick="closeScbDrawer()"></div>
 <aside class="formula-drawer" id="scb-drawer" role="dialog" aria-label="Công thức, Form giải & Bẫy Siêu Chiến Binh"></aside>
 
-<script src="data.js?v=20261230j"></script>
-<script src="normalize.js?v=20261230j"></script>
-<script src="study-data.js?v=20261230j"></script>
-<script src="../guide/guide.js?v=20261230j"></script>
+<script src="data.js?v=20261230k"></script>
+<script src="normalize.js?v=20261230k"></script>
+<script src="study-data.js?v=20261230k"></script>
+<script src="../guide/guide.js?v=20261230k"></script>
 <script>
 const STORAGE_KEY = "maydien_hcmute_hub_v1";
+const SHARED_PREFS_KEY = "ute_quiz_shared_prefs_v1";
 const MIX_EXAM_ID = "mix_random";
 const DEFAULT_CHAPTER_IDS = ["wczd3t", "4bcddd", "jsja88", "dwapon", "i0krsw"];
+const DEFAULT_PREFS = {
+  theme: "light",
+  fontScale: "md",
+  grading: "submit",
+  layout: "list",
+  shuffleQ: false,
+  shuffleO: false,
+  showOrig: false
+};
 
 function loadStore() {
   try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { return {}; }
@@ -982,16 +992,68 @@ function loadStore() {
 function saveStore(s) {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch {}
 }
+function readSharedPrefs() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(SHARED_PREFS_KEY) || "null");
+    if (raw && typeof raw === "object") return raw;
+  } catch {}
+  return null;
+}
+function sanitizePrefs(obj, fallback = DEFAULT_PREFS) {
+  const o = obj || {};
+  return {
+    theme: (o.theme === "dark" || o.theme === "light") ? o.theme : fallback.theme,
+    fontScale: (o.fontScale === "sm" || o.fontScale === "md" || o.fontScale === "lg") ? o.fontScale : fallback.fontScale,
+    grading: (o.grading === "instant" || o.grading === "submit") ? o.grading : fallback.grading,
+    layout: (o.layout === "single" || o.layout === "list") ? o.layout : fallback.layout,
+    shuffleQ: typeof o.shuffleQ === "boolean" ? o.shuffleQ : fallback.shuffleQ,
+    shuffleO: typeof o.shuffleO === "boolean" ? o.shuffleO : fallback.shuffleO,
+    showOrig: typeof o.showOrig === "boolean" ? o.showOrig : fallback.showOrig
+  };
+}
 
 let store = loadStore();
-if (!store.theme) store.theme = "light";
-if (!store.fontScale) store.fontScale = "md";
+const initBase = sanitizePrefs({
+  theme: store.theme,
+  fontScale: store.fontScale,
+  ...(store.prefs || {})
+}, DEFAULT_PREFS);
+const initShared = sanitizePrefs(readSharedPrefs() || initBase, initBase);
+store.theme = initShared.theme;
+store.fontScale = initShared.fontScale;
+store.prefs = { ...initShared };
 if (!store.best) store.best = {};
 if (!store.attempts) store.attempts = {};
 if (!store.drafts) store.drafts = {};
 if (!store.study) store.study = {}; // key -> "mastered" | "review"
 if (!store.mixCfg) {
   store.mixCfg = { count: 20, minutes: 30, topics: [...DEFAULT_CHAPTER_IDS] };
+}
+try { localStorage.setItem(SHARED_PREFS_KEY, JSON.stringify(store.prefs)); } catch {}
+
+function syncFromSharedPrefs(incoming) {
+  const merged = sanitizePrefs(incoming || readSharedPrefs() || store.prefs, store.prefs);
+  store.prefs = merged;
+  store.theme = merged.theme;
+  store.fontScale = merged.fontScale;
+  saveStore(store);
+  return merged;
+}
+
+function updateSharedPrefs(patch) {
+  const cur = sanitizePrefs(readSharedPrefs() || store.prefs, store.prefs);
+  const next = sanitizePrefs({ ...cur, ...patch }, cur);
+  store.prefs = next;
+  store.theme = next.theme;
+  store.fontScale = next.fontScale;
+  saveStore(store);
+  try { localStorage.setItem(SHARED_PREFS_KEY, JSON.stringify(next)); } catch {}
+  if (window.parent && window.parent !== window) {
+    try {
+      window.parent.postMessage({ type: "ute-hub-prefs", subject: "may-dien", prefs: next }, "*");
+    } catch {}
+  }
+  return next;
 }
 
 let session = null;
@@ -1054,11 +1116,34 @@ function notifyHub(v) {
     } catch {}
   }
 }
+function applyIncomingPrefs(rawPrefs) {
+  const prev = { ...store.prefs };
+  const next = syncFromSharedPrefs(rawPrefs);
+  applyTheme();
+  applyFontScale();
+  if (session) {
+    if (!session.submitted) session.mode = next.grading;
+    session.view = next.layout;
+    session.rawAzota = next.showOrig;
+  }
+  const changed = JSON.stringify(prev) !== JSON.stringify(next);
+  if (changed) {
+    if (currentPage === "exam") renderExam();
+    else if (currentPage === "study") renderStudy();
+    else renderHome();
+  }
+}
 window.addEventListener("message", e => {
-  if (e.data && e.data.type === "ute-hub-set-theme" && (e.data.theme === "dark" || e.data.theme === "light") && e.data.theme !== store.theme) {
-    store.theme = e.data.theme;
-    saveStore(store);
-    applyTheme();
+  if (!e.data) return;
+  if (e.data.type === "ute-hub-set-prefs" && e.data.prefs) {
+    applyIncomingPrefs(e.data.prefs);
+  } else if (e.data.type === "ute-hub-set-theme" && (e.data.theme === "dark" || e.data.theme === "light") && e.data.theme !== store.theme) {
+    applyIncomingPrefs({ ...store.prefs, theme: e.data.theme });
+  }
+});
+window.addEventListener("storage", e => {
+  if (e.key === SHARED_PREFS_KEY && e.newValue) {
+    try { applyIncomingPrefs(JSON.parse(e.newValue)); } catch {}
   }
 });
 
@@ -1068,17 +1153,19 @@ function applyTheme() {
   if (tb) tb.textContent = (currentPage !== "home") ? (store.theme === "dark" ? "☀️" : "🌙") : (store.theme === "dark" ? "☀️ Sáng" : "🌙 Tối");
 }
 function toggleTheme() {
-  store.theme = store.theme === "dark" ? "light" : "dark";
-  saveStore(store);
+  const nextTheme = store.theme === "dark" ? "light" : "dark";
+  updateSharedPrefs({ theme: nextTheme });
   applyTheme();
   notifyHub(currentPage === "home" ? "home" : "exam");
+  if (currentPage === "exam") renderExam();
+  else if (currentPage === "study") renderStudy();
+  else renderHome();
 }
 function applyFontScale() {
   document.documentElement.setAttribute("data-font", store.fontScale || "md");
 }
 function setFontScale(sz) {
-  store.fontScale = sz;
-  saveStore(store);
+  updateSharedPrefs({ fontScale: sz });
   applyFontScale();
   if (currentPage === "exam") renderExam();
   else if (currentPage === "study") renderStudy();
@@ -1280,18 +1367,25 @@ function toggleMixTopic(tid) {
 
 function startMixExam(resume) {
   if (currentPage === "home") homeScrollY = window.scrollY;
+  const p = syncFromSharedPrefs();
+  applyTheme();
+  applyFontScale();
   if (resume && store.drafts[MIX_EXAM_ID] && store.drafts[MIX_EXAM_ID].mixQuestions?.length) {
     session = store.drafts[MIX_EXAM_ID];
+    if (!session.submitted) session.mode = p.grading;
+    session.view = p.layout;
+    session.rawAzota = p.showOrig;
+    persistDraft();
   } else {
     const qs = generateMixQuestions(store.mixCfg);
-    const { order, optOrders } = buildOrders(qs, false, false);
+    const { order, optOrders } = buildOrders(qs, false, p.shuffleO);
     const limitSec = (store.mixCfg.minutes || 0) * 60;
     session = {
       examId: MIX_EXAM_ID, isMix: true,
       title: `Đề Thực Chiến Xáo Ngẫu Nhiên (${qs.length} câu)`,
       mixQuestions: qs,
-      mode: "submit", view: "list",
-      shuffleQ: true, shuffleOpt: false, rawAzota: false,
+      mode: p.grading, view: p.layout,
+      shuffleQ: true, shuffleOpt: p.shuffleO, rawAzota: p.showOrig,
       order, optOrders, ans: {}, flags: {},
       submitted: false, autoSubmitted: false,
       sec: 0, limitSec, remSec: limitSec, curIdx: 0, filter: "all"
@@ -1305,15 +1399,22 @@ function startMixExam(resume) {
 
 function openExam(examId, resume) {
   if (currentPage === "home") homeScrollY = window.scrollY;
+  const p = syncFromSharedPrefs();
+  applyTheme();
+  applyFontScale();
   const exam = getExamById(examId);
   if (resume && store.drafts[examId]) {
     session = store.drafts[examId];
+    if (!session.submitted) session.mode = p.grading;
+    session.view = p.layout;
+    session.rawAzota = p.showOrig;
+    persistDraft();
   } else {
-    const { order, optOrders } = buildOrders(exam.questions, false, false);
+    const { order, optOrders } = buildOrders(exam.questions, p.shuffleQ, p.shuffleO);
     session = {
       examId, isMix: false, title: exam.title,
-      mode: "submit", view: "list",
-      shuffleQ: false, shuffleOpt: false, rawAzota: false,
+      mode: p.grading, view: p.layout,
+      shuffleQ: p.shuffleQ, shuffleOpt: p.shuffleO, rawAzota: p.showOrig,
       order, optOrders, ans: {}, flags: {},
       submitted: false, autoSubmitted: false,
       sec: 0, limitSec: 0, remSec: 0, curIdx: 0, filter: "all"
@@ -1513,36 +1614,53 @@ function renderHome() {
 }
 
 function setMode(m) {
-  if (session.submitted) return;
-  session.mode = m;
-  persistDraft();
+  updateSharedPrefs({ grading: m });
+  if (session && !session.submitted) {
+    session.mode = m;
+    persistDraft();
+  }
   renderExam();
 }
 function setView(v) {
-  session.view = v;
-  persistDraft();
+  updateSharedPrefs({ layout: v });
+  if (session) {
+    session.view = v;
+    persistDraft();
+  }
   renderExam();
 }
 function toggleShuffleQ() {
-  session.shuffleQ = !session.shuffleQ;
-  const qs = getSessionQuestions();
-  const { order } = buildOrders(qs, session.shuffleQ, session.shuffleOpt);
-  session.order = order;
-  session.curIdx = 0;
-  persistDraft();
+  const next = !store.prefs.shuffleQ;
+  updateSharedPrefs({ shuffleQ: next });
+  if (session && !session.submitted) {
+    session.shuffleQ = next;
+    const qs = getSessionQuestions();
+    const { order } = buildOrders(qs, next, store.prefs.shuffleO);
+    session.order = order;
+    session.curIdx = 0;
+    persistDraft();
+  }
   renderExam();
 }
 function toggleShuffleOpt() {
-  session.shuffleOpt = !session.shuffleOpt;
-  const qs = getSessionQuestions();
-  const { optOrders } = buildOrders(qs, session.shuffleQ, session.shuffleOpt);
-  session.optOrders = optOrders;
-  persistDraft();
+  const next = !store.prefs.shuffleO;
+  updateSharedPrefs({ shuffleO: next });
+  if (session && !session.submitted) {
+    session.shuffleOpt = next;
+    const qs = getSessionQuestions();
+    const { optOrders } = buildOrders(qs, store.prefs.shuffleQ, next);
+    session.optOrders = optOrders;
+    persistDraft();
+  }
   renderExam();
 }
 function toggleRawAzota() {
-  session.rawAzota = !session.rawAzota;
-  persistDraft();
+  const next = !store.prefs.showOrig;
+  updateSharedPrefs({ showOrig: next });
+  if (session) {
+    session.rawAzota = next;
+    persistDraft();
+  }
   renderExam();
 }
 function setFilter(f) {
@@ -1640,10 +1758,13 @@ function resetExam() {
     startMixExam(false);
     return;
   }
+  const p = syncFromSharedPrefs();
   const qs = getSessionQuestions();
-  const { order, optOrders } = buildOrders(qs, session.shuffleQ, session.shuffleOpt);
+  const { order, optOrders } = buildOrders(qs, p.shuffleQ, p.shuffleO);
   session = {
     ...session,
+    mode: p.grading, view: p.layout,
+    shuffleQ: p.shuffleQ, shuffleOpt: p.shuffleO, rawAzota: p.showOrig,
     order, optOrders, ans: {}, flags: {},
     submitted: false, autoSubmitted: false, sec: 0, remSec: session.limitSec || 0, curIdx: 0, filter: "all"
   };
@@ -1709,6 +1830,7 @@ function renderQuestionCard(q, displayNum, totalCount) {
 
   if (q.type === "mcq") {
     const orderKs = session.optOrders[q.id] || q.opts.map(o => o.k);
+    const isShuffledOrder = orderKs.some((k, idx) => k !== letters[idx]);
     const chosen = session.ans[q.id];
     body += `<div class="opt-list">`;
     orderKs.forEach((origK, i) => {
@@ -1720,7 +1842,7 @@ function renderQuestionCard(q, displayNum, totalCount) {
         if (origK === q.ans) cls += " correct";
         else if (chosen === origK && chosen !== q.ans) cls += " wrong";
       }
-      const dispLetter = session.shuffleOpt ? letters[i] || origK : origK;
+      const dispLetter = isShuffledOrder ? (letters[i] || origK) : origK;
       body += `
         <div class="${cls}" onclick="pickMcq(${q.id}, '${origK}')">
           <div class="opt-circle">${dispLetter}</div>
@@ -1833,15 +1955,15 @@ function renderExam() {
         <div class="pop-sec">
           <div class="pop-lbl">Chế độ chấm điểm</div>
           <div class="pop-seg">
-            <button class="${session.mode === "submit" ? "active" : ""}" onclick="setMode('submit')">Gửi mới chấm</button>
-            <button class="${session.mode === "instant" ? "active" : ""}" onclick="setMode('instant')">Xem ngay</button>
+            <button class="${store.prefs.grading === "submit" ? "active" : ""}" onclick="setMode('submit')">Gửi mới chấm</button>
+            <button class="${store.prefs.grading === "instant" ? "active" : ""}" onclick="setMode('instant')">Xem ngay</button>
           </div>
         </div>
         <div class="pop-sec">
           <div class="pop-lbl">Kiểu hiển thị</div>
           <div class="pop-seg">
-            <button class="${session.view === "list" ? "active" : ""}" onclick="setView('list')">Danh sách</button>
-            <button class="${session.view === "single" ? "active" : ""}" onclick="setView('single')">Từng câu</button>
+            <button class="${store.prefs.layout === "list" ? "active" : ""}" onclick="setView('list')">Danh sách</button>
+            <button class="${store.prefs.layout === "single" ? "active" : ""}" onclick="setView('single')">Từng câu</button>
           </div>
         </div>
         <div class="pop-sec">
@@ -1858,9 +1980,9 @@ function renderExam() {
         </div>
         <div class="pop-sec">
           <div class="pop-lbl">Tùy chọn câu hỏi</div>
-          ${!session.isMix ? `<label class="pop-row"><span>Trộn câu hỏi</span><input type="checkbox" ${session.shuffleQ ? "checked" : ""} onchange="toggleShuffleQ()"></label>` : ""}
-          <label class="pop-row"><span>Trộn đáp án</span><input type="checkbox" ${session.shuffleOpt ? "checked" : ""} onchange="toggleShuffleOpt()"></label>
-          <label class="pop-row"><span>Xem bản đề gốc</span><input type="checkbox" ${session.rawAzota ? "checked" : ""} onchange="toggleRawAzota()"></label>
+          ${(!session.isMix || session.isTopicQuiz) ? `<label class="pop-row"><span>Trộn câu hỏi</span><input type="checkbox" ${store.prefs.shuffleQ ? "checked" : ""} onchange="toggleShuffleQ()"></label>` : ""}
+          <label class="pop-row"><span>Trộn đáp án</span><input type="checkbox" ${store.prefs.shuffleO ? "checked" : ""} onchange="toggleShuffleOpt()"></label>
+          <label class="pop-row"><span>Xem bản đề gốc</span><input type="checkbox" ${store.prefs.showOrig ? "checked" : ""} onchange="toggleRawAzota()"></label>
         </div>
         <div class="pop-foot">
           <button class="btn btn-sm" onclick="closeSettings(); resetExam()">${session.isTopicQuiz ? "↻ Làm lại nhóm" : (session.isMix ? "↻ Xáo đề mới" : "↻ Làm lại đề")}</button>
@@ -2138,7 +2260,11 @@ function startTopicQuiz(topicId) {
     studyState.savedScrollY = window.scrollY;
     studyState.lastQuizTopicId = topicId;
   }
-  const qs = shuffleArr(items).map((it, idx) => ({
+  const p = syncFromSharedPrefs();
+  applyTheme();
+  applyFontScale();
+  const baseList = p.shuffleQ ? shuffleArr(items) : items;
+  const qs = baseList.map((it, idx) => ({
     ...it.q,
     id: idx + 1,
     _srcExamId: it.examId,
@@ -2146,7 +2272,7 @@ function startTopicQuiz(topicId) {
     _origId: it.origId,
     _studyKey: it.key
   }));
-  const { order, optOrders } = buildOrders(qs, false, false);
+  const { order, optOrders } = buildOrders(qs, false, p.shuffleO);
   session = {
     examId: "topic_" + topicId,
     isMix: true,
@@ -2154,11 +2280,11 @@ function startTopicQuiz(topicId) {
     topicId,
     title: `Test Nhanh · ${topic.title}`,
     mixQuestions: qs,
-    mode: "instant",
-    view: "list",
-    shuffleQ: true,
-    shuffleOpt: false,
-    rawAzota: false,
+    mode: p.grading,
+    view: p.layout,
+    shuffleQ: p.shuffleQ,
+    shuffleOpt: p.shuffleO,
+    rawAzota: p.showOrig,
     order,
     optOrders,
     ans: {},
