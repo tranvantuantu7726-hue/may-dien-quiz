@@ -1211,40 +1211,56 @@ sub { bottom: -0.22em; }
   --shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
 }
 .topbar { box-shadow: none; }
-.logo-badge { width: 30px; height: 30px; border-radius: 8px; background: var(--primary); font-size: 14px; box-shadow: none; }
+.logo-badge { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg, #1d4ed8, #0f766e); font-size: 14px; box-shadow: none; }
 .btn { border-radius: 10px; }
-.btn-gradient { background: var(--primary); box-shadow: none; }
-.btn-gradient:hover:not(:disabled) { transform: none; background: var(--primary); filter: brightness(1.06); }
+.btn-gradient { background: #2563eb; box-shadow: none; }
+.btn-gradient:hover:not(:disabled) { transform: none; background: #1d4ed8; }
 .btn-amber { background: #b45309; box-shadow: none; }
-.btn-amber:hover:not(:disabled) { transform: none; background: #b45309; filter: brightness(1.06); }
+.btn-amber:hover:not(:disabled) { transform: none; background: #92400e; }
 
-/* Compact Calm Home Header */
+/* Compact Calm Home Header (subtle navy-teal tint) */
 .hero {
-  background: var(--surface); color: var(--text);
-  border: 1px solid var(--border); border-radius: 14px;
+  background: linear-gradient(135deg, #eef4ff 0%, #f0fdfa 100%);
+  color: var(--text);
+  border: 1px solid #bfdbfe; border-radius: 14px;
   padding: 16px 18px; margin-bottom: 14px; box-shadow: var(--shadow);
   flex-direction: column; align-items: stretch; gap: 10px;
 }
+[data-theme="dark"] .hero {
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.34) 0%, rgba(15, 118, 110, 0.22) 100%);
+  border-color: rgba(96, 165, 250, 0.34);
+}
 .hero-top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-.hero h1 { font-size: 19px; font-weight: 800; margin: 0; color: var(--text); }
+.hero h1 { font-size: 19.5px; font-weight: 800; margin: 0; color: #1e3a8a; }
+[data-theme="dark"] .hero h1 { color: #eff6ff; }
 .hero-inline-stats {
-  display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted);
-  padding-top: 8px; border-top: 1px solid var(--border);
+  display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: #475569;
+  padding-top: 8px; border-top: 1px solid rgba(30, 64, 175, 0.12);
 }
-.hero-inline-stats strong { color: var(--text); font-weight: 700; }
+[data-theme="dark"] .hero-inline-stats { color: #cbd5e1; border-top-color: rgba(148, 163, 184, 0.18); }
+.hero-inline-stats strong { color: #1e3a8a; font-weight: 700; }
+[data-theme="dark"] .hero-inline-stats strong { color: #93c5fd; }
 
-/* Clean Flat Cards */
+/* Subtle Accent for Random Builder & Featured Cards */
 .builder-card {
-  border: 1px solid var(--border); border-radius: 14px;
-  padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow);
+  background: linear-gradient(180deg, #eff6ff 0%, #ffffff 58%);
+  border: 1px solid #bfdbfe; border-left: 3.5px solid #2563eb;
+  border-radius: 14px; padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow);
 }
-.builder-title { font-size: 15.5px; color: var(--text); }
+[data-theme="dark"] .builder-card {
+  background: linear-gradient(180deg, rgba(37, 99, 235, 0.18) 0%, var(--surface) 62%);
+  border-color: rgba(96, 165, 250, 0.28); border-left-color: #60a5fa;
+}
+.builder-title { font-size: 15.5px; color: #1d4ed8; }
+[data-theme="dark"] .builder-title { color: #93c5fd; }
 .featured-card {
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 65%);
   border: 1px solid var(--border); border-left: 3.5px solid var(--feat-accent, var(--primary));
   border-radius: 14px; padding: 15px 16px; box-shadow: var(--shadow);
 }
+[data-theme="dark"] .featured-card { background: var(--surface); }
 .featured-card:hover { transform: none; box-shadow: var(--shadow); border-color: var(--primary); }
-.featured-info h3 { font-size: 15.5px; margin: 2px 0 4px; }
+.featured-info h3 { font-size: 15.5px; margin: 2px 0 4px; color: var(--text); }
 .featured-info p { font-size: 12.5px; }
 .exam-card {
   border: 1px solid var(--border); border-top: 1px solid var(--border);
@@ -1253,6 +1269,8 @@ sub { bottom: -0.22em; }
 .exam-card:hover { transform: none; box-shadow: var(--shadow); border-color: var(--primary); }
 .card-count { background: transparent; color: var(--muted); padding: 0; font-weight: 600; }
 .section-head { margin: 18px 0 10px; }
+.section-title { color: #334155; }
+[data-theme="dark"] .section-title { color: #cbd5e1; }
 
 /* Airy Distraction-Free Question Cards */
 .q-card {
