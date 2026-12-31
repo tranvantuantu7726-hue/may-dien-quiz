@@ -192,11 +192,25 @@
     return total;
   }
 
+  function hasOrderDependentOptions(q) {
+    const opts = (q && q.options) || [];
+    const clean = opts.map(o => String(typeof o === "string" ? o : (o && o.text) || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim());
+    if (clean.some(t => /^[a-d]\s*[\/\)\.]\s+/i.test(t))) return true;
+    const pat = /(tất\s*cả(\s*(các\s*)?(ý|câu|phương\s*án|đáp\s*án|giá\s*trị|trường\s*hợp|nhận\s*định|phát\s*biểu|điều))?(\s*trên)?\s*(đều\s*)?(đúng|sai)|tất\s*cả\s*(các\s*)?(ý|câu|phương\s*án|đáp\s*án|giá\s*trị|phát\s*biểu|điều)\s*trên|cả\s*(2|3|4|hai|ba|bốn)(\s*(ý|câu|phương\s*án|đáp\s*án))?(\s*trên)?\s*(đều\s*)?(đúng|sai)|cả\s*(câu|ý|đáp\s*án|phương\s*án)?\s*[a-d]\s*(,|và|&)\s*(câu|ý|đáp\s*án|phương\s*án)?\s*[a-d]|(câu|đáp\s*án|phương\s*án|ý)\s+[a-d]\s*(,|và|&)\s*(câu|đáp\s*án|phương\s*án|ý)?\s*[a-d]|các\s*(ý|câu|phương\s*án|đáp\s*án|phát\s*biểu)\s*trên|không\s*(có\s*)?(câu|ý|đáp\s*án|phương\s*án)\s*nào|chỉ\s*(có\s*)?(câu|ý|đáp\s*án)\s*[a-d]|^[a-d]\s*(,|và|&)\s*[a-d]\s*(đều\s*)?(đúng|sai)?\.?$|^(cả\s*)?[a-d]\s*,\s*[a-d]\s*(và|,)\s*[a-d]|đáp\s*án\s*khác|phương\s*án\s*khác|ý\s*khác)/i;
+    return clean.some(t => pat.test(t));
+  }
+
+  function buildOptOrderForQ(q, shuffleO) {
+    const base = [0, 1, 2, 3];
+    if (!shuffleO || hasOrderDependentOptions(q)) return base;
+    return shuffleArr(base);
+  }
+
   function buildOrderedItems(questions, shuffleQ, shuffleO) {
     const ordered = shuffleQ ? shuffleArr(questions) : questions.slice();
     return ordered.map(q => ({
       id: q.id,
-      optOrder: shuffleO ? shuffleArr([0, 1, 2, 3]) : [0, 1, 2, 3],
+      optOrder: buildOptOrderForQ(q, shuffleO),
     }));
   }
 
@@ -590,12 +604,14 @@
           </button>
           <div class="top-actions">
             ${wrongCount > 0 ? `<button class="btn btn-sm btn-danger-soft" id="btnWrongTop">✘ Ôn sai (${wrongCount})</button>` : ""}
+            <button class="btn btn-sm" id="btnGuideTop" title="Hướng dẫn sử dụng">❓<span class="hide-sm"> Hướng dẫn</span></button>
             <button class="btn btn-sm" id="btnFormulaTop">📄 <span class="hide-sm">Tờ A4</span></button>
             <button class="btn btn-sm" id="btnTheme" title="Đổi giao diện Sáng / Tối">${themeIcon} <span class="hide-sm">${store.theme === "dark" ? "Sáng" : "Tối"}</span></button>
           </div>
         </div>
       `;
       document.getElementById("btnBrand").onclick = goHome;
+      document.getElementById("btnGuideTop").onclick = () => { if (window.openAppGuide) window.openAppGuide(0); };
       document.getElementById("btnFormulaTop").onclick = () => openDrawer("formulas");
       document.getElementById("btnTheme").onclick = toggleTheme;
       const bw = document.getElementById("btnWrongTop");
@@ -1201,7 +1217,7 @@
     document.getElementById("popShuffleO").onchange = (e) => {
       store.prefs.shuffleO = e.target.checked; saveStore();
       if (session && !session.submitted) {
-        session.items.forEach(it => { it.optOrder = store.prefs.shuffleO ? shuffleArr([0, 1, 2, 3]) : [0, 1, 2, 3]; });
+        session.items.forEach(it => { it.optOrder = buildOptOrderForQ(Q_MAP[it.id].q, store.prefs.shuffleO); });
         persistSession(); render();
       }
     };
