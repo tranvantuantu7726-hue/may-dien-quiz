@@ -729,6 +729,162 @@
   sub, sup { font-size: 0.74em; line-height: 0; position: relative; vertical-align: baseline; }
   sup { top: -0.42em; }
   sub { bottom: -0.22em; }
+
+  /* =========================================================================
+     CALM MINIMALIST DECLUTTER LAYER (Clean, airy, distraction-free mobile UI)
+     ========================================================================= */
+  :root {
+    --bg: #f6f7f9; --surface: #ffffff; --surface-2: #f8fafc;
+    --border: #e5e7eb; --text: #111827; --muted: #6b7280;
+    --primary: #1e40af; --primary-soft: #eff6ff;
+    --shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+  [data-theme="dark"] {
+    --bg: #0b0f19; --surface: #111827; --surface-2: #1a2234;
+    --border: #1f2937; --text: #f3f4f6; --muted: #9ca3af;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  }
+  .topbar { box-shadow: none; }
+  .logo-badge { width: 30px; height: 30px; border-radius: 8px; background: var(--primary); font-size: 14px; }
+  .btn { border-radius: 10px; font-weight: 600; }
+  .btn-accent, .btn-teal { background: var(--primary); color: #fff !important; border: 1px solid var(--primary); }
+  [data-theme="dark"] .btn-accent, [data-theme="dark"] .btn-teal { color: #0b0f19 !important; }
+  .btn-ghost { background: transparent; border-color: transparent; color: var(--muted); padding: 4px 8px; }
+  .btn-ghost:hover { background: var(--surface-2); color: var(--text); }
+
+  /* Compact Calm Home Header */
+  .hero {
+    background: var(--surface); color: var(--text);
+    border: 1px solid var(--border); border-radius: 14px;
+    padding: 16px 18px; margin-bottom: 14px; box-shadow: var(--shadow);
+    flex-direction: column; align-items: stretch; gap: 10px;
+  }
+  .hero-top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .hero h1 { font-size: 19px; font-weight: 800; margin: 0; color: var(--text); }
+  .hero-inline-stats {
+    display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted);
+    padding-top: 8px; border-top: 1px solid var(--border);
+  }
+  .hero-inline-stats strong { color: var(--text); font-weight: 700; }
+
+  /* Clean Flat Cards (no heavy rainbow borders) */
+  .study-banner, .builder-card {
+    border: 1px solid var(--border); border-radius: 14px;
+    padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow);
+  }
+  .study-banner-title, .builder-title { font-size: 15.5px; color: var(--text); font-weight: 800; }
+  [data-theme="dark"] .study-banner-title { color: var(--text); }
+  .prog-track { height: 5px; border: none; background: var(--border); margin-bottom: 12px; }
+  .prog-fill { background: var(--primary); }
+  .study-ch-chip {
+    background: var(--surface-2); border: 1px solid var(--border);
+    padding: 5px 11px; font-size: 12px; font-weight: 600; color: var(--text);
+  }
+  .study-ch-chip:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+  .exam-card {
+    border: 1px solid var(--border); border-top: 1px solid var(--border);
+    border-radius: 13px; padding: 15px 16px; gap: 12px; box-shadow: var(--shadow);
+  }
+  .exam-card:hover { transform: none; border-color: var(--primary); }
+  .exam-title { font-size: 15px; font-weight: 700; margin: 0; }
+  .exam-count-muted { font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; flex-shrink: 0; }
+  .section-heading { font-size: 12px; letter-spacing: .06em; margin: 18px 0 10px; }
+
+  /* Airy Distraction-Free Question Cards */
+  .q-card, .sq-card {
+    border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px 16px; margin-bottom: 16px; box-shadow: var(--shadow);
+  }
+  .q-head { margin-bottom: 10px; flex-wrap: nowrap; }
+  .q-num { font-size: 13.5px; font-weight: 800; color: var(--primary); min-width: 0; }
+  .q-meta-subtle { font-size: 11.5px; font-weight: 500; color: var(--muted); }
+  .q-tags { gap: 5px; flex-shrink: 0; }
+  .q-text { font-size: calc(15.5px * var(--q-scale)); font-weight: 600; line-height: 1.6; margin-bottom: 14px; color: var(--text); }
+  .opt-list { gap: 9px; }
+  .opt-item {
+    border: 1px solid var(--border); background: var(--surface);
+    border-radius: 11px; padding: 11px 13px; gap: 11px;
+  }
+  .opt-circle { width: 28px; height: 28px; font-size: 12.5px; border-width: 1px; background: var(--surface-2); }
+  .hint-btn, .flag-btn {
+    border: 1px solid transparent; background: var(--surface-2); color: var(--muted);
+    border-radius: 8px; padding: 4px 8px; font-size: 12px; font-weight: 600;
+  }
+  .hint-btn.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+  .flag-btn.flagged { border-color: var(--flag); background: var(--flag-bg); color: var(--flag); }
+
+  /* Calm Unified Explanation */
+  .explain {
+    margin-top: 14px; padding: 12px 14px; border-radius: 10px;
+    background: var(--surface-2); border-left: 3px solid var(--primary);
+    line-height: 1.6;
+  }
+  .tip-box {
+    margin-top: 9px; padding: 8px 11px; border-radius: 8px;
+    background: transparent; border-left: 2.5px solid #0f766e;
+    color: var(--text); font-size: calc(13.5px * var(--q-scale));
+  }
+  [data-theme="dark"] .tip-box { background: transparent; color: var(--text); border-left-color: #2dd4bf; }
+
+  /* Clean Study Mode Controls & Collapsible Topic Details */
+  .study-controls { padding: 13px 14px; border-radius: 14px; margin-bottom: 14px; box-shadow: var(--shadow); }
+  .study-tabs { margin-bottom: 10px; padding-bottom: 2px; scrollbar-width: none; }
+  .study-tabs::-webkit-scrollbar { display: none; }
+  .study-tab { padding: 5px 11px; font-size: 12px; }
+  .study-filters { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .study-filters.collapsed { display: none; }
+  .topic-head-card {
+    border: 1px solid var(--border); border-left: 3.5px solid var(--primary);
+    border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; box-shadow: var(--shadow);
+  }
+  .topic-title { font-size: 15px; margin: 0; }
+  .topic-formula-only {
+    margin-top: 10px; padding: 10px 12px; border-radius: 10px;
+    background: var(--surface-2); border: 1px solid var(--border);
+  }
+  .topic-more {
+    margin-top: 9px; border-radius: 9px; background: var(--surface-2);
+    border: 1px solid var(--border); padding: 0;
+  }
+  .topic-more > summary {
+    cursor: pointer; list-style: none; padding: 8px 12px;
+    font-size: 12.5px; font-weight: 600; color: var(--muted);
+    display: flex; align-items: center; justify-content: space-between; user-select: none;
+  }
+  .topic-more > summary::-webkit-details-marker { display: none; }
+  .topic-more > summary::after { content: "▾"; font-size: 12px; }
+  .topic-more[open] > summary::after { content: "▴"; }
+  .topic-more-body {
+    padding: 0 12px 11px; font-size: 13px; line-height: 1.55; color: var(--text);
+    display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--border); padding-top: 9px;
+  }
+  .topic-more-tip { color: var(--warn); font-size: 12.5px; }
+  .sq-foot { margin-top: 12px; padding-top: 9px; border-top: 1px solid var(--border); }
+  .scb-link-btn {
+    border: 1px solid var(--border); background: transparent; color: var(--muted);
+    font-weight: 600; font-size: 11.5px; padding: 4px 9px;
+  }
+  .scb-link-btn:hover { border-color: var(--primary); color: var(--primary); transform: none; }
+
+  /* Topbar progress hairline during Exam */
+  .topbar-progress {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 2.5px;
+    background: transparent; overflow: hidden; pointer-events: none;
+  }
+  .topbar-progress-fill { height: 100%; background: var(--primary); transition: width .2s ease; }
+
+  /* Hide redundant buttons in Mobile Exam Topbar (already in bottom thumb-bar / Settings) */
+  @media (max-width: 920px) {
+    body.in-exam .hide-exam-mob { display: none !important; }
+  }
+  @media (max-width: 680px) {
+    .container { margin: 10px auto; padding: 0 12px 72px; }
+    .q-card, .sq-card { padding: 16px 14px; margin-bottom: 14px; }
+    .hero { padding: 14px 15px; }
+    .study-banner, .builder-card { padding: 14px 15px; }
+    .builder-card.mobile-collapsed .builder-head { margin-bottom: 4px; }
+    .builder-card.mobile-collapsed .builder-foot { padding-top: 6px; }
+  }
 </style>
 </head>
 <body>
@@ -743,6 +899,7 @@
   <div class="topbar-right" id="topbar-right">
     <button class="btn btn-sm" id="theme-btn" onclick="toggleTheme()">🌙 Tối</button>
   </div>
+  <div class="topbar-progress" id="topbar-progress"><div class="topbar-progress-fill" id="topbar-progress-fill" style="width:0%"></div></div>
 </header>
 
 <div class="container" id="app"></div>
@@ -754,9 +911,9 @@
 <div class="drawer-backdrop" id="drawer-backdrop" onclick="closeScbDrawer()"></div>
 <aside class="formula-drawer" id="scb-drawer" role="dialog" aria-label="Công thức, Form giải & Bẫy Siêu Chiến Binh"></aside>
 
-<script src="data.js?v=20261230f"></script>
-<script src="normalize.js?v=20261230f"></script>
-<script src="study-data.js?v=20261230f"></script>
+<script src="data.js?v=20261230g"></script>
+<script src="normalize.js?v=20261230g"></script>
+<script src="study-data.js?v=20261230g"></script>
 <script>
 const STORAGE_KEY = "maydien_hcmute_hub_v1";
 const MIX_EXAM_ID = "mix_random";
@@ -784,6 +941,7 @@ let session = null;
 let timerHandle = null;
 let settingsOpen = false;
 let mixExpandedMobile = false;
+let studyFiltersOpen = false;
 let examHintsOpen = {};
 let studyHintsOpen = {};
 let currentPage = "home"; // "home" | "exam" | "study"
@@ -1129,15 +1287,17 @@ function getExamStudyChapterId(examId) {
 function renderHome() {
   currentPage = "home";
   notifyHub("home");
+  const pfill = document.getElementById("topbar-progress-fill");
+  if (pfill) pfill.style.width = "0%";
   document.getElementById("topbar-left").innerHTML = `
     <button class="logo-btn" onclick="goHome()">
       <span class="logo-badge">⚡</span>
-      <span>Máy Điện HCMUTE<span id="hdr-sub" style="font-weight:600;font-size:13px;color:var(--muted);margin-left:8px;">· 6 Chuyên đề (185 câu)</span></span>
+      <span>Máy Điện</span>
     </button>
   `;
   document.getElementById("topbar-right").innerHTML = `
-    <button class="btn btn-sm" onclick="openScbDrawer('formulas')" title="Sổ tay Công thức, Form & Bẫy SCB">📖<span class="hide-sm"> Công thức SCB</span></button>
-    <button class="btn btn-sm" id="theme-btn" onclick="toggleTheme()">${store.theme === "dark" ? "☀️ Sáng" : "🌙 Tối"}</button>
+    <button class="btn btn-sm" onclick="openScbDrawer('formulas')" title="Sổ tay Công thức SCB">📖<span class="hide-sm"> Sổ tay SCB</span></button>
+    <button class="btn btn-sm" id="theme-btn" onclick="toggleTheme()" title="Đổi Sáng / Tối">${store.theme === "dark" ? "☀️" : "🌙"}<span class="hide-sm"> ${store.theme === "dark" ? "Sáng" : "Tối"}</span></button>
   `;
 
   const totalQs = window.EXAM_SETS.reduce((s, e) => s + e.questions.length, 0);
@@ -1155,7 +1315,6 @@ function renderHome() {
   const poolSize = getMixPoolCount(mixCfg.topics);
   const effectiveCount = Math.min(mixCfg.count, poolSize);
   const mixBest = store.best[MIX_EXAM_ID];
-  const mixAtt = store.attempts[MIX_EXAM_ID] || 0;
   const mixDraft = store.drafts[MIX_EXAM_ID];
   const hasMixDraft = mixDraft && !mixDraft.submitted && Object.keys(mixDraft.ans || {}).length > 0;
 
@@ -1178,41 +1337,36 @@ function renderHome() {
     `<button class="${mixCfg.minutes === t.m ? "active" : ""}" onclick="setMixMinutes(${t.m})">${t.lbl}</button>`
   ).join("");
 
-  const studyChChips = (window.STUDY_CHAPTERS || []).map(ch => {
-    const chItems = studyPool.filter(it => it.chapterId === ch.id);
-    const chMastered = chItems.filter(it => store.study[it.key] === "mastered").length;
-    return `<button class="study-ch-chip" onclick="openStudy('${ch.id}')">
-      <span class="study-ch-dot" style="background:${ch.color}"></span>
-      <span>${ch.code}: ${ch.title.split("(")[0].trim()} (${chMastered}/${chItems.length})</span>
-    </button>`;
-  }).join("");
+  const SHORT_CH = { mdmc: "C1 · MĐMC", mba: "C2 · MBA", dqac: "C3 · Dây quấn", kdb: "C4 · KĐB", db: "C5 · Đồng bộ" };
+  const studyChChips = (window.STUDY_CHAPTERS || []).map(ch => `
+    <button class="study-ch-chip" onclick="openStudy('${ch.id}')">${SHORT_CH[ch.id] || ch.code}</button>
+  `).join("");
 
   let cardsHtml = "";
   window.EXAM_SETS.forEach((e, idx) => {
     const best = store.best[e.id];
-    const att = store.attempts[e.id] || 0;
     const draft = store.drafts[e.id];
     const hasDraft = draft && !draft.submitted && Object.keys(draft.ans || {}).length > 0;
     const studyChId = getExamStudyChapterId(e.id);
+    const metaChips = [
+      best ? `<span class="chip best">✓ ${best.score}/${best.total} (${best.pct}%)</span>` : "",
+      hasDraft ? `<span class="chip resume">Dở ${Object.keys(draft.ans).length}/${e.questions.length}</span>` : ""
+    ].filter(Boolean).join("");
     cardsHtml += `
-      <article class="exam-card" style="--accent:${e.color}">
+      <article class="exam-card">
         <div>
           <div class="exam-top">
             <h2 class="exam-title">${idx + 1}. ${e.title}</h2>
-            <span class="pill" style="background:${e.color}18;color:${e.color}">${e.questions.length} câu</span>
+            <span class="exam-count-muted">${e.questions.length} câu</span>
           </div>
-          <div class="exam-meta" style="margin-top:12px;">
-            <span class="chip">${att} lượt</span>
-            ${best ? `<span class="chip best">${best.score}/${best.total} (${best.pct}%)</span>` : `<span class="chip">Chưa làm</span>`}
-            ${hasDraft ? `<span class="chip resume">Dở ${Object.keys(draft.ans).length}/${e.questions.length}</span>` : ""}
-          </div>
+          ${metaChips ? `<div class="exam-meta" style="margin-top:8px;">${metaChips}</div>` : ""}
         </div>
         <div class="exam-actions">
           ${hasDraft
-            ? `<button class="btn btn-primary" onclick="openExam('${e.id}', true)">▶ Tiếp tục</button>
-               <button class="btn" onclick="openExam('${e.id}', false)">↻ Làm mới</button>`
-            : `<button class="btn btn-primary" onclick="openExam('${e.id}', false)">▶ Thi thử</button>`}
-          <button class="btn" onclick="openStudy('${studyChId}')" title="Học hiểu theo từng dạng SCB">🧠 Học hiểu</button>
+            ? `<button class="btn btn-sm btn-primary" onclick="openExam('${e.id}', true)">▶ Tiếp tục</button>
+               <button class="btn btn-sm" onclick="openExam('${e.id}', false)">Làm mới</button>`
+            : `<button class="btn btn-sm btn-primary" onclick="openExam('${e.id}', false)">▶ Thi thử</button>`}
+          <button class="btn btn-sm" onclick="openStudy('${studyChId}')">Học hiểu</button>
         </div>
       </article>`;
   });
@@ -1220,47 +1374,38 @@ function renderHome() {
   document.getElementById("app").innerHTML = `
     <div class="home-view">
       <section class="hero">
-        <h1>Kho Trắc Nghiệm Máy Điện HCMUTE</h1>
-        <div class="hero-stats">
-          <div class="stat-box"><div class="stat-num">${totalQs}</div><div class="stat-lbl">Câu hỏi</div></div>
-          <div class="stat-box"><div class="stat-num">${masteredCount}/${studyPool.length}</div><div class="stat-lbl">Đã hiểu</div></div>
-          <div class="stat-box"><div class="stat-num">${completedSets}/6</div><div class="stat-lbl">Đã thi</div></div>
-          <div class="stat-box"><div class="stat-num">${avgBest}%</div><div class="stat-lbl">TB cao nhất</div></div>
+        <div class="hero-top-row">
+          <h1>Máy Điện · HCMUTE</h1>
+          <span class="exam-count-muted">${totalQs} câu · 6 chuyên đề</span>
+        </div>
+        <div class="hero-inline-stats">
+          <span>Đã hiểu <strong>${masteredCount}/${studyPool.length}</strong></span>
+          <span>Đã thi <strong>${completedSets}/6</strong></span>
+          ${completedSets ? `<span>Điểm TB <strong>${avgBest}%</strong></span>` : ""}
         </div>
       </section>
 
       <section class="study-banner">
-        <div class="study-banner-head">
-          <h2 class="study-banner-title">🧠 Học Hiểu 185 Câu — Gom Dạng Chuẩn Siêu Chiến Binh</h2>
-          <div class="exam-meta">
-            <span class="chip best">✓ Đã hiểu ${masteredCount}/${studyPool.length} (${studyPct}%)</span>
-            ${reviewCount ? `<span class="chip resume">⚑ Cần ôn ${reviewCount}</span>` : ""}
-          </div>
+        <div class="study-banner-head" style="margin-bottom:8px;">
+          <h2 class="study-banner-title">Học hiểu theo SCB</h2>
+          <span class="exam-count-muted">${masteredCount}/${studyPool.length} (${studyPct}%)${reviewCount ? ` · ⚑ ${reviewCount}` : ""}</span>
         </div>
-        <p class="study-banner-desc">Gom trọn bộ 185 câu (${studyPool.length} câu độc nhất, gắn sao câu hay ra Đề Thực Chiến) thành <strong>5 chương · 27 dạng kiến thức</strong> theo khung <strong>Form Siêu Chiến Binh K23</strong> — có tóm tắt bản chất, mẹo né bẫy, chế độ tự nhẩm &amp; test nhanh từng dạng.</p>
         <div class="prog-track"><div class="prog-fill" style="width:${studyPct}%"></div></div>
-        <div class="study-ch-chips">
+        <div class="study-ch-chips" style="margin-bottom:12px;">
           ${studyChChips}
-          <button class="study-ch-chip" onclick="openStudy('real')">
-            <span class="study-ch-dot" style="background:#d97706"></span>
-            <span>★ Trọng tâm Đề Thực Chiến (20)</span>
-          </button>
+          <button class="study-ch-chip" onclick="openStudy('real')">★ Thực chiến (20)</button>
         </div>
-        <div class="builder-foot">
-          <div class="builder-hint">Mẹo: Bật <strong>🎯 Tự nhẩm</strong> trong Học Hiểu để luyện nhớ chủ động rồi bấm <strong>▶ Test nhanh nhóm</strong>.</div>
-          <div class="exam-actions">
-            <button class="btn" onclick="openScbDrawer('forms')">📐 Form &amp; Công thức SCB</button>
-            <button class="btn btn-teal" onclick="openStudy('all')">🧠 Vào Chế độ Học Hiểu</button>
-          </div>
+        <div class="exam-actions">
+          <button class="btn btn-sm btn-teal" onclick="openStudy('all')">Vào học hiểu</button>
+          <button class="btn btn-sm" onclick="openScbDrawer('forms')">Sổ tay SCB</button>
         </div>
       </section>
 
       <section class="builder-card ${mixExpandedMobile ? "" : "mobile-collapsed"}">
-        <div class="builder-head" style="align-items:center;">
-          <h2 class="builder-title" style="margin:0;">🎲 Đề Thực Chiến Xáo Ngẫu Nhiên</h2>
+        <div class="builder-head" style="align-items:center;margin-bottom:8px;">
+          <h2 class="builder-title" style="margin:0;">Trộn đề ngẫu nhiên</h2>
           <div class="exam-meta">
-            <span class="chip">${mixAtt} lượt</span>
-            ${mixBest ? `<span class="chip best">${mixBest.score}/${mixBest.total} (${mixBest.pct}%)</span>` : ""}
+            ${mixBest ? `<span class="chip best">${mixBest.pct}%</span>` : ""}
             <button class="btn btn-sm builder-toggle-btn" onclick="toggleMixExpandMobile()">${mixExpandedMobile ? "Thu gọn ▴" : "Tùy chỉnh ▾"}</button>
           </div>
         </div>
@@ -1277,22 +1422,22 @@ function renderHome() {
             </div>
           </div>
 
-          <div class="builder-box" style="margin-bottom:14px;">
+          <div class="builder-box" style="margin-bottom:12px;">
             <div class="builder-label">Chuyên đề trộn</div>
             <div class="chk-grid">${topicChecks}</div>
           </div>
         </div>
 
         <div class="builder-foot">
-          <div class="builder-hint"><strong>${effectiveCount} câu</strong> · ${mixCfg.minutes ? `<strong>${mixCfg.minutes} phút</strong>` : "<strong>Không giới hạn</strong>"}</div>
+          <div class="builder-hint"><strong>${effectiveCount} câu</strong> · ${mixCfg.minutes ? `${mixCfg.minutes} phút` : "Không giới hạn"}</div>
           <div class="exam-actions">
-            ${hasMixDraft ? `<button class="btn" onclick="startMixExam(true)">▶ Tiếp tục đề dở</button>` : ""}
-            <button class="btn btn-accent" onclick="startMixExam(false)">🎲 Vào thi ngay</button>
+            ${hasMixDraft ? `<button class="btn btn-sm" onclick="startMixExam(true)">▶ Tiếp tục</button>` : ""}
+            <button class="btn btn-sm btn-accent" onclick="startMixExam(false)">Vào thi</button>
           </div>
         </div>
       </section>
 
-      <div class="section-heading">Luyện tập theo từng chuyên đề</div>
+      <div class="section-heading">Chuyên đề ôn thi</div>
       <div class="grid-exams">${cardsHtml}</div>
     </div>
   `;
@@ -1446,26 +1591,26 @@ function renderQuestionCard(q, displayNum, totalCount) {
   const revealed = isRevealed(q);
   const flagged = !!session.flags[q.id];
   const letters = ["a", "b", "c", "d"];
-  const typeTag = q.type === "tf" ? "Chọn Đúng / Sai" : "Chọn 1 đáp án";
   const meta = getQuestionMeta(session.examId, q);
   const topic = meta ? getTopicById(meta.topicId) : null;
   const hintText = (meta && meta.hint) || (topic && topic.essence) || "";
   const hintOpen = !!examHintsOpen[q.id];
 
+  const subtleParts = [];
+  if (q.type === "tf") subtleParts.push("Đúng/Sai");
+  if (session.isMix && revealed && q._srcTitle) subtleParts.push(q._srcTitle);
+  if (q.hasAzotaDiff && session.rawAzota) subtleParts.push("Đề gốc");
+
   let body = `
     <div class="q-head">
-      <div class="q-num">Câu ${displayNum} ${(!session.isMix && session.shuffleQ) ? `<span style="font-size:12px;font-weight:500;color:var(--muted)">(Gốc #${q.id})</span>` : ""}</div>
+      <div class="q-num">Câu ${displayNum}${subtleParts.length ? ` <span class="q-meta-subtle">· ${subtleParts.join(" · ")}</span>` : ""}</div>
       <div class="q-tags">
-        ${(session.isMix && revealed && q._srcTitle) ? `<span class="tag src">${q._srcTitle}</span>` : ""}
-        ${q.rebuilt ? `<span class="tag rebuilt">Công thức chuẩn HCMUTE</span>` : ""}
-        ${q.hasAzotaDiff ? `<span class="tag" style="border-color:var(--primary);color:var(--primary)">${session.rawAzota ? "Bản đề gốc" : "Đã chuẩn hóa"}</span>` : ""}
-        <span class="tag">${typeTag}</span>
-        ${(!revealed && hintText) ? `<button class="hint-btn ${hintOpen ? "active" : ""}" onclick="toggleExamHint(${q.id})" title="Xem gợi ý tư duy (không lộ đáp án)">💡 Gợi ý</button>` : ""}
-        <button class="flag-btn ${flagged ? "flagged" : ""}" onclick="toggleFlag(${q.id})">${flagged ? "⚑ Đã gắn cờ" : "⚐ Gắn cờ"}</button>
+        ${(!revealed && hintText) ? `<button class="hint-btn ${hintOpen ? "active" : ""}" onclick="toggleExamHint(${q.id})" title="Gợi ý tư duy">💡 Gợi ý</button>` : ""}
+        <button class="flag-btn ${flagged ? "flagged" : ""}" onclick="toggleFlag(${q.id})" title="Gắn cờ xem lại">${flagged ? "⚑" : "⚐"}</button>
       </div>
     </div>
     <div class="q-text">${q.q}</div>
-    ${(!revealed && hintOpen && hintText) ? `<div class="hint-box">💡 <strong>Gợi ý tư duy:</strong> ${hintText}</div>` : ""}
+    ${(!revealed && hintOpen && hintText) ? `<div class="hint-box">💡 <strong>Gợi ý:</strong> ${hintText}</div>` : ""}
   `;
 
   if (q.type === "mcq") {
@@ -1513,9 +1658,9 @@ function renderQuestionCard(q, displayNum, totalCount) {
     body += `
       <div class="explain">
         <div><strong>Giải thích:</strong> ${q.exp}</div>
-        ${meta?.tip ? `<div class="tip-box">💡 <strong>Mẹo hiểu nhanh:</strong> ${meta.tip}</div>` : ""}
+        ${meta?.tip ? `<div class="tip-box"><strong>Mẹo nhanh:</strong> ${meta.tip}</div>` : ""}
         ${(q.warn && (session.rawAzota || !q.hasAzotaDiff)) ? `<div class="warn-note">⚠ ${q.warn}</div>` : ""}
-        ${topic ? `<div class="exp-foot"><button class="scb-link-btn" onclick="openScbDrawer('${topic.drawerTab}', '${topic.drawerSection}')">📐 Xem ${topic.scbTag}</button></div>` : ""}
+        ${topic ? `<div class="exp-foot"><button class="scb-link-btn" onclick="openScbDrawer('${topic.drawerTab}', '${topic.drawerSection}')">📖 ${topic.scbTag}</button></div>` : ""}
       </div>`;
   }
 
@@ -1558,6 +1703,9 @@ function renderExam() {
   const doneCount = allOrdered.filter(isAnswered).length;
   const okCount = allOrdered.filter(q => isRevealed(q) && isCorrect(q)).length;
 
+  const pfill = document.getElementById("topbar-progress-fill");
+  if (pfill) pfill.style.width = `${Math.round(doneCount / Math.max(1, allOrdered.length) * 100)}%`;
+
   const isCountdown = session.limitSec > 0;
   const remText = fmtTime(session.remSec ?? session.limitSec);
   const urgentCls = (isCountdown && !session.submitted && (session.remSec ?? session.limitSec) <= 180) ? " urgent" : "";
@@ -1584,30 +1732,34 @@ function renderExam() {
   `;
   document.getElementById("topbar-right").innerHTML = `
     <span class="pill">${doneCount}/${allOrdered.length}</span>
-    <button class="btn btn-sm" onclick="openScbDrawer('formulas')" title="Sổ tay Công thức & Form SCB">📖<span class="hide-sm"> Sổ tay SCB</span></button>
+    <button class="btn btn-sm hide-exam-mob" onclick="openScbDrawer('formulas')" title="Sổ tay Công thức & Form SCB">📖<span class="hide-sm"> Sổ tay SCB</span></button>
     <div class="settings-wrap">
       <button class="btn btn-sm ${settingsOpen ? "btn-active" : ""}" id="settings-btn" onclick="toggleSettings(event)" title="Tùy chỉnh đề thi">⚙<span class="settings-btn-txt"> Tùy chỉnh</span></button>
       <div class="settings-popover ${settingsOpen ? "open" : ""}" id="settings-popover" style="${(settingsOpen && window.innerWidth <= 680) ? `top:${((document.querySelector(".topbar")?.getBoundingClientRect().bottom || 56) + 8)}px` : ""}" onclick="event.stopPropagation()">
         <div class="pop-sec">
           <div class="pop-lbl">Chế độ chấm điểm</div>
           <div class="pop-seg">
-            <button class="${session.mode === "submit" ? "active" : ""}" onclick="setMode('submit')">📝 Gửi mới chấm</button>
-            <button class="${session.mode === "instant" ? "active" : ""}" onclick="setMode('instant')">⚡ Xem ngay</button>
+            <button class="${session.mode === "submit" ? "active" : ""}" onclick="setMode('submit')">Gửi mới chấm</button>
+            <button class="${session.mode === "instant" ? "active" : ""}" onclick="setMode('instant')">Xem ngay</button>
           </div>
         </div>
         <div class="pop-sec">
           <div class="pop-lbl">Kiểu hiển thị</div>
           <div class="pop-seg">
-            <button class="${session.view === "list" ? "active" : ""}" onclick="setView('list')">📋 Danh sách</button>
-            <button class="${session.view === "single" ? "active" : ""}" onclick="setView('single')">📄 Từng câu</button>
+            <button class="${session.view === "list" ? "active" : ""}" onclick="setView('list')">Danh sách</button>
+            <button class="${session.view === "single" ? "active" : ""}" onclick="setView('single')">Từng câu</button>
           </div>
         </div>
         <div class="pop-sec">
-          <div class="pop-lbl">Cỡ chữ hiển thị</div>
-          <div class="pop-seg pop-seg-3">
+          <div class="pop-lbl">Cỡ chữ &amp; Giao diện</div>
+          <div class="pop-seg pop-seg-3" style="margin-bottom:6px;">
             <button class="${store.fontScale === "sm" ? "active" : ""}" onclick="setFontScale('sm')">A−</button>
             <button class="${(store.fontScale || "md") === "md" ? "active" : ""}" onclick="setFontScale('md')">A</button>
             <button class="${store.fontScale === "lg" ? "active" : ""}" onclick="setFontScale('lg')">A+</button>
+          </div>
+          <div class="pop-seg">
+            <button class="${store.theme !== "dark" ? "active" : ""}" onclick="if(store.theme==='dark')toggleTheme()">☀️ Sáng</button>
+            <button class="${store.theme === "dark" ? "active" : ""}" onclick="if(store.theme!=='dark')toggleTheme()">🌙 Tối</button>
           </div>
         </div>
         <div class="pop-sec">
@@ -1617,14 +1769,14 @@ function renderExam() {
           <label class="pop-row"><span>Xem bản đề gốc</span><input type="checkbox" ${session.rawAzota ? "checked" : ""} onchange="toggleRawAzota()"></label>
         </div>
         <div class="pop-foot">
-          <button class="btn btn-sm" onclick="closeSettings(); resetExam()">${session.isTopicQuiz ? "↻ Làm lại nhóm" : (session.isMix ? "🎲 Xáo đề mới" : "↻ Làm lại đề")}</button>
+          <button class="btn btn-sm" onclick="closeSettings(); resetExam()">${session.isTopicQuiz ? "↻ Làm lại nhóm" : (session.isMix ? "↻ Xáo đề mới" : "↻ Làm lại đề")}</button>
         </div>
       </div>
     </div>
     ${!session.submitted
-      ? `<button class="btn btn-sm btn-primary" onclick="submitExam(false)">✔ Gửi bài</button>`
-      : `<button class="btn btn-sm btn-primary" onclick="resetExam()">${session.isTopicQuiz ? "↻ Làm lại" : (session.isMix ? "🎲 Đề mới" : "↻ Làm lại")}</button>`}
-    <button class="btn btn-sm" id="theme-btn" onclick="toggleTheme()" title="Đổi Sáng / Tối">${store.theme === "dark" ? "☀️" : "🌙"}</button>
+      ? `<button class="btn btn-sm btn-primary hide-exam-mob" onclick="submitExam(false)">✔ Gửi bài</button>`
+      : `<button class="btn btn-sm btn-primary hide-exam-mob" onclick="resetExam()">${session.isTopicQuiz ? "↻ Làm lại" : (session.isMix ? "↻ Đề mới" : "↻ Làm lại")}</button>`}
+    <button class="btn btn-sm hide-exam-mob" id="theme-btn" onclick="toggleTheme()" title="Đổi Sáng / Tối">${store.theme === "dark" ? "☀️" : "🌙"}</button>
   `;
 
   const visible = getVisibleList();
@@ -1912,9 +2064,16 @@ function updateStudyTopStats() {
   if (pill) pill.textContent = `✓ ${mCount}/${pool.length}`;
 }
 
+function toggleStudyFilters() {
+  studyFiltersOpen = !studyFiltersOpen;
+  renderStudy();
+}
+
 function renderStudy() {
   currentPage = "study";
   notifyHub("exam");
+  const pfill = document.getElementById("topbar-progress-fill");
+  if (pfill) pfill.style.width = "0%";
   const pool = getStudyUniqueItems();
   const mCount = pool.filter(it => store.study[it.key] === "mastered").length;
   const rCount = pool.filter(it => store.study[it.key] === "review").length;
@@ -1923,52 +2082,54 @@ function renderStudy() {
   document.getElementById("topbar-left").innerHTML = `
     <div class="topbar-exam-left">
       <button class="btn btn-sm" onclick="goHome()" title="Về trang chủ">←</button>
-      <span class="topbar-exam-title">🧠 Học Hiểu · 185 Câu Máy Điện</span>
+      <span class="topbar-exam-title">Học hiểu SCB</span>
     </div>
   `;
   document.getElementById("topbar-right").innerHTML = `
     <span class="pill" id="study-mastery-pill">✓ ${mCount}/${pool.length}</span>
-    <button class="btn btn-sm" onclick="openScbDrawer('formulas')" title="Công thức & Form SCB">📖<span class="hide-sm"> Công thức SCB</span></button>
+    <button class="btn btn-sm" onclick="openScbDrawer('formulas')" title="Sổ tay Công thức SCB">📖<span class="hide-sm"> Sổ tay SCB</span></button>
     <button class="btn btn-sm" id="theme-btn" onclick="toggleTheme()" title="Đổi Sáng / Tối">${store.theme === "dark" ? "☀️" : "🌙"}</button>
   `;
 
+  const SHORT_CH = { mdmc: "C1 MĐMC", mba: "C2 MBA", dqac: "C3 Dây quấn", kdb: "C4 KĐB", db: "C5 Đồng bộ" };
   const chapterTabs = [
     { id: "all", label: `Tất cả (${pool.length})` },
-    { id: "real", label: `★ Đề Thực Chiến (${pool.filter(x => x.inRealExam).length})` },
-    ...(window.STUDY_CHAPTERS || []).map(ch => {
-      const chAll = pool.filter(x => x.chapterId === ch.id);
-      const chOk = chAll.filter(x => store.study[x.key] === "mastered").length;
-      return { id: ch.id, label: `${ch.code} · ${ch.title.split("(")[0].trim()} (${chOk}/${chAll.length})` };
-    })
+    { id: "real", label: `★ Thực chiến` },
+    ...(window.STUDY_CHAPTERS || []).map(ch => ({
+      id: ch.id,
+      label: SHORT_CH[ch.id] || ch.code
+    }))
   ].map(t => `<button class="study-tab ${studyState.chapter === t.id ? "active" : ""}" onclick="setStudyChapter('${t.id}')">${t.label}</button>`).join("");
 
   const filters = [
     { id: "all", lbl: "Tất cả" },
     { id: "unmastered", lbl: "Chưa hiểu" },
-    { id: "review", lbl: `⚑ Cần ôn (${rCount})` },
-    { id: "mastered", lbl: `✓ Đã hiểu (${mCount})` },
-    { id: "calc", lbl: "🧮 Tính toán" },
+    { id: "review", lbl: `Cần ôn (${rCount})` },
+    { id: "mastered", lbl: `Đã hiểu (${mCount})` },
+    { id: "calc", lbl: "Tính toán" },
     { id: "real", lbl: "★ Hay ra thi" }
   ].map(f => `<button class="btn btn-sm ${studyState.filter === f.id ? "btn-active" : ""}" onclick="setStudyFilter('${f.id}')">${f.lbl}</button>`).join("");
 
   const safeSearch = studyState.search.replace(/"/g, "&quot;");
+  const filterActive = studyState.filter !== "all";
+  const showFilters = studyFiltersOpen || filterActive;
 
   document.getElementById("app").innerHTML = `
     <div class="study-controls">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
-        <div style="font-size:13px;font-weight:700;color:var(--muted);">Tiến độ nắm chắc: <strong style="color:var(--ok)">${mCount}/${pool.length} câu độc nhất (${pct}%)</strong> <span style="font-weight:500;">(đã gom trùng từ 185 câu gốc)</span></div>
-        <button class="scb-link-btn" onclick="openScbDrawer('forms')">🧭 5 Form Giải Nhanh SCB</button>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+        <div style="font-size:12.5px;color:var(--muted);">Đã hiểu <strong style="color:var(--text)">${mCount}/${pool.length}</strong> (${pct}%)</div>
+        <div class="seg">
+          <button class="${!studyState.recallMode ? "active" : ""}" onclick="toggleStudyRecall(false)">Hiện đáp án</button>
+          <button class="${studyState.recallMode ? "active" : ""}" onclick="toggleStudyRecall(true)">Tự nhẩm</button>
+        </div>
       </div>
       <div class="prog-track" style="margin-bottom:10px;"><div class="prog-fill" style="width:${pct}%"></div></div>
       <div class="study-tabs">${chapterTabs}</div>
-      <div class="study-toolbar">
-        <input type="search" class="study-search" id="study-search-input" value="${safeSearch}" placeholder="🔍 Tìm từ khóa, công thức: Dahlander, hòa đồng bộ, Un%, rãnh chéo..." oninput="setStudySearch(this.value)" />
-        <div class="seg">
-          <button class="${!studyState.recallMode ? "active" : ""}" onclick="toggleStudyRecall(false)">👁️ Hiện đáp án</button>
-          <button class="${studyState.recallMode ? "active" : ""}" onclick="toggleStudyRecall(true)">🎯 Tự nhẩm</button>
-        </div>
+      <div class="study-toolbar" style="flex-wrap:nowrap;">
+        <input type="search" class="study-search" id="study-search-input" value="${safeSearch}" placeholder="Tìm từ khóa, công thức..." oninput="setStudySearch(this.value)" />
+        <button class="btn btn-sm ${filterActive ? "btn-active" : ""}" onclick="toggleStudyFilters()">Lọc${filterActive ? " •" : ""} ${showFilters ? "▴" : "▾"}</button>
       </div>
-      <div class="study-filters">${filters}</div>
+      <div class="study-filters ${showFilters ? "" : "collapsed"}">${filters}</div>
     </div>
     <div id="study-list"></div>
   `;
@@ -2038,38 +2199,38 @@ function renderStudyQuestionCard(it, idxInTopic, topic) {
   if (isRev) {
     revealBlock = `
       <div class="explain">
-        <div><strong>Bản chất &amp; Giải thích:</strong> ${q.exp}</div>
-        ${it.tip ? `<div class="tip-box">💡 <strong>Mẹo nhớ nhanh:</strong> ${it.tip}</div>` : ""}
+        <div><strong>Giải thích:</strong> ${q.exp}</div>
+        ${it.tip ? `<div class="tip-box"><strong>Mẹo nhanh:</strong> ${it.tip}</div>` : ""}
         ${q.warn ? `<div class="warn-note">⚠ ${q.warn}</div>` : ""}
       </div>`;
   } else {
     revealBlock = `
-      ${sHintOn && sHint ? `<div class="hint-box" style="margin-top:10px;margin-bottom:0;">💡 <strong>Gợi ý tư duy:</strong> ${sHint}</div>` : ""}
+      ${sHintOn && sHint ? `<div class="hint-box" style="margin-top:10px;margin-bottom:0;">💡 <strong>Gợi ý:</strong> ${sHint}</div>` : ""}
       <div class="recall-bar">
         ${sHint ? `<button class="btn btn-sm ${sHintOn ? "btn-active" : ""}" onclick="toggleStudyHint('${it.key}')">💡 ${sHintOn ? "Ẩn gợi ý" : "Gợi ý"}</button>` : ""}
-        <button class="btn btn-sm btn-primary" onclick="studyRevealOne('${it.key}')">👁️ Xem đáp án &amp; bản chất</button>
+        <button class="btn btn-sm btn-primary" onclick="studyRevealOne('${it.key}')">Xem đáp án</button>
       </div>`;
   }
+
+  const subtleMeta = [];
+  if (it.inRealExam) subtleMeta.push("★ Hay ra thi");
+  if (it.isCalc) subtleMeta.push("Tính toán");
+  if (q.type === "tf") subtleMeta.push("Đúng/Sai");
 
   return `
     <article class="${cardCls}">
       <div class="q-head">
-        <div class="q-num">Câu ${idxInTopic} <span style="font-size:12px;font-weight:500;color:var(--muted)">(${it.examTitle} #${it.origId})</span></div>
-        <div class="q-tags">
-          ${it.inRealExam ? `<span class="tag star">★ Hay ra Đề Thực Chiến</span>` : ""}
-          ${it.isCalc ? `<span class="tag calc">🧮 Tính toán</span>` : ""}
-          <span class="tag">${q.type === "tf" ? "Đúng / Sai" : "Trắc nghiệm"}</span>
-        </div>
+        <div class="q-num">Câu ${idxInTopic}${subtleMeta.length ? ` <span class="q-meta-subtle">· ${subtleMeta.join(" · ")}</span>` : ""}</div>
       </div>
       <div class="q-text">${q.q}</div>
       ${optsHtml}
       ${revealBlock}
       <div class="sq-foot">
         <div class="sq-status-btns">
-          <button class="btn btn-sm ${st === "mastered" ? "btn-ok-active" : ""}" onclick="setStudyStatus('${it.key}', 'mastered')">${st === "mastered" ? "✓ Đã hiểu rõ" : "✓ Đánh dấu đã hiểu"}</button>
-          <button class="btn btn-sm ${st === "review" ? "btn-flag-active" : ""}" onclick="setStudyStatus('${it.key}', 'review')">${st === "review" ? "⚑ Đang cần ôn" : "⚐ Cần ôn lại"}</button>
+          <button class="btn btn-sm btn-ghost ${st === "mastered" ? "btn-ok-active" : ""}" onclick="setStudyStatus('${it.key}', 'mastered')">✓ ${st === "mastered" ? "Đã hiểu" : "Hiểu"}</button>
+          <button class="btn btn-sm btn-ghost ${st === "review" ? "btn-flag-active" : ""}" onclick="setStudyStatus('${it.key}', 'review')">${st === "review" ? "⚑ Cần ôn" : "⚐ Ôn lại"}</button>
         </div>
-        <button class="scb-link-btn" onclick="openScbDrawer('${topic.drawerTab}', '${topic.drawerSection}')">📖 ${topic.scbTag}</button>
+        <button class="scb-link-btn" onclick="openScbDrawer('${topic.drawerTab}', '${topic.drawerSection}')">📖 SCB</button>
       </div>
     </article>`;
 }
@@ -2124,36 +2285,28 @@ function renderStudyList() {
 
     html += `
       <section class="topic-block" id="topic-${topic.id}">
-        <div class="topic-head-card" style="--topic-color:${ch.color}">
-          <div class="topic-top">
-            <div>
-              <div class="topic-meta" style="margin-bottom:5px;">
-                <span class="pill" style="background:${ch.color}18;color:${ch.color}">${ch.code}</span>
-                <span class="tag">${topic.scbTag}</span>
-                <span class="chip ${allOk ? "best" : ""}">✓ ${topicOk}/${topicAll.length} câu đã hiểu</span>
-              </div>
+        <div class="topic-head-card">
+          <div class="topic-top" style="margin-bottom:0;">
+            <div style="min-width:0;flex:1;">
+              <div style="font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:3px;">${ch.code} · ${topicOk}/${topicAll.length} đã hiểu</div>
               <h3 class="topic-title">${topic.title}</h3>
             </div>
             <div class="topic-actions">
-              <button class="btn btn-sm" onclick="openScbDrawer('${topic.drawerTab}', '${topic.drawerSection}')">📐 Xem Form SCB</button>
-              <button class="btn btn-sm btn-teal" onclick="startTopicQuiz('${topic.id}')">▶ Test nhanh (${topicAll.length} câu)</button>
-              <button class="btn btn-sm ${allOk ? "btn-ok-active" : ""}" onclick="resetTopicStudyStatus('${topic.id}')" title="Đánh dấu đã hiểu cả nhóm">${allOk ? "✓ Đã xong nhóm" : "✓ Hiểu cả nhóm"}</button>
+              <button class="btn btn-sm btn-teal" onclick="startTopicQuiz('${topic.id}')">▶ Test (${topicAll.length})</button>
+              <button class="btn btn-sm ${allOk ? "btn-ok-active" : ""}" onclick="resetTopicStudyStatus('${topic.id}')" title="Đánh dấu đã hiểu cả nhóm">✓</button>
             </div>
           </div>
-          <div class="topic-grid">
-            <div class="topic-box">
-              <div class="topic-box-lbl">💡 Bản chất cốt lõi</div>
-              <div>${topic.essence}</div>
-            </div>
-            <div class="topic-box formula">
-              <div class="topic-box-lbl">📐 Công thức khung SCB</div>
-              <div class="f-eq" style="margin:0;">${topic.formulaHtml}</div>
-            </div>
-            <div class="topic-box mnemonic">
-              <div class="topic-box-lbl">⚡ Mẹo nhớ &amp; Né bẫy</div>
-              <div>${topic.mnemonic}</div>
-            </div>
+          <div class="topic-formula-only">
+            <div class="topic-box-lbl" style="margin-bottom:2px;color:var(--muted);">Công thức SCB</div>
+            <div class="f-eq" style="margin:0;">${topic.formulaHtml}</div>
           </div>
+          <details class="topic-more">
+            <summary>Xem bản chất &amp; mẹo né bẫy</summary>
+            <div class="topic-more-body">
+              <div><strong>Bản chất:</strong> ${topic.essence}</div>
+              <div class="topic-more-tip"><strong>Mẹo &amp; bẫy:</strong> ${topic.mnemonic}</div>
+            </div>
+          </details>
         </div>
         ${list.map((it, idx) => renderStudyQuestionCard(it, idx + 1, topic)).join("")}
       </section>`;

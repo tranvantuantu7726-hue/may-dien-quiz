@@ -608,7 +608,7 @@
             </div>
           </button>
           <div class="top-actions">
-            ${wrongCount > 0 ? `<button class="btn btn-sm btn-danger-soft" id="btnWrongTop">✘ Ôn câu sai (${wrongCount})</button>` : ""}
+            ${wrongCount > 0 ? `<button class="btn btn-sm btn-danger-soft" id="btnWrongTop">✘ Ôn sai (${wrongCount})</button>` : ""}
             <button class="btn btn-sm" id="btnFormulaTop">📐 <span class="hide-sm">Công thức</span></button>
             <button class="btn btn-sm" id="btnTheme" title="Đổi giao diện Sáng / Tối">${themeIcon} <span class="hide-sm">${store.theme === "dark" ? "Sáng" : "Tối"}</span></button>
           </div>
@@ -622,6 +622,7 @@
     } else {
       const answered = Object.keys(session.answers).length;
       const total = session.items.length;
+      const pctDone = Math.round(answered / Math.max(1, total) * 100);
       const locked = session.lockFormulas && !session.submitted;
       $topbar.innerHTML = `
         <div class="topbar-inner">
@@ -631,16 +632,17 @@
             <span class="pill">${answered}/${total}</span>
           </div>
           <div class="top-actions">
-            <button class="btn btn-sm ${locked ? "btn-locked" : ""}" id="btnFormulaExam" title="${locked ? "Đang khóa trong chế độ thi nghiêm túc không tài liệu" : "Mở bảng công thức nhanh"}">
+            <button class="btn btn-sm hide-exam-mob ${locked ? "btn-locked" : ""}" id="btnFormulaExam" title="${locked ? "Đang khóa trong chế độ thi nghiêm túc không tài liệu" : "Mở bảng công thức nhanh"}">
               ${locked ? "🔒" : "📐"} <span class="hide-sm">${locked ? "Khóa TL" : "Công thức"}</span>
             </button>
             <button class="btn btn-sm" id="btnSettings">⚙ <span class="hide-sm">Tùy chỉnh</span></button>
             ${session.submitted
-              ? `<button class="btn btn-sm btn-primary" id="btnRestartTop">↻ <span class="hide-sm">Làm lại</span></button>`
-              : `<button class="btn btn-sm btn-primary" id="btnSubmitTop">✔ <span class="hide-sm">Gửi bài</span></button>`}
-            <button class="btn btn-sm btn-icon" id="btnTheme" title="Đổi giao diện">${themeIcon}</button>
+              ? `<button class="btn btn-sm btn-primary hide-exam-mob" id="btnRestartTop">↻ <span class="hide-sm">Làm lại</span></button>`
+              : `<button class="btn btn-sm btn-primary hide-exam-mob" id="btnSubmitTop">✔ <span class="hide-sm">Gửi bài</span></button>`}
+            <button class="btn btn-sm btn-icon hide-exam-mob" id="btnTheme" title="Đổi giao diện">${themeIcon}</button>
           </div>
         </div>
+        <div class="topbar-progress"><div class="topbar-progress-fill" style="width:${pctDone}%"></div></div>
       `;
       document.getElementById("btnBack").onclick = goHome;
       document.getElementById("btnFormulaExam").onclick = () => openDrawer("formulas");
@@ -665,7 +667,6 @@
     const b = store.builder;
     const poolSize = computeAvailablePool(b.mix);
     const hasRandomResume = !!store.savedSessions["random"];
-    const randomAttempts = store.stats["random"]?.attempts || 0;
 
     const examTopic = TOPIC_MAP["exam50"];
     const examSt = store.stats["exam50"];
@@ -683,24 +684,22 @@
       const st = store.stats[t.id];
       const inProg = !!store.savedSessions[t.id];
       const attempts = st?.attempts || 0;
+      const chips = [
+        inProg ? `<span class="chip resume">Đang làm dở</span>` : "",
+        (st && attempts > 0) ? `<span class="chip best">✓ ${st.bestScore}/${st.bestTotal} (${st.bestPct}%)</span>` : ""
+      ].filter(Boolean).join("");
       return `
-        <article class="exam-card" style="--accent:${t.accent}">
+        <article class="exam-card">
           <div>
             <div class="card-top">
               <h3 class="card-title">${escapeHtml(t.title)}</h3>
               <span class="card-count">${t.questions.length} câu</span>
             </div>
-            <div class="card-chips" style="margin-top:10px">
-              <span class="chip">${attempts} lượt</span>
-              ${inProg ? `<span class="chip resume">Đang làm dở</span>` : ""}
-              ${st && attempts > 0
-                ? `<span class="chip best">${st.bestScore}/${st.bestTotal} (${st.bestPct}%)</span>`
-                : (!inProg ? `<span class="chip">Chưa làm</span>` : "")}
-            </div>
+            ${chips ? `<div class="card-chips" style="margin-top:8px">${chips}</div>` : ""}
           </div>
           <div class="card-foot">
             <button class="btn btn-sm ${inProg ? "btn-primary" : ""}" data-start-topic="${t.id}">
-              ${inProg ? "▶ Tiếp tục làm" : "▶ Bắt đầu"}
+              ${inProg ? "▶ Tiếp tục" : "▶ Bắt đầu"}
             </button>
             ${inProg ? `<button class="btn btn-sm" data-fresh-topic="${t.id}" title="Làm lại từ đầu">↻</button>` : ""}
           </div>
@@ -710,34 +709,21 @@
 
     $app.innerHTML = `
       <section class="hero">
-        <div class="hero-left">
-          <div class="hero-eyebrow">🎓 HCMUTE · SEME431744 · 100% Trắc nghiệm Không tài liệu</div>
-          <h1>Kho Trắc Nghiệm Đo Lường &amp; Cảm Biến</h1>
-          <p>Trọn bộ 12 chương + Bộ <strong>Thi Giữa Kỳ C7–C10 lọc chuẩn Slide Thầy Hiền</strong> + Đề cuối kỳ 50 câu / 75 phút kiểm chứng Python, SVG mạch cầu &amp; mẹo nhớ phòng thi.</p>
+        <div class="hero-top-row">
+          <h1>Đo Lường &amp; Cảm Biến</h1>
+          <span class="card-count">SEME431744 · Không tài liệu</span>
         </div>
-        <div class="hero-stats">
-          <div class="stat-box">
-            <div class="stat-num">${DATA.meta.totalQuestions}</div>
-            <div class="stat-lbl">Câu hỏi</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-num">${doneTopics.length}/${DATA.meta.totalTopics}</div>
-            <div class="stat-lbl">Đã làm</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-num">${avgPct}%</div>
-            <div class="stat-lbl">TB cao nhất</div>
-          </div>
+        <div class="hero-inline-stats">
+          <span>Kho <strong>${DATA.meta.totalQuestions} câu</strong></span>
+          <span>Đã làm <strong>${doneTopics.length}/${DATA.meta.totalTopics}</strong></span>
+          ${doneTopics.length ? `<span>Điểm TB <strong>${avgPct}%</strong></span>` : ""}
         </div>
       </section>
 
       <section class="builder-card ${mixExpandedMobile ? "" : "mobile-collapsed"}">
-        <div class="builder-head">
-          <div class="builder-title">🎲 Đề Thực Chiến Xáo Ngẫu Nhiên</div>
-          <div style="display:flex;align-items:center;gap:6px">
-            <span class="pill">${randomAttempts} lượt</span>
-            <button class="btn btn-sm builder-toggle-btn" id="btnToggleMixMobile">${mixExpandedMobile ? "Thu gọn ▴" : "Tùy chỉnh ▾"}</button>
-          </div>
+        <div class="builder-head" style="margin-bottom:8px">
+          <div class="builder-title">Trộn đề ngẫu nhiên</div>
+          <button class="btn btn-sm builder-toggle-btn" id="btnToggleMixMobile">${mixExpandedMobile ? "Thu gọn ▴" : "Tùy chỉnh ▾"}</button>
         </div>
 
         <div class="builder-body">
@@ -761,11 +747,11 @@
           <div class="ctrl-group">
             <label class="ctrl-lbl">Chuyên đề trộn</label>
             <div class="mix-quick">
-              <button class="btn btn-sm" id="btnMixAll">Chọn C1–C12</button>
-              <button class="btn btn-sm" id="btnMixDL">Chỉ Đo lường (C1–6)</button>
-              <button class="btn btn-sm" id="btnMixCB">Chỉ Cảm biến (C7–12)</button>
-              ${gkHienTopic ? `<button class="btn btn-sm btn-amber-soft" id="btnMixGkHien">📌 Chỉ GK C7–10 (Thầy Hiền)</button>` : ""}
-              <button class="btn btn-sm btn-gradient" id="btnOfficialPreset">🎓 Thi thử chuẩn SEME431744 (50c / 75p)</button>
+              <button class="btn btn-sm" id="btnMixAll">C1–C12</button>
+              <button class="btn btn-sm" id="btnMixDL">Đo lường (C1–6)</button>
+              <button class="btn btn-sm" id="btnMixCB">Cảm biến (C7–12)</button>
+              ${gkHienTopic ? `<button class="btn btn-sm btn-amber-soft" id="btnMixGkHien">GK C7–10</button>` : ""}
+              <button class="btn btn-sm btn-gradient" id="btnOfficialPreset">Chuẩn CK 50c/75p</button>
             </div>
             <div class="chk-grid" id="mixChecks">
               ${DATA.topics.map(t => {
@@ -782,75 +768,71 @@
 
           <label class="strict-row">
             <input type="checkbox" id="chkStrict" ${b.strict ? "checked" : ""} />
-            <span><strong>Chế độ thi nghiêm túc không tài liệu</strong> (tự động khóa Ngăn kéo công thức khi đang làm bài)</span>
+            <span>Khóa ngăn kéo công thức khi thi thử</span>
           </label>
         </div>
 
         <div class="builder-foot">
-          <span class="builder-summary">${Math.min(b.count, poolSize || b.count)} câu · ${b.minutes ? `${b.minutes} phút` : "Không giới hạn"} · ${b.mix.length} chuyên đề ${b.strict ? "· 🔒 Khóa TL" : ""}</span>
+          <span class="builder-summary"><strong>${Math.min(b.count, poolSize || b.count)} câu</strong> · ${b.minutes ? `${b.minutes} phút` : "Không giới hạn"} · ${b.mix.length} phần${b.strict ? " · Khóa TL" : ""}</span>
           <div class="builder-actions">
-            ${hasRandomResume ? `<button class="btn" id="btnResumeRandom">▶ Tiếp tục đề dở</button>` : ""}
-            <button class="btn btn-gradient" id="btnStartRandom">🎲 Vào thi ngay</button>
+            ${hasRandomResume ? `<button class="btn btn-sm" id="btnResumeRandom">▶ Tiếp tục</button>` : ""}
+            <button class="btn btn-sm btn-gradient" id="btnStartRandom">Vào thi</button>
           </div>
         </div>
       </section>
 
       <div class="section-head">
-        <h2 class="section-title">Đề Thi Trọng Tâm (Giữa Kỳ &amp; Cuối Kỳ)</h2>
+        <h2 class="section-title">Đề thi trọng tâm</h2>
       </div>
       <div class="featured-stack">
         ${gkHienTopic ? `
-        <section class="featured-card" style="--feat-accent:${gkHienTopic.accent}">
+        <section class="featured-card" style="--feat-accent:#b45309">
           <div class="featured-info">
-            <span class="pill pill-amber">${escapeHtml(gkHienTopic.badge)}</span>
             <h3>${escapeHtml(gkHienTopic.title)}</h3>
-            <p>${escapeHtml(gkHienTopic.desc)}</p>
+            <p>${gkHienTopic.questions.length} câu chuẩn Slide Thầy Hiền (C7–C10)</p>
+            ${(gkHienResume || (gkHienSt && gkHienSt.attempts > 0) || (gkHienMockSt && gkHienMockSt.attempts > 0)) ? `
             <div class="card-chips" style="margin-top:8px">
-              <span class="chip">Ôn full: ${gkHienSt?.attempts || 0} lượt</span>
-              <span class="chip">Thi thử 40c: ${gkHienMockSt?.attempts || 0} lượt</span>
               ${gkHienResume ? `<span class="chip resume">Đang làm dở</span>` : ""}
-              ${gkHienSt && gkHienSt.attempts > 0 ? `<span class="chip best">Full: ${gkHienSt.bestScore}/${gkHienSt.bestTotal} (${gkHienSt.bestPct}%)</span>` : ""}
-              ${gkHienMockSt && gkHienMockSt.attempts > 0 ? `<span class="chip best">GK 40c: ${gkHienMockSt.bestScore}/${gkHienMockSt.bestTotal} (${gkHienMockSt.bestPct}%)</span>` : ""}
-            </div>
+              ${gkHienSt && gkHienSt.attempts > 0 ? `<span class="chip best">Full: ${gkHienSt.bestPct}%</span>` : ""}
+              ${gkHienMockSt && gkHienMockSt.attempts > 0 ? `<span class="chip best">40c: ${gkHienMockSt.bestPct}%</span>` : ""}
+            </div>` : ""}
           </div>
           <div class="featured-right">
-            ${gkHienResume ? `<button class="btn" data-fresh-topic="gk_c78910">↻ Làm lại</button>` : ""}
-            <button class="btn" data-start-topic="gk_c78910">${gkHienResume ? "▶ Tiếp tục ôn" : `▶ Ôn trọn bộ ${gkHienTopic.questions.length} câu`}</button>
-            <button class="btn btn-amber" id="btnStartGkHienMock">🎯 Thi thử GK 40c / 45p</button>
+            ${gkHienResume ? `<button class="btn btn-sm" data-fresh-topic="gk_c78910">↻</button>` : ""}
+            <button class="btn btn-sm" data-start-topic="gk_c78910">${gkHienResume ? "▶ Tiếp tục" : `Ôn ${gkHienTopic.questions.length} câu`}</button>
+            <button class="btn btn-sm btn-amber" id="btnStartGkHienMock">Thi 40c / 45p</button>
           </div>
         </section>
         ` : ""}
 
-        <section class="featured-card" style="--feat-accent:${examTopic.accent}">
+        <section class="featured-card" style="--feat-accent:#0f766e">
           <div class="featured-info">
-            <span class="pill pill-teal">${escapeHtml(examTopic.badge)}</span>
             <h3>${escapeHtml(examTopic.title)}</h3>
-            <p>${escapeHtml(examTopic.desc)}</p>
+            <p>50 câu / 75 phút · Khóa công thức như phòng thi</p>
+            ${(examResume || (examSt && examSt.attempts > 0)) ? `
             <div class="card-chips" style="margin-top:8px">
-              <span class="chip">${examSt?.attempts || 0} lượt</span>
-              <span class="chip">🔒 Tự khóa công thức</span>
               ${examResume ? `<span class="chip resume">Đang làm dở</span>` : ""}
-              ${examSt && examSt.attempts > 0 ? `<span class="chip best">${examSt.bestScore}/${examSt.bestTotal} (${examSt.bestPct}%)</span>` : ""}
-            </div>
+              ${examSt && examSt.attempts > 0 ? `<span class="chip best">✓ ${examSt.bestScore}/${examSt.bestTotal} (${examSt.bestPct}%)</span>` : ""}
+            </div>` : ""}
           </div>
           <div class="featured-right">
-            ${examResume ? `<button class="btn" data-fresh-topic="exam50">↻ Làm lại</button>` : ""}
-            <button class="btn btn-gradient" data-start-topic="exam50">${examResume ? "▶ Tiếp tục đề mẫu" : "▶ Vào thi thử 50 câu"}</button>
+            ${examResume ? `<button class="btn btn-sm" data-fresh-topic="exam50">↻</button>` : ""}
+            <button class="btn btn-sm btn-gradient" data-start-topic="exam50">${examResume ? "▶ Tiếp tục" : "Thi thử 50 câu"}</button>
           </div>
         </section>
       </div>
 
       <div class="section-head">
-        <h2 class="section-title">Phần A · Đo Lường Điện (Chương 1 – Chương 6)</h2>
-        <span class="pill pill-accent">${dlTopics.reduce((s, t) => s + t.questions.length, 0)} câu</span>
+        <h2 class="section-title">Phần A · Đo lường điện (C1–C6)</h2>
+        <span class="card-count">${dlTopics.reduce((s, t) => s + t.questions.length, 0)} câu</span>
       </div>
       <section class="topic-grid">
         ${dlTopics.map(renderTopicCard).join("")}
       </section>
 
       <div class="section-head">
-        <h2 class="section-title">Phần B · Cảm Biến Đo Lường (Chương 7 – Chương 12)</h2>
-        <span class="pill pill-teal">${cbTopics.reduce((s, t) => s + t.questions.length, 0)} câu</span>
+        <h2 class="section-title">Phần B · Cảm biến (C7–C12)</h2>
+        <span class="card-count">${cbTopics.reduce((s, t) => s + t.questions.length, 0)} câu</span>
       </div>
       <section class="topic-grid">
         ${cbTopics.map(renderTopicCard).join("")}
@@ -968,13 +950,17 @@
       const body = q.explain || `Đáp án đúng là <strong>${LABELS[item.optOrder.indexOf(eff)].toUpperCase()}</strong>.`;
       explainHtml = `
         <div class="explain">
-          <div class="explain-title">${isRight ? "✔ Chính xác!" : (typeof chosen === "number" ? "✘ Chưa đúng" : "○ Chưa chọn")} · Giải thích (Chương ${q.ch || "?"})</div>
+          <div class="explain-title">${isRight ? "✔ Chính xác" : (typeof chosen === "number" ? "✘ Chưa đúng" : "○ Chưa chọn")} · C${q.ch || "?"}</div>
           <div>${body}</div>
-          ${tip ? `<div class="tip-box">💡 Mẹo nhớ không tài liệu: ${safeMathHtml(tip)}</div>` : ""}
+          ${tip ? `<div class="tip-box"><strong>Mẹo nhớ:</strong> ${safeMathHtml(tip)}</div>` : ""}
           ${q.warnNote ? `<div class="warn-note">⚠ ${safeMathHtml(q.warnNote)}</div>` : ""}
         </div>
       `;
     }
+
+    const metaParts = [`C${q.ch || "?"}`];
+    if (q.part === "TT") metaParts.push("Tính toán");
+    if (hasErrata && store.prefs.showOrig) metaParts.push("Đề gốc");
 
     return `
       ${showClusterCompact && q.clusterId ? renderClusterBox(q, true) : ""}
@@ -982,20 +968,15 @@
         <div class="q-head">
           <div class="q-tags">
             <span class="q-num">Câu ${idx + 1}</span>
-            <span class="tag">C${q.ch || "?"}</span>
-            <span class="tag ${q.part === "TT" ? "tag-tt" : ""}">${partLabel}</span>
-            ${q.tag ? `<span class="tag tag-tt">${escapeHtml(q.tag)}</span>` : ""}
-            ${hasErrata ? (store.prefs.showOrig ? `<span class="tag tag-orig">Bản đề gốc</span>` : `<span class="tag tag-fixed">Đã hiệu đính</span>`) : ""}
+            <span class="q-meta-subtle">· ${metaParts.join(" · ")}</span>
           </div>
           <div class="q-head-actions">
-            ${(!revealed && hintText) ? `<button class="hint-btn ${hintOn ? "active" : ""}" data-hint="${item.id}" title="Xem gợi ý tư duy (không lộ đáp án)">💡 Gợi ý</button>` : ""}
-            <button class="flag-btn ${flagged ? "flagged" : ""}" data-flag="${item.id}">
-              ${flagged ? "⚑ Đã gắn cờ" : "⚐ Gắn cờ"}
-            </button>
+            ${(!revealed && hintText) ? `<button class="hint-btn ${hintOn ? "active" : ""}" data-hint="${item.id}" title="Gợi ý tư duy">💡 Gợi ý</button>` : ""}
+            <button class="flag-btn ${flagged ? "flagged" : ""}" data-flag="${item.id}" title="Gắn cờ xem lại">${flagged ? "⚑" : "⚐"}</button>
           </div>
         </div>
         <div class="q-stem">${q.text}</div>
-        ${(!revealed && hintOn && hintText) ? `<div class="hint-box">💡 <strong>Gợi ý tư duy:</strong> ${safeMathHtml(hintText)}</div>` : ""}
+        ${(!revealed && hintOn && hintText) ? `<div class="hint-box">💡 <strong>Gợi ý:</strong> ${safeMathHtml(hintText)}</div>` : ""}
         ${svgHtml}
         ${stemImgsHtml}
         <div class="opt-list" style="margin-top:12px">${optsHtml}</div>
@@ -1270,11 +1251,15 @@
         </div>
       </div>
       <div class="pop-sec">
-        <div class="pop-lbl">Cỡ chữ hiển thị</div>
-        <div class="pop-seg-3 seg">
+        <div class="pop-lbl">Cỡ chữ &amp; Giao diện</div>
+        <div class="pop-seg-3 seg" style="margin-bottom:6px">
           <button data-fs="sm" class="${p.fontScale === "sm" ? "active" : ""}">A−</button>
           <button data-fs="md" class="${(p.fontScale || "md") === "md" ? "active" : ""}">A</button>
           <button data-fs="lg" class="${p.fontScale === "lg" ? "active" : ""}">A+</button>
+        </div>
+        <div class="pop-seg seg">
+          <button data-th="light" class="${store.theme !== "dark" ? "active" : ""}">☀️ Sáng</button>
+          <button data-th="dark" class="${store.theme === "dark" ? "active" : ""}">🌙 Tối</button>
         </div>
       </div>
       <div class="pop-sec">
@@ -1299,6 +1284,9 @@
     });
     $popover.querySelectorAll("[data-fs]").forEach(btn => {
       btn.onclick = () => { store.prefs.fontScale = btn.dataset.fs; saveStore(); applyFontScale(); renderPopover(); };
+    });
+    $popover.querySelectorAll("[data-th]").forEach(btn => {
+      btn.onclick = () => { if (store.theme !== btn.dataset.th) { toggleTheme(); renderPopover(); } };
     });
     document.getElementById("popShuffleQ").onchange = (e) => {
       store.prefs.shuffleQ = e.target.checked; saveStore();
