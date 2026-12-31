@@ -191,11 +191,11 @@ window.EXAM_SETS = [
         "opts": [
           {
             "k": "a",
-            "html": "<span class=\"math\">k<sub>e</sub> = <span class=\"frac\"><span>w<sub>1k</sub><sub>r1</sub></span><span>w<sub>2k</sub><sub>r2</sub></span></span></span>"
+            "html": "<span class=\"math\">k<sub>e</sub> = <span class=\"frac\"><span>w<sub>1</sub>k<sub>r1</sub></span><span>w<sub>2</sub>k<sub>r2</sub></span></span></span>"
           },
           {
             "k": "b",
-            "html": "<span class=\"math\">k<sub>e</sub> = <span class=\"frac\"><span>w<sub>1k</sub><sub>dq1</sub></span><span>w<sub>2k</sub><sub>dq2</sub></span></span>.</span>"
+            "html": "<span class=\"math\">k<sub>e</sub> = <span class=\"frac\"><span>w<sub>1</sub>k<sub>dq1</sub></span><span>w<sub>2</sub>k<sub>dq2</sub></span></span>.</span>"
           },
           {
             "k": "c",
@@ -1183,7 +1183,7 @@ window.EXAM_SETS = [
           },
           {
             "k": "d",
-            "html": "<span class=\"math\">n = <span class=\"frac\"><span>C<sub>e</sub>Φ</span><span>U − I<sub>ưR</sub><sub>ư</sub></span></span></span>"
+            "html": "<span class=\"math\">n = <span class=\"frac\"><span>C<sub>e</sub>Φ</span><span>U − I<sub>ư</sub>R<sub>ư</sub></span></span></span>"
           }
         ],
         "ans": "a",
@@ -1830,7 +1830,7 @@ window.EXAM_SETS = [
           }
         ],
         "ans": "b",
-        "exp": "Thành phần điện kháng của điện áp ngắn mạch phần trăm có 3 cách tính tương đương: <strong>U<sub>nx</sub>% = (I<sub>1đmX</sub><sub>n</sub>/U<sub>1đm</sub>)·100% = U<sub>n</sub>%·sinφ<sub>n</sub> = √(U<sub>n</sub>%² − U<sub>nr</sub>%²)</strong> → Cả 3 đều đúng."
+        "exp": "Thành phần điện kháng của điện áp ngắn mạch phần trăm có 3 cách tính tương đương: <strong>U<sub>nx</sub>% = (I<sub>1đm</sub>X<sub>n</sub>/U<sub>1đm</sub>)·100% = U<sub>n</sub>%·sinφ<sub>n</sub> = √(U<sub>n</sub>%² − U<sub>nr</sub>%²)</strong> → Cả 3 đều đúng."
       },
       {
         "id": 2,
@@ -2212,7 +2212,7 @@ window.EXAM_SETS = [
           }
         ],
         "ans": "d",
-        "exp": "Thành phần điện trở của điện áp ngắn mạch phần trăm có các dạng biểu diễn tương đương đều đúng: <strong>U<sub>nr</sub>% = (I<sub>1đmR</sub><sub>n</sub> / U<sub>1đm</sub>)·100% = (P<sub>n</sub> / S<sub>đm</sub>)·100% = U<sub>n</sub>%·cosφ<sub>n</sub></strong>."
+        "exp": "Thành phần điện trở của điện áp ngắn mạch phần trăm có các dạng biểu diễn tương đương đều đúng: <strong>U<sub>nr</sub>% = (I<sub>1đm</sub>R<sub>n</sub> / U<sub>1đm</sub>)·100% = (P<sub>n</sub> / S<sub>đm</sub>)·100% = U<sub>n</sub>%·cosφ<sub>n</sub></strong>."
       },
       {
         "id": 17,
@@ -2292,7 +2292,7 @@ window.EXAM_SETS = [
           }
         ],
         "ans": "c",
-        "exp": "Hiệu suất của máy biến áp có hai dạng biểu thức tương đương đều đúng: dạng định nghĩa <strong>η% = (P<sub>2</sub> / P<sub>1</sub>)·100%</strong> và dạng khai triển theo hệ số tải β: <strong>η% = [1 − (P<sub>0</sub> + β²P<sub>n</sub>)/(βS<sub>đmcos</sub>φ<sub>2</sub> + P<sub>0</sub> + β²P<sub>n</sub>)]·100%</strong>."
+        "exp": "Hiệu suất của máy biến áp có hai dạng biểu thức tương đương đều đúng: dạng định nghĩa <strong>η% = (P<sub>2</sub> / P<sub>1</sub>)·100%</strong> và dạng khai triển theo hệ số tải β: <strong>η% = [1 − (P<sub>0</sub> + β²P<sub>n</sub>)/(βS<sub>đm</sub>cosφ<sub>2</sub> + P<sub>0</sub> + β²P<sub>n</sub>)]·100%</strong>."
       },
       {
         "id": 20,
@@ -2605,7 +2605,7 @@ window.EXAM_SETS = [
             "ans": false
           }
         ],
-        "exp": "Khi không tải, dòng I<sub>0</sub> rất nhỏ nên tổn hao đồng sơ cấp R<sub>1I</sub><sub>0</sub>² không đáng kể, còn thứ cấp I<sub>2</sub> = 0 ⇒ <strong>P<sub>0</sub> ≈ Δp<sub>Fe</sub> (tổn hao sắt từ trong lõi thép)</strong> → Chỉ ý <strong>a) Đúng</strong>."
+        "exp": "Khi không tải, dòng I<sub>0</sub> rất nhỏ nên tổn hao đồng sơ cấp R<sub>1</sub>I<sub>0</sub>² không đáng kể, còn thứ cấp I<sub>2</sub> = 0 ⇒ <strong>P<sub>0</sub> ≈ Δp<sub>Fe</sub> (tổn hao sắt từ trong lõi thép)</strong> → Chỉ ý <strong>a) Đúng</strong>."
       }
     ]
   },

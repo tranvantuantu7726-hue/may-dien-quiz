@@ -153,9 +153,10 @@
   }
   function safeMathHtml(s) {
     return escapeHtml(s)
-      .replace(/&lt;(\/?(?:sub|sup|b|strong|em))&gt;/gi, "<$1>")
+      .replace(/&lt;(\/?(?:sub|sup|b|strong|em|i))&gt;/gi, "<$1>")
       .replace(/&lt;br\s*\/?&gt;/gi, "<br>")
-      .replace(/&lt;span class="dot"&gt;/gi, '<span class="dot">')
+      .replace(/&lt;span class="(dot|frac)"&gt;/gi, '<span class="$1">')
+      .replace(/&lt;span&gt;/gi, "<span>")
       .replace(/&lt;\/span&gt;/gi, "</span>");
   }
   function shuffleArr(arr) {

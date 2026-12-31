@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" id="metaThemeColor" content="#1e3a8a" />
+  <meta name="theme-color" id="metaThemeColor" content="#ffffff" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Ôn Thi UTE" />
   <meta name="mobile-web-app-capable" content="yes" />
   <title>Kho Trắc Nghiệm HCMUTE — Máy Điện · Đo Lường CB · Mạch Điện Tử 1</title>
@@ -19,6 +19,7 @@
   <style>
     :root {
       --bg: #f1f5f9;
+      --topbar-bg: #ffffff;
       --bar-bg: rgba(255, 255, 255, 0.93);
       --bar-border: rgba(203, 213, 225, 0.9);
       --bar-shadow: 0 10px 30px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.06);
@@ -32,6 +33,7 @@
     }
     [data-theme="dark"] {
       --bg: #0b1120;
+      --topbar-bg: #111827;
       --bar-bg: rgba(17, 24, 39, 0.93);
       --bar-border: rgba(51, 65, 85, 0.85);
       --bar-shadow: 0 12px 34px rgba(0, 0, 0, 0.55);
@@ -51,16 +53,18 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: var(--bg);
+      background: var(--topbar-bg);
       font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
       color: var(--text);
     }
 
     .stage {
       position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
+      top: env(safe-area-inset-top, 0px);
+      left: env(safe-area-inset-left, 0px);
+      right: env(safe-area-inset-right, 0px);
+      bottom: 0;
+      background: var(--bg);
     }
     .subject-frame {
       position: absolute;
@@ -214,19 +218,19 @@
       id="frame-may-dien"
       class="subject-frame"
       title="Kho Trắc Nghiệm Máy Điện HCMUTE"
-      data-src="may-dien/index.html?v=20261230e"
+      data-src="may-dien/index.html?v=20261230f"
     ></iframe>
     <iframe
       id="frame-dlcb"
       class="subject-frame"
       title="Kho Trắc Nghiệm Đo Lường & Cảm Biến HCMUTE"
-      data-src="dlcb/index.html?v=20261230e"
+      data-src="dlcb/index.html?v=20261230f"
     ></iframe>
     <iframe
       id="frame-mdt1"
       class="subject-frame"
       title="Kho Trắc Nghiệm Mạch Điện Tử 1 HCMUTE"
-      data-src="mdt1/index.html?v=20261230e"
+      data-src="mdt1/index.html?v=20261230f"
     ></iframe>
   </div>
 
@@ -314,7 +318,7 @@
         currentTheme = theme;
         document.documentElement.setAttribute("data-theme", theme);
         const mtc = document.getElementById("metaThemeColor");
-        if (mtc) mtc.setAttribute("content", theme === "dark" ? "#0b1120" : "#1e3a8a");
+        if (mtc) mtc.setAttribute("content", theme === "dark" ? "#111827" : "#ffffff");
         if (broadcast) {
           Object.values(SUBJECTS).forEach(s => {
             if (s.frame.src && s.frame.contentWindow) {

@@ -51,7 +51,7 @@ window.STUDY_TOPICS = [
     "drawerTab": "formulas",
     "drawerSection": "mdmc",
     "essence": "Máy điện biến đổi năng lượng theo nguyên lý cảm ứng điện từ (gồm máy tĩnh là MBA và máy quay là MĐMC/KĐB/ĐB). Cấp cách điện xếp theo nhiệt độ tăng dần quyết định độ bền máy; Stator MĐMC là phần cảm tạo từ trường chính.",
-    "formulaHtml": "Cấp cách điện tăng dần: <b>Y (90°) → A (105°) → E (120°) → B (130°) → F (155°) → H (180°) → C (>180°)</b>",
+    "formulaHtml": "Cấp cách điện tăng dần: <b>Y</b> (90°C) → <b>A</b> (105°C) → <b>E</b> (120°C) → <b>B</b> (130°C) → <b>F</b> (155°C) → <b>H</b> (180°C) → <b>C</b> (&gt;180°C)",
     "mnemonic": "Mẹo nhớ thứ tự 7 cấp cách điện: <b>\"Yêu Anh Em Biết Phải Hỏi Cưới\"</b> (Y – A – E – B – F – H – C). Stator MĐMC = Vỏ/Gông từ + Cực từ chính + Cực từ phụ + Chổi than + Nắp máy."
   },
   {
@@ -62,7 +62,7 @@ window.STUDY_TOPICS = [
     "drawerTab": "formulas",
     "drawerSection": "mdmc",
     "essence": "Dây quấn phần ứng MĐMC chia làm 2 họ: <b>Xếp</b> (mắc song song nhiều nhánh → dòng lớn, áp thấp) và <b>Sóng</b> (mắc nối tiếp nhiều phần tử → áp cao, dòng nhỏ). Dùng bàn tay phải cho Máy phát (sinh E), bàn tay trái cho lực/mô-men.",
-    "formulaHtml": "Xếp đơn: <b>a = p</b> · Xếp phức tạp: <b>a = m·p</b> · Sóng đơn: <b>a = 1</b> · Sóng phức tạp: <b>a = m</b> · Bước quấn: <b>y₁ = Z/(2p) ± ε</b>",
+    "formulaHtml": "Xếp đơn: <b><i>a</i> = <i>p</i></b> · Xếp phức tạp: <b><i>a</i> = <i>m</i>·<i>p</i></b> · Sóng đơn: <b><i>a</i> = 1</b> · Sóng phức tạp: <b><i>a</i> = <i>m</i></b><br>Bước quấn: <b><i>y</i><sub>1</sub> = <span class=\"frac\"><span><i>Z</i></span><span>2<i>p</i></span></span> ± <i>ε</i></b>",
     "mnemonic": "<b>Phải Phát (E<sub>ư</sub>) – Trái Lực (F, M<sub>đt</sub>) – Nút chai / Nắm tay phải (Φ)</b>. Sóng luôn không có p (a = 1 hoặc m); Xếp luôn nhân thêm p (a = p hoặc m·p)!"
   },
   {
@@ -73,7 +73,7 @@ window.STUDY_TOPICS = [
     "drawerTab": "formulas",
     "drawerSection": "mdmc",
     "essence": "Sức điện động tỉ lệ với tốc độ quay n và từ thông Φ; còn mô-men điện từ tỉ lệ với dòng phần ứng I<sub>ư</sub> và từ thông Φ. Hằng số C<sub>M</sub> lớn gấp 30/π ≈ 9,55 lần C<sub>E</sub> để đảm bảo bảo toàn công suất P<sub>đt</sub> = E<sub>ư</sub>·I<sub>ư</sub> = M<sub>đt</sub>·ω.",
-    "formulaHtml": "E<sub>ư</sub> = C<sub>E</sub>Φn (C<sub>E</sub> = pN / 60a) · M<sub>đt</sub> = C<sub>M</sub>ΦI<sub>ư</sub> = 9,55·P<sub>đt</sub>/n (C<sub>M</sub> = <b>pN / 2πa</b>) · Φ = B<sub>δtb</sub>·τ·l<sub>δ</sub>",
+    "formulaHtml": "<i>E</i><sub>ư</sub> = <i>C</i><sub>E</sub><i>Φn</i> &nbsp;(<i>C</i><sub>E</sub> = <span class=\"frac\"><span><i>pN</i></span><span>60<i>a</i></span></span>) &nbsp;·&nbsp; <i>M</i><sub>đt</sub> = <i>C</i><sub>M</sub><i>ΦI</i><sub>ư</sub> = 9,55·<span class=\"frac\"><span><i>P</i><sub>đt</sub></span><span><i>n</i></span></span> &nbsp;(<b><i>C</i><sub>M</sub> = <span class=\"frac\"><span><i>pN</i></span><span>2π<i>a</i></span></span></b>) &nbsp;·&nbsp; <i>Φ</i> = <i>B</i><sub>δtb</sub>·<i>τ</i>·<i>l</i><sub>δ</sub>",
     "mnemonic": "<b>Cảnh báo bẫy SCB Tr.4:</b> Sách gốc in nhầm C<sub>M</sub> = pN/60a; công thức đúng bắt buộc phải là <b>C<sub>M</sub> = pN/(2πa)</b> (mẫu 2πa, còn C<sub>E</sub> mẫu 60a)!"
   },
   {
@@ -84,7 +84,7 @@ window.STUDY_TOPICS = [
     "drawerTab": "forms",
     "drawerSection": "form_mdmc",
     "essence": "Đây là xương sống của bài tập MĐMC: <b>Máy phát</b> sinh ra E<sub>ư</sub> lớn hơn U đầu cực (E<sub>ư</sub> > U) và dòng phần ứng phải cấp cho cả tải lẫn kích từ (I<sub>ư</sub> = I + I<sub>t</sub>). <b>Động cơ</b> nhận U lưới lớn hơn E<sub>ư</sub> (U > E<sub>ư</sub>) và dòng lưới tách ra phần ứng + kích từ (I<sub>ư</sub> = I − I<sub>t</sub>).",
-    "formulaHtml": "<b>MF:</b> E<sub>ư</sub> = U + I<sub>ư</sub>R<sub>ư</sub> + 2ΔU<sub>tx</sub>; I<sub>ư</sub> = I<sub>đm</sub> + I<sub>t</sub> (//) &nbsp;|&nbsp; <b>ĐC:</b> E<sub>ư</sub> = U − I<sub>ư</sub>R<sub>ư</sub> − 2ΔU<sub>tx</sub>; I<sub>ư</sub> = I<sub>đm</sub> − I<sub>t</sub> (//) &nbsp;|&nbsp; Độc lập & Nối tiếp: I<sub>ư</sub> = I<sub>đm</sub>",
+    "formulaHtml": "<b>MF:</b> <i>E</i><sub>ư</sub> = <i>U</i> + <i>I</i><sub>ư</sub><i>R</i><sub>ư</sub> + 2Δ<i>U</i><sub>tx</sub>; &nbsp;<i>I</i><sub>ư</sub> = <i>I</i><sub>đm</sub> + <i>I</i><sub>t</sub> (//)<br><b>ĐC:</b> <i>E</i><sub>ư</sub> = <i>U</i> − <i>I</i><sub>ư</sub><i>R</i><sub>ư</sub> − 2Δ<i>U</i><sub>tx</sub>; &nbsp;<i>I</i><sub>ư</sub> = <i>I</i><sub>đm</sub> − <i>I</i><sub>t</sub> (//) &nbsp;|&nbsp; Độc lập &amp; Nối tiếp: <i>I</i><sub>ư</sub> = <i>I</i><sub>đm</sub>",
     "mnemonic": "Quy tắc dấu bất biến: <b>Phát (+) vì E > U</b> (máy phải tạo dư để bù sụt áp), <b>Động (−) vì U > E</b> (lưới phải thắng sức phản điện động)."
   },
   {
@@ -95,7 +95,7 @@ window.STUDY_TOPICS = [
     "drawerTab": "formulas",
     "drawerSection": "mdmc",
     "essence": "<b>P<sub>đm</sub> luôn là công suất ĐẦU RA có ích (P₂)</b>: với Máy phát là công suất điện ở đầu cực (P<sub>đm</sub> = U<sub>đm</sub>·I<sub>đm</sub>); với Động cơ là công suất cơ trên đầu trục (P<sub>đm</sub> = η·U<sub>đm</sub>·I<sub>đm</sub>). Công suất điện từ P<sub>đt</sub> = E<sub>ư</sub>·I<sub>ư</sub> là cầu nối giữa phần điện và phần cơ.",
-    "formulaHtml": "<b>MF:</b> I<sub>đm</sub> = P<sub>đm</sub>/U<sub>đm</sub>; P<sub>đt</sub> = P<sub>2</sub> + ΔP<sub>Cu.ư</sub> &nbsp;|&nbsp; <b>ĐC:</b> I<sub>đm</sub> = P<sub>đm</sub>/(ηU<sub>đm</sub>); P<sub>đt</sub> = P<sub>1</sub> − ΔP<sub>Cu.ư</sub> − ΔP<sub>Cu.t</sub> = P<sub>2</sub> + ΔP<sub>Fe</sub> + ΔP<sub>cơ</sub> + ΔP<sub>f</sub>",
+    "formulaHtml": "<b>MF:</b> <i>I</i><sub>đm</sub> = <span class=\"frac\"><span><i>P</i><sub>đm</sub></span><span><i>U</i><sub>đm</sub></span></span>; &nbsp;<i>P</i><sub>đt</sub> = <i>P</i><sub>2</sub> + Δ<i>P</i><sub>Cu.ư</sub><br><b>ĐC:</b> <i>I</i><sub>đm</sub> = <span class=\"frac\"><span><i>P</i><sub>đm</sub></span><span><i>η</i>·<i>U</i><sub>đm</sub></span></span>; &nbsp;<i>P</i><sub>đt</sub> = <i>P</i><sub>1</sub> − Δ<i>P</i><sub>Cu.ư</sub> − Δ<i>P</i><sub>Cu.t</sub> = <i>P</i><sub>2</sub> + Δ<i>P</i><sub>Fe</sub> + Δ<i>P</i><sub>cơ</sub> + Δ<i>P</i><sub>f</sub>",
     "mnemonic": "Nhìn công thức I<sub>đm</sub> có <b>η ở mẫu</b> ⇒ chắc chắn là <b>Động cơ</b>; không có η ⇒ là <b>Máy phát</b>. Hiệu suất luôn η = P₂/P₁ = 1 − ΣΔP/P₁."
   },
   {
@@ -106,7 +106,7 @@ window.STUDY_TOPICS = [
     "drawerTab": "formulas",
     "drawerSection": "mdmc",
     "essence": "Dòng phần ứng sinh ra s.t.đ phản ứng phần ứng F<sub>ư</sub> làm méo (ngang trục F<sub>ưq</sub>) và khi dịch chổi than góc β sẽ khử/trợ từ (dọc trục F<sub>ưd</sub>). Các đường đặc tính giữ cố định các biến phụ để khảo sát quan hệ 2 đại lượng chính.",
-    "formulaHtml": "A = I<sub>ưN</sub> / (2a·πD<sub>ư</sub>) · F<sub>ưmax</sub> = A·τ/2 · Dịch chổi than β: <b>F<sub>ưd</sub> = (2β/τ)·F<sub>ưmax</sub></b>, <b>F<sub>ưq</sub> = (1 − 2β/τ)·F<sub>ưmax</sub></b> · Đặc tính cơ: n = U/(C<sub>E</sub>Φ) − R<sub>ư</sub>/(C<sub>EC</sub><sub>M</sub>Φ²)·M",
+    "formulaHtml": "<i>A</i> = <span class=\"frac\"><span><i>I</i><sub>ư</sub><i>N</i></span><span>2<i>a</i>·π<i>D</i><sub>ư</sub></span></span> &nbsp;·&nbsp; <i>F</i><sub>ưmax</sub> = <span class=\"frac\"><span><i>Aτ</i></span><span>2</span></span> &nbsp;·&nbsp; <b><i>F</i><sub>ưd</sub> = <span class=\"frac\"><span>2<i>β</i></span><span><i>τ</i></span></span>·<i>F</i><sub>ưmax</sub></b>, &nbsp;<b><i>F</i><sub>ưq</sub> = (1 − <span class=\"frac\"><span>2<i>β</i></span><span><i>τ</i></span></span>)·<i>F</i><sub>ưmax</sub></b><br>Đặc tính cơ: <i>n</i> = <span class=\"frac\"><span><i>U</i></span><span><i>C</i><sub>E</sub><i>Φ</i></span></span> − <span class=\"frac\"><span><i>R</i><sub>ư</sub></span><span><i>C</i><sub>E</sub><i>C</i><sub>M</sub><i>Φ</i><sup>2</sup></span></span>·<i>M</i>",
     "mnemonic": "Nhớ nhanh 4 đặc tính MF: <b>Không tải</b> E₀(I<sub>t</sub>) khi I=0; <b>Ngoài</b> U(I) khi I<sub>t</sub>=const; <b>Tải</b> U(I<sub>t</sub>) khi I=const; <b>Điều chỉnh</b> I<sub>t</sub>(I) khi U=const. ĐC: Tốc độ n(I<sub>ư</sub>), Cơ n(M)."
   },
   {
@@ -117,7 +117,7 @@ window.STUDY_TOPICS = [
     "drawerTab": "formulas",
     "drawerSection": "mdmc",
     "essence": "Máy phát tự kích cần đủ từ dư + chiều kích từ trợ từ + R<sub>t</sub> < R<sub>th</sub>. Khi mở máy ĐC, lúc n = 0 nên E<sub>ư</sub> = 0 khiến I<sub>mm</sub> = U/R<sub>ư</sub> rất lớn → phải thêm R<sub>f</sub> hoặc giảm áp U. Điều chỉnh tốc độ suy thẳng từ phương trình n = (U − I<sub>ư</sub>·R<sub>ư</sub>)/(C<sub>E</sub>·Φ).",
-    "formulaHtml": "n = (U − I<sub>ư</sub>(R<sub>ư</sub> + R<sub>f</sub>)) / (C<sub>E</sub>Φ) ⇒ <b>3 cách chỉnh tốc độ:</b> (1) Thay đổi U, (2) Thay đổi Φ (qua R<sub>kt</sub>), (3) Thêm R<sub>f</sub> nối tiếp phần ứng.",
+    "formulaHtml": "<i>n</i> = <span class=\"frac\"><span><i>U</i> − <i>I</i><sub>ư</sub>(<i>R</i><sub>ư</sub> + <i>R</i><sub>f</sub>)</span><span><i>C</i><sub>E</sub><i>Φ</i></span></span> &nbsp;⇒&nbsp; <b>3 cách chỉnh tốc độ:</b> (1) Đổi <i>U</i>, (2) Đổi <i>Φ</i> (qua <i>R</i><sub>kt</sub>), (3) Thêm <i>R</i><sub>f</sub> nối tiếp phần ứng.",
     "mnemonic": "<b>Ghép // MF 1 chiều:</b> chỉ cần <b>cùng điện áp U</b> và <b>đúng cực tính (+ với +, − với −)</b> (không cần tần số/pha như xoay chiều!)."
   },
   {
@@ -128,7 +128,7 @@ window.STUDY_TOPICS = [
     "drawerTab": "forms",
     "drawerSection": "form_mdmc",
     "essence": "Chỉ cần áp dụng đúng 2 bước của Form 1: xác định dòng phần ứng I<sub>ư</sub> theo kiểu kích từ (song song thì trừ I<sub>t</sub>, nối tiếp thì bằng I<sub>đm</sub>), sau đó trừ sụt áp khỏi U<sub>đm</sub> vì đây là Động cơ (E<sub>ư</sub> < U<sub>đm</sub>).",
-    "formulaHtml": "Song song: I<sub>ư</sub> = I<sub>đm</sub> − I<sub>t</sub> → E<sub>ư</sub> = U<sub>đm</sub> − I<sub>ư</sub>R<sub>ư</sub> &nbsp;|&nbsp; Nối tiếp: I<sub>ư</sub> = I<sub>đm</sub> → E<sub>ư</sub> = U<sub>đm</sub> − I<sub>đm</sub>(R<sub>ư</sub> + R<sub>nt</sub>)",
+    "formulaHtml": "<b>Song song:</b> <i>I</i><sub>ư</sub> = <i>I</i><sub>đm</sub> − <i>I</i><sub>t</sub> → <i>E</i><sub>ư</sub> = <i>U</i><sub>đm</sub> − <i>I</i><sub>ư</sub><i>R</i><sub>ư</sub><br><b>Nối tiếp:</b> <i>I</i><sub>ư</sub> = <i>I</i><sub>đm</sub> → <i>E</i><sub>ư</sub> = <i>U</i><sub>đm</sub> − <i>I</i><sub>đm</sub>(<i>R</i><sub>ư</sub> + <i>R</i><sub>nt</sub>)",
     "mnemonic": "Động cơ luôn có <b>E<sub>ư</sub> &lt; U<sub>đm</sub></b>! Nếu bấm ra số lớn hơn 220V là bạn đã lộn dấu cộng của Máy phát."
   },
   {
@@ -139,7 +139,7 @@ window.STUDY_TOPICS = [
     "drawerTab": "formulas",
     "drawerSection": "mba",
     "essence": "Tỉ số biến đổi k là tỉ số pha (E₁/E₂ = W₁/W₂ ≈ U<sub>1p</sub>/U<sub>2p</sub>). Sơ cấp nhận năng lượng từ lưới (phương trình mang dấu <b>−E₁</b>), thứ cấp cấp năng lượng ra tải (U₂ = E₂ − sụt áp). Khi tính dòng dây I<sub>đm</sub>, nhớ chia thêm √3 cho MBA 3 pha.",
-    "formulaHtml": "1 pha: I<sub>đm</sub> = S<sub>đm</sub>/U<sub>đm</sub> · 3 pha: I<sub>đm</sub> = S<sub>đm</sub>/(√3·U<sub>đm</sub>) · Sơ cấp: <b><span class=\"dot\">U</span>₁ = −<span class=\"dot\">E</span>₁ + <span class=\"dot\">I</span>₁(r₁ + jx₁)</b> · Thứ cấp: <b><span class=\"dot\">U</span>₂ = <span class=\"dot\">E</span>₂ − <span class=\"dot\">I</span>₂(r₂ + jx₂)</b>",
+    "formulaHtml": "1 pha: <i>I</i><sub>đm</sub> = <span class=\"frac\"><span><i>S</i><sub>đm</sub></span><span><i>U</i><sub>đm</sub></span></span> &nbsp;·&nbsp; 3 pha: <i>I</i><sub>đm</sub> = <span class=\"frac\"><span><i>S</i><sub>đm</sub></span><span>√3·<i>U</i><sub>đm</sub></span></span><br>Sơ cấp: <b><span class=\"dot\"><i>U</i></span><sub>1</sub> = −<span class=\"dot\"><i>E</i></span><sub>1</sub> + <span class=\"dot\"><i>I</i></span><sub>1</sub>(<i>r</i><sub>1</sub> + j<i>x</i><sub>1</sub>)</b> &nbsp;·&nbsp; Thứ cấp: <b><span class=\"dot\"><i>U</i></span><sub>2</sub> = <span class=\"dot\"><i>E</i></span><sub>2</sub> − <span class=\"dot\"><i>I</i></span><sub>2</sub>(<i>r</i><sub>2</sub> + j<i>x</i><sub>2</sub>)</b>",
     "mnemonic": "Bẫy kinh điển: Sơ cấp có <b>dấu trừ trước <span class=\"dot\">E</span>₁</b> (<span class=\"dot\">U</span>₁ = −<span class=\"dot\">E</span>₁ + <span class=\"dot\">I</span>₁Z₁) vì U₁ cân bằng với sức phản điện động −E₁."
   },
   {
@@ -150,7 +150,7 @@ window.STUDY_TOPICS = [
     "drawerTab": "forms",
     "drawerSection": "form_tonoiday",
     "essence": "Tổ nối dây cho biết kiểu đấu sơ/thứ cấp và góc lệch pha giữa E<sub>AB</sub> (kim phút 12h) với E<sub>ab</sub> (kim giờ). Tổ nối dây phụ thuộc: chiều quấn dây, cách ký hiệu cực tính đầu dây và kiểu đấu Y/Δ. Lưu ý MBA 3 pha thường dùng tổ 12 và 11; 1 pha chỉ có I/I-12 hoặc I/I-6.",
-    "formulaHtml": "Cùng kiểu (Y/Y, Δ/Δ) → <b>Giờ CHẴN</b> (12, 2, 4, 6, 8, 10) &nbsp;|&nbsp; Khác kiểu (Y/Δ, Δ/Y) → <b>Giờ LẺ</b> (11, 1, 3, 5, 7, 9)",
+    "formulaHtml": "Cùng kiểu (Y/Y, Δ/Δ) → <b>Giờ CHẴN</b> (12, 2, 4, 6, 8, 10)<br>Khác kiểu (Y/Δ, Δ/Y) → <b>Giờ LẺ</b> (11, 1, 3, 5, 7, 9)",
     "mnemonic": "<b>\"Sao thì I bằng, Tam giác thì U bằng\"</b>. Chữ <b>0</b> trong Δ/Y<sub>0</sub>-11 là có dây trung tính đưa ra ngoài; số <b>11</b> = E<sub>ab</sub> chậm 330° (sớm 30°) so với E<sub>AB</sub>."
   },
   {
@@ -161,7 +161,7 @@ window.STUDY_TOPICS = [
     "drawerTab": "formulas",
     "drawerSection": "mba",
     "essence": "<b>Không tải</b> (U₁ = U<sub>đm</sub>, hở thứ cấp): dòng I₀ rất nhỏ → tổn hao đồng không đáng kể ⇒ <b>P₀ ≈ ΔP<sub>Fe</sub></b> (tổn hao sắt từ). <b>Ngắn mạch</b> (nối tắt thứ cấp, giảm U<sub>n</sub> nhỏ để I₁ = I<sub>1đm</sub>): từ thông nhỏ → ΔP<sub>Fe</sub> ≈ 0 ⇒ <b>P<sub>n</sub> ≈ ΔP<sub>Cu.đm</sub></b>.",
-    "formulaHtml": "u<sub>n</sub>% = √(u<sub>nr</sub>%² + u<sub>nx</sub>%²) · u<sub>nr</sub>% = (I<sub>1pr</sub><sub>n</sub>/U<sub>1p</sub>)·100% = <b>(P<sub>n</sub>/S<sub>đm</sub>)·100%</b> · u<sub>nx</sub>% = (I<sub>1px</sub><sub>n</sub>/U<sub>1p</sub>)·100%",
+    "formulaHtml": "<i>u</i><sub>n</sub>% = √(<i>u</i><sub>nr</sub>%<sup>2</sup> + <i>u</i><sub>nx</sub>%<sup>2</sup>) &nbsp;·&nbsp; <i>u</i><sub>nr</sub>% = <span class=\"frac\"><span><i>I</i><sub>1p</sub><i>r</i><sub>n</sub></span><span><i>U</i><sub>1p</sub></span></span>×100% = <b><span class=\"frac\"><span><i>P</i><sub>n</sub></span><span><i>S</i><sub>đm</sub></span></span>×100%</b> &nbsp;·&nbsp; <i>u</i><sub>nx</sub>% = <span class=\"frac\"><span><i>I</i><sub>1p</sub><i>x</i><sub>n</sub></span><span><i>U</i><sub>1p</sub></span></span>×100%",
     "mnemonic": "Ghép nhanh cặp đôi: <b>P₀ ↔ Tổn hao sắt ΔP<sub>Fe</sub></b> (không phụ thuộc tải); <b>P<sub>n</sub> ↔ Tổn hao đồng ΔP<sub>Cu.đm</sub></b> (tỉ lệ β²). Giảm U<sub>n</sub> lúc ngắn mạch để bảo vệ không cháy dây quấn."
   },
   {
@@ -172,7 +172,7 @@ window.STUDY_TOPICS = [
     "drawerTab": "formulas",
     "drawerSection": "mba",
     "essence": "ΔU% đo mức sụt áp thứ cấp khi mang tải: tải cảm (R–L) làm sụt áp (U₂ < E₂, ΔU% > 0), còn tải dung (R–C) có thể làm nâng áp (U₂ > E₂, ΔU% < 0). Hiệu suất đạt cực đại khi tổn hao không đổi bằng tổn hao biến đổi (P₀ = β²·P<sub>n</sub>).",
-    "formulaHtml": "ΔU% = β(u<sub>nr</sub>%·cosφ₂ ± u<sub>nx</sub>%·sinφ₂) · η% = [1 − (P₀ + β²P<sub>n</sub>)/(βS<sub>đmcos</sub>φ₂ + P₀ + β²P<sub>n</sub>)]·100% · <b>β<sub>ηmax</sub> = √(P₀/P<sub>n</sub>)</b>",
+    "formulaHtml": "Δ<i>U</i>% = <i>β</i>(<i>u</i><sub>nr</sub>%·cos<i>φ</i><sub>2</sub> ± <i>u</i><sub>nx</sub>%·sin<i>φ</i><sub>2</sub>) &nbsp;·&nbsp; <b><i>β</i><sub>ηmax</sub> = √<span class=\"frac\"><span><i>P</i><sub>0</sub></span><span><i>P</i><sub>n</sub></span></span></b><br><i>η</i>% = (1 − <span class=\"frac\"><span><i>P</i><sub>0</sub> + <i>β</i><sup>2</sup><i>P</i><sub>n</sub></span><span><i>βS</i><sub>đm</sub>cos<i>φ</i><sub>2</sub> + <i>P</i><sub>0</sub> + <i>β</i><sup>2</sup><i>P</i><sub>n</sub></span></span>)×100%",
     "mnemonic": "Nhớ dấu trong ΔU%: <b>Tải CẢM dấu (+)</b> (sụt áp: U₂ &lt; E₂); <b>Tải DUNG dấu (−)</b> (có thể U₂ &gt; E₂). Luôn kiểm tra P₁ = P₂ + P₀ + β²P<sub>n</sub>."
   },
   {
@@ -183,7 +183,7 @@ window.STUDY_TOPICS = [
     "drawerTab": "forms",
     "drawerSection": "form_mba",
     "essence": "Để ghép song song không sinh dòng cân bằng phá hủy, các MBA cần: (1) Cùng tổ nối dây (<b>TUYỆT ĐỐI</b> bắt buộc!), (2) Cùng tỉ số k (U₁/U₂), (3) Cùng điện áp ngắn mạch u<sub>n%</sub> (sai lệch ≤ 10%). Khi u<sub>n%</sub> khác nhau, hệ số tải β<sub>i</sub> tỉ lệ nghịch với u<sub>ni%</sub>.",
-    "formulaHtml": "β<sub>1</sub> / β<sub>2</sub> = u<sub>n2</sub>% / u<sub>n1</sub>% &nbsp;|&nbsp; a = Σ(S<sub>đmi</sub> / u<sub>ni</sub>%) &nbsp;|&nbsp; S<sub>i</sub> = (S / a)·(S<sub>đmi</sub> / u<sub>ni</sub>%)",
+    "formulaHtml": "<span class=\"frac\"><span><i>β</i><sub>1</sub></span><span><i>β</i><sub>2</sub></span></span> = <span class=\"frac\"><span><i>u</i><sub>n2</sub>%</span><span><i>u</i><sub>n1</sub>%</span></span> &nbsp;|&nbsp; <i>a</i> = Σ<span class=\"frac\"><span><i>S</i><sub>đmi</sub></span><span><i>u</i><sub>ni</sub>%</span></span> &nbsp;|&nbsp; <i>S</i><sub>i</sub> = <span class=\"frac\"><span><i>S</i></span><span><i>a</i></span></span>·<span class=\"frac\"><span><i>S</i><sub>đmi</sub></span><span><i>u</i><sub>ni</sub>%</span></span>",
     "mnemonic": "<b>Bẫy siêu hay gặp:</b> Máy có <b>u<sub>n</sub>% NHỎ hơn</b> sẽ mang hệ số tải β <b>LỚN hơn</b> (gánh nặng hơn → quá tải trước)!"
   },
   {
@@ -194,7 +194,7 @@ window.STUDY_TOPICS = [
     "drawerTab": "forms",
     "drawerSection": "form_mba",
     "essence": "Tính tuần tự 4 dòng theo đúng Form 2: P₂ = β·S<sub>đm</sub>·cosφ₂ → tổng tổn hao ΔP = P₀ + β²·P<sub>n</sub> (đổi W sang kW chia 1000!) → P₁ = P₂ + ΔP → η% = (P₂/P₁)·100%.",
-    "formulaHtml": "P<sub>2</sub> = β·S<sub>đm</sub>·cosφ<sub>2</sub> · ΔP = P<sub>0</sub> + β²·P<sub>n</sub> · P<sub>1</sub> = P<sub>2</sub> + ΔP · η% = (P<sub>2</sub>/P<sub>1</sub>)·100%",
+    "formulaHtml": "<i>P</i><sub>2</sub> = <i>β</i>·<i>S</i><sub>đm</sub>·cos<i>φ</i><sub>2</sub> &nbsp;·&nbsp; Δ<i>P</i> = <i>P</i><sub>0</sub> + <i>β</i><sup>2</sup><i>P</i><sub>n</sub> &nbsp;·&nbsp; <i>P</i><sub>1</sub> = <i>P</i><sub>2</sub> + Δ<i>P</i> &nbsp;·&nbsp; <i>η</i>% = <span class=\"frac\"><span><i>P</i><sub>2</sub></span><span><i>P</i><sub>1</sub></span></span>×100%",
     "mnemonic": "Đừng quên đổi <b>W → kW (chia 1000)</b> và bình phương hệ số tải <b>β²</b> khi nhân P<sub>n</sub>! Ở β = 0,5 thì tổn hao đồng chỉ còn 0,25·P<sub>n</sub>."
   },
   {
@@ -205,7 +205,7 @@ window.STUDY_TOPICS = [
     "drawerTab": "formulas",
     "drawerSection": "dqac",
     "essence": "Phân biệt 1 lớp vs 2 lớp dựa vào <b>số cạnh tác dụng trong 1 rãnh</b> (1 lớp = 1 cạnh/rãnh nên tổng phần tử S = Z/2; 2 lớp = 2 cạnh/rãnh nên S = Z). Bước cực τ = Z/(2p); 1 lớp thường quấn đủ bước y = τ, 2 lớp thường rút ngắn y < τ.",
-    "formulaHtml": "q = Z / (2pm) = b + c/d · 1 lớp: <b>S = Z/2</b>, y = τ · 2 lớp: <b>S = Z</b>, y = β·τ (thường y < τ)",
+    "formulaHtml": "<i>q</i> = <span class=\"frac\"><span><i>Z</i></span><span>2<i>pm</i></span></span> = <i>b</i> + <span class=\"frac\"><span><i>c</i></span><span><i>d</i></span></span> &nbsp;·&nbsp; 1 lớp: <b><i>S</i> = <span class=\"frac\"><span><i>Z</i></span><span>2</span></span></b>, <i>y</i> = <i>τ</i> &nbsp;·&nbsp; 2 lớp: <b><i>S</i> = <i>Z</i></b>, <i>y</i> = <i>β</i>·<i>τ</i> (<i>y</i> &lt; <i>τ</i>)",
     "mnemonic": "<b>1 lớp → 1 cạnh/rãnh → S = Z/2</b>; <b>2 lớp → 2 cạnh/rãnh → S = Z</b>. Nhớ chữ q = số rãnh của <b>1 pha</b> dưới <b>1 cực</b>."
   },
   {
@@ -216,7 +216,7 @@ window.STUDY_TOPICS = [
     "drawerTab": "formulas",
     "drawerSection": "dqac",
     "essence": "Toàn bộ máy có p·360° điện chia cho Z rãnh nên góc lệch giữa 2 rãnh kề nhau α = p·360°/Z = 180°/τ. Các pha của máy 3 pha đặt lệch nhau 120° điện (tức 2τ/3 rãnh), còn dây quấn 1 pha chính–phụ lệch nhau 90° điện.",
-    "formulaHtml": "α = 360°·p / Z = 180° / τ · Khoảng cách 2 pha (3 pha): <b>120° điện = 2τ/3 rãnh</b> · Cực thật: <b>n = 2p</b> · Cực giả: <b>n = p</b>",
+    "formulaHtml": "<i>α</i> = <span class=\"frac\"><span>360°·<i>p</i></span><span><i>Z</i></span></span> = <span class=\"frac\"><span>180°</span><span><i>τ</i></span></span> &nbsp;·&nbsp; Cách pha (3 pha): <b>120° điện = <span class=\"frac\"><span>2<i>τ</i></span><span>3</span></span> rãnh</b> &nbsp;·&nbsp; Cực thật: <b><i>n</i> = 2<i>p</i></b> · Cực giả: <b><i>n</i> = <i>p</i></b>",
     "mnemonic": "<b>Cực THẬT n = 2p</b> (mỗi cực 1 nhóm bối → đủ 2p nhóm/pha); <b>Cực GIẢ n = p</b> (một nửa số cực là cực giả cảm ứng)."
   },
   {
@@ -227,7 +227,7 @@ window.STUDY_TOPICS = [
     "drawerTab": "formulas",
     "drawerSection": "dqac",
     "essence": "Vì các bối dây rải đều trên q rãnh và bước có thể rút ngắn β = y/τ < 1, sđđ tổng giảm đi theo hệ số dây quấn k<sub>dq</sub> = k<sub>r</sub>·k<sub>n</sub>. Rút ngắn bước β = 5/6 (giảm 1/6·τ) khử tốt cả hài bậc 5 & 7; còn <b>xẻ rãnh chéo</b> để triệt tiêu sóng điều hòa răng.",
-    "formulaHtml": "k<sub>r</sub> = sin(qα/2) / (q·sin(α/2)) · k<sub>n</sub> = sin(β·90°) = sin(y/τ · π/2) · <b>k<sub>dq</sub> = k<sub>r</sub>·k<sub>n</sub></b>",
+    "formulaHtml": "<i>k</i><sub>r</sub> = <span class=\"frac\"><span>sin(<i>qα</i>/2)</span><span><i>q</i>·sin(<i>α</i>/2)</span></span> &nbsp;·&nbsp; <i>k</i><sub>n</sub> = sin(<i>β</i>·90°) = sin(<span class=\"frac\"><span><i>y</i></span><span><i>τ</i></span></span>·<span class=\"frac\"><span>π</span><span>2</span></span>) &nbsp;·&nbsp; <b><i>k</i><sub>dq</sub> = <i>k</i><sub>r</sub>·<i>k</i><sub>n</sub></b>",
     "mnemonic": "<b>Rút ngắn 1/5 τ (β = 4/5)</b> ⇒ triệt hoàn toàn hài <b>bậc 5</b>; <b>β = 5/6</b> ⇒ giảm mạnh cả <b>bậc 5 và bậc 7</b>; <b>Xẻ rãnh chéo</b> ⇒ triệt <b>sóng điều hòa răng</b>."
   },
   {
@@ -238,7 +238,7 @@ window.STUDY_TOPICS = [
     "drawerTab": "formulas",
     "drawerSection": "dqac",
     "essence": "Sức điện động tăng dần theo 3 cấp: 1 bối dây có W<sub>s</sub> vòng (chỉ nhân k<sub>n</sub>) → 1 nhóm q bối dây (nhân thêm q·k<sub>r</sub> thành k<sub>dq</sub>) → cả 1 pha gồm W vòng (E<sub>pha</sub> = 4,44·f·W·k<sub>dq</sub>·Φ).",
-    "formulaHtml": "1 bối: E<sub>s</sub> = 4,44·f·W<sub>s</sub>·k<sub>n</sub>·Φ · 1 nhóm q bối: E<sub>q</sub> = 4,44·f·q·W<sub>s</sub>·k<sub>dq</sub>·Φ · 1 pha: <b>E = 4,44·f·W·k<sub>dq</sub>·Φ</b>",
+    "formulaHtml": "1 bối: <i>E</i><sub>s</sub> = 4,44·<i>f</i>·<i>W</i><sub>s</sub>·<i>k</i><sub>n</sub>·<i>Φ</i> &nbsp;·&nbsp; 1 nhóm <i>q</i> bối: <i>E</i><sub>q</sub> = 4,44·<i>f</i>·<i>q</i>·<i>W</i><sub>s</sub>·<i>k</i><sub>dq</sub>·<i>Φ</i><br>1 pha: <b><i>E</i> = 4,44·<i>f</i>·<i>W</i>·<i>k</i><sub>dq</sub>·<i>Φ</i></b>",
     "mnemonic": "Cấp bậc hệ số: <b>1 bối → chỉ có k<sub>n</sub></b> (chưa rải); <b>1 nhóm hoặc 1 pha → có đủ k<sub>dq</sub> = k<sub>r</sub>·k<sub>n</sub></b>!"
   },
   {
@@ -249,7 +249,7 @@ window.STUDY_TOPICS = [
     "drawerTab": "formulas",
     "drawerSection": "kdb",
     "essence": "Gọi là \"không đồng bộ\" vì tốc độ rotor n luôn khác tốc độ từ trường quay n₁. Rotor dây quấn phải khép kín mạch ngoài (m₁ = m₂ = 3), còn rotor lồng sóc có số pha m₂ = Z₂/(2p) khác m₁. Giá trị hệ số trượt s quyết định chế độ làm việc của máy.",
-    "formulaHtml": "<b>Động cơ:</b> 0 &lt; s &lt; 1 (0 &lt; n &lt; n₁) &nbsp;|&nbsp; <b>Máy phát:</b> s &lt; 0 (n &gt; n₁) &nbsp;|&nbsp; <b>Hãm điện từ:</b> s &gt; 1 (n &lt; 0)",
+    "formulaHtml": "<b>Động cơ:</b> 0 &lt; <i>s</i> &lt; 1 (0 &lt; <i>n</i> &lt; <i>n</i><sub>1</sub>) &nbsp;|&nbsp; <b>Máy phát:</b> <i>s</i> &lt; 0 (<i>n</i> &gt; <i>n</i><sub>1</sub>) &nbsp;|&nbsp; <b>Hãm điện từ:</b> <i>s</i> &gt; 1 (<i>n</i> &lt; 0)",
     "mnemonic": "Nhớ trục số của s: <b>Âm (&lt;0) = Phát</b> (kéo vượt n₁); <b>Giữa (0..1) = Động cơ</b>; <b>Lớn (&gt;1) = Hãm</b> (quay ngược chiều từ trường)."
   },
   {
@@ -260,7 +260,7 @@ window.STUDY_TOPICS = [
     "drawerTab": "formulas",
     "drawerSection": "kdb",
     "essence": "Từ trường stator quay với tốc độ n₁ = 60f₁/p. Khi rotor quay với tốc độ n, tốc độ cắt tương đối là (n₁ − n) = s·n₁ nên tần số dòng cảm ứng trong rotor chỉ còn f₂ = s·f₁ (khi mở máy s = 1 → f₂ = f₁; lúc chạy định mức s ≈ 2–5% → f₂ chỉ 1–2,5 Hz).",
-    "formulaHtml": "n<sub>1</sub> = 60f<sub>1</sub> / p · s = (n<sub>1</sub> − n) / n<sub>1</sub> · f<sub>2</sub> = s·f<sub>1</sub> · k<sub>e</sub> = (W<sub>1k</sub><sub>dq1</sub>)/(W<sub>2k</sub><sub>dq2</sub>) · k<sub>i</sub> = (m<sub>1W</sub><sub>1k</sub><sub>dq1</sub>)/(m<sub>2W</sub><sub>2k</sub><sub>dq2</sub>)",
+    "formulaHtml": "<i>n</i><sub>1</sub> = <span class=\"frac\"><span>60<i>f</i><sub>1</sub></span><span><i>p</i></span></span> &nbsp;·&nbsp; <i>s</i> = <span class=\"frac\"><span><i>n</i><sub>1</sub> − <i>n</i></span><span><i>n</i><sub>1</sub></span></span> &nbsp;·&nbsp; <i>f</i><sub>2</sub> = <i>s</i>·<i>f</i><sub>1</sub><br><i>k</i><sub>e</sub> = <span class=\"frac\"><span><i>W</i><sub>1</sub><i>k</i><sub>dq1</sub></span><span><i>W</i><sub>2</sub><i>k</i><sub>dq2</sub></span></span> &nbsp;·&nbsp; <i>k</i><sub>i</sub> = <span class=\"frac\"><span><i>m</i><sub>1</sub><i>W</i><sub>1</sub><i>k</i><sub>dq1</sub></span><span><i>m</i><sub>2</sub><i>W</i><sub>2</sub><i>k</i><sub>dq2</sub></span></span>",
     "mnemonic": "<b>Bẫy số 1:</b> Đề cho <b>2p = 4 ⇒ p = 2</b> (n₁ = 1500 v/ph ở 50Hz), tuyệt đối không thay 4 vào mẫu! Và k<sub>i</sub> khác k<sub>e</sub> ở tỉ số <b>m₁/m₂</b>."
   },
   {
@@ -271,7 +271,7 @@ window.STUDY_TOPICS = [
     "drawerTab": "forms",
     "drawerSection": "form_kdb",
     "essence": "Năng lượng đi một chiều qua 4 trạm: Stator lấy P₁ từ lưới → trừ (ΔP<sub>Cu1</sub> + ΔP<sub>Fe</sub>) qua khe hở thành P<sub>đt</sub> → trừ ΔP<sub>Cu2</sub> (= s·P<sub>đt</sub>) thành P<sub>cơ</sub> (= (1−s)·P<sub>đt</sub>) → trừ (ΔP<sub>cơ</sub> + ΔP<sub>f</sub>) ra đầu trục là P₂ = P<sub>đm</sub>.",
-    "formulaHtml": "P<sub>1</sub> = √3U<sub>đmI</sub><sub>đmcos</sub>φ = P<sub>đm</sub>/η · <b>P<sub>đt</sub> = P<sub>1</sub> − ΔP<sub>Cu1</sub> − ΔP<sub>Fe</sub> = ΔP<sub>Cu2</sub>/s = P<sub>cơ</sub>/(1−s)</b> · I<sub>đm</sub> = P<sub>đm</sub>/(√3U<sub>đmcos</sub>φ·η)",
+    "formulaHtml": "<i>P</i><sub>1</sub> = √3<i>U</i><sub>đm</sub><i>I</i><sub>đm</sub>cos<i>φ</i> = <span class=\"frac\"><span><i>P</i><sub>đm</sub></span><span><i>η</i></span></span> &nbsp;·&nbsp; <i>I</i><sub>đm</sub> = <span class=\"frac\"><span><i>P</i><sub>đm</sub></span><span>√3<i>U</i><sub>đm</sub>cos<i>φ</i>·<i>η</i></span></span><br><b><i>P</i><sub>đt</sub> = <i>P</i><sub>1</sub> − Δ<i>P</i><sub>Cu1</sub> − Δ<i>P</i><sub>Fe</sub> = <span class=\"frac\"><span>Δ<i>P</i><sub>Cu2</sub></span><span><i>s</i></span></span> = <span class=\"frac\"><span><i>P</i><sub>cơ</sub></span><span>1 − <i>s</i></span></span></b>",
     "mnemonic": "Thần chú SCB: <b>\"Một cục sắt (Cu1+Fe) → điện từ (P<sub>đt</sub>) → bán một củ hai (Cu2) được P<sub>cơ</sub> → bỏ cơ thừa với phụ (cơ+f) được P<sub>đm</sub>\"</b>!"
   },
   {
@@ -282,7 +282,7 @@ window.STUDY_TOPICS = [
     "drawerTab": "formulas",
     "drawerSection": "kdb",
     "essence": "Cả 3 mô-men (M<sub>đt</sub>, M<sub>mm</sub>, M<sub>max</sub>) đều <b>tỉ lệ thuận với bình phương điện áp stator U₁²</b>! Do đó giảm áp k lần để mở máy sẽ làm mô-men tụt k² lần. Đặc biệt: M<sub>max</sub> <b>KHÔNG phụ thuộc điện trở rotor r'₂</b>, chỉ độ trượt tới hạn s<sub>th</sub> tỉ lệ với r'₂.",
-    "formulaHtml": "M<sub>đt</sub> = 9,55·P<sub>đt</sub>/n<sub>1</sub> = 9,55·P<sub>cơ</sub>/n · M<sub>mm</sub>, M<sub>max</sub>, M<sub>đt</sub> <b>∝ U<sub>1</sub>²</b> · s<sub>th</sub> ≈ r'<sub>2</sub> / (x<sub>1</sub> + x'<sub>2</sub>)",
+    "formulaHtml": "<i>M</i><sub>đt</sub> = 9,55·<span class=\"frac\"><span><i>P</i><sub>đt</sub></span><span><i>n</i><sub>1</sub></span></span> = 9,55·<span class=\"frac\"><span><i>P</i><sub>cơ</sub></span><span><i>n</i></span></span> &nbsp;·&nbsp; <i>M</i><sub>mm</sub>, <i>M</i><sub>max</sub>, <i>M</i><sub>đt</sub> <b>∝ <i>U</i><sub>1</sub><sup>2</sup></b> &nbsp;·&nbsp; <i>s</i><sub>th</sub> ≈ <span class=\"frac\"><span><i>r</i>'<sub>2</sub></span><span><i>x</i><sub>1</sub> + <i>x</i>'<sub>2</sub></span></span>",
     "mnemonic": "Nhớ nhanh: <b>M<sub>đt</sub> chia n₁ (với P<sub>đt</sub>)</b> hoặc chia n (với P<sub>cơ</sub>); <b>M<sub>đm</sub> chia n<sub>đm</sub> (với P<sub>đm</sub>)</b>. Giảm áp k = 0,6 → M giảm 0,6² = 0,36 lần!"
   },
   {
@@ -293,7 +293,7 @@ window.STUDY_TOPICS = [
     "drawerTab": "forms",
     "drawerSection": "form_kdb",
     "essence": "Nhãn ghi <b>U<sub>Y</sub> / U<sub>Δ</sub></b> (số lớn đấu Y, số nhỏ đấu Δ — chính là điện áp định mức 1 pha dây quấn!). Muốn mở máy đổi nối Y → Δ thì khi làm việc bình thường máy BẮT BUỘC phải đấu <b>Δ</b> với lưới. Động cơ <b>Dahlander</b> có 1 bộ dây quấn stator duy nhất đổi cực tỉ số <b>2:1</b>.",
-    "formulaHtml": "Lưới 380V: nhãn <b>380/220V (Y/Δ) → đấu Y</b> (không mở máy Y/Δ được!) &nbsp;|&nbsp; nhãn <b>660/380V (Y/Δ) → đấu Δ</b> (mở máy Y/Δ được!)",
+    "formulaHtml": "Lưới 380V: nhãn <b>380/220V (Y/Δ) → đấu Y</b> (không mở máy Y/Δ được!)<br>Nhãn <b>660/380V (Y/Δ) → đấu Δ</b> (mở máy Y/Δ được!)",
     "mnemonic": "Quy tắc vàng đọc nhãn: So <b>U<sub>dây</sub> lưới</b> với nhãn: trùng số lớn → đấu <b>Y</b>; trùng số nhỏ → đấu <b>Δ</b>. Chỉ máy chạy bình thường kiểu <b>Δ</b> mới dùng được khởi động Y–Δ!"
   },
   {
@@ -304,7 +304,7 @@ window.STUDY_TOPICS = [
     "drawerTab": "forms",
     "drawerSection": "form_kdb",
     "essence": "Áp dụng Form 4 KĐB: đọc 2p → p và f₁ từ đề (chú ý u = U<sub>m</sub>·sin(100πt) ⇒ ω = 100π ⇒ f₁ = 50Hz) → tính n₁ → s → f₂ hoặc cộng ngược từ P₂ lên P<sub>đt</sub> theo giản đồ năng lượng.",
-    "formulaHtml": "ω = 2πf₁ → n₁ = 60f₁/p → s = (n₁−n)/n₁ → f₂ = s·f₁ · Giảm áp k: <b>M'<sub>mm</sub> = k²·M<sub>mm</sub></b>",
+    "formulaHtml": "<i>ω</i> = 2π<i>f</i><sub>1</sub> → <i>n</i><sub>1</sub> = <span class=\"frac\"><span>60<i>f</i><sub>1</sub></span><span><i>p</i></span></span> → <i>s</i> = <span class=\"frac\"><span><i>n</i><sub>1</sub> − <i>n</i></span><span><i>n</i><sub>1</sub></span></span> → <i>f</i><sub>2</sub> = <i>s</i>·<i>f</i><sub>1</sub> &nbsp;·&nbsp; Giảm áp <i>k</i>: <b><i>M</i>'<sub>mm</sub> = <i>k</i><sup>2</sup>·<i>M</i><sub>mm</sub></b>",
     "mnemonic": "Mỗi câu tính toán KĐB chỉ mất 20 giây nếu kiểm tra 3 thứ: (1) p = 2p/2, (2) đơn vị W vs kW, (3) bình phương k² cho mô-men."
   },
   {
@@ -315,7 +315,7 @@ window.STUDY_TOPICS = [
     "drawerTab": "forms",
     "drawerSection": "form_db",
     "essence": "Gọi là \"đồng bộ\" vì rotor quay đúng bằng tốc độ từ trường quay n = n₁ = 60f/p (s = 0). Ở máy công suất trung bình/lớn, thiết kế đảo ngược so với MĐMC: <b>Stator = Phần ứng</b> (đứng yên để dễ lấy áp cao/dòng lớn), <b>Rotor = Phần cảm</b> (cấp kích từ DC). Phản ứng phần ứng phụ thuộc cả <b>trị số lẫn tính chất (cosφ) của tải</b>.",
-    "formulaHtml": "Stator = <b>Phần ứng (đứng yên)</b> · Rotor = <b>Phần cảm (quay)</b> · Tải R → ngang trục · Tải L → dọc trục <b>khử từ</b> · Tải C → dọc trục <b>trợ từ</b>",
+    "formulaHtml": "Stator = <b>Phần ứng (đứng yên)</b> · Rotor = <b>Phần cảm (quay)</b><br>Tải R → ngang trục · Tải L → dọc trục <b>khử từ</b> · Tải C → dọc trục <b>trợ từ</b>",
     "mnemonic": "3 loại theo chức năng: <b>Máy phát ĐB · Động cơ ĐB · Máy bù ĐB</b>. Nhớ đảo ngược với MĐMC: MĐĐB có <b>Stator = Phần ứng, Rotor = Phần cảm</b>!"
   },
   {
@@ -326,7 +326,7 @@ window.STUDY_TOPICS = [
     "drawerTab": "forms",
     "drawerSection": "form_db",
     "essence": "Máy phát đồng bộ cực ẩn không bão hòa phát sức điện động E₀ trừ đi sụt áp đồng bộ jIx<sub>đb</sub> và Ir<sub>ư</sub> ra điện áp đầu cực U. Công suất điện từ P<sub>đt</sub> của <b>Máy phát</b> đứng sau tổn hao cơ/kích từ/phụ (P₁ là cơ vào), còn của <b>Động cơ</b> đứng sau tổn hao đồng/sắt stator (P₁ là điện vào).",
-    "formulaHtml": "MF cực ẩn: <b><span class=\"dot\">U</span> = <span class=\"dot\">E</span>₀ − j<span class=\"dot\">I</span>x<sub>đb</sub> − <span class=\"dot\">I</span>r<sub>ư</sub></b> · P<sub>đt</sub> (MF) = P₁ − (ΔP<sub>cơ</sub> + ΔP<sub>t</sub> + ΔP<sub>f</sub>) · P<sub>đt</sub> (ĐC) = P₁ − (ΔP<sub>Cu</sub> + ΔP<sub>Fe</sub>)",
+    "formulaHtml": "MF cực ẩn: <b><span class=\"dot\"><i>U</i></span> = <span class=\"dot\"><i>E</i></span><sub>0</sub> − j<span class=\"dot\"><i>I</i></span><i>x</i><sub>đb</sub> − <span class=\"dot\"><i>I</i></span><i>r</i><sub>ư</sub></b><br><i>P</i><sub>đt</sub>(MF) = <i>P</i><sub>1</sub> − (Δ<i>P</i><sub>cơ</sub> + Δ<i>P</i><sub>t</sub> + Δ<i>P</i><sub>f</sub>) &nbsp;·&nbsp; <i>P</i><sub>đt</sub>(ĐC) = <i>P</i><sub>1</sub> − (Δ<i>P</i><sub>Cu</sub> + Δ<i>P</i><sub>Fe</sub>)",
     "mnemonic": "Nhớ nhanh P<sub>đt</sub>: <b>Máy phát nhận CƠ</b> nên trừ phần cơ/kích từ trước (ΔP<sub>cơ</sub> + ΔP<sub>t</sub> + ΔP<sub>f</sub>); <b>Động cơ nhận ĐIỆN</b> nên trừ điện stator trước (ΔP<sub>Cu</sub> + ΔP<sub>Fe</sub>)!"
   },
   {
@@ -337,7 +337,7 @@ window.STUDY_TOPICS = [
     "drawerTab": "forms",
     "drawerSection": "form_db",
     "essence": "Hòa song song MF đồng bộ vào lưới cần đủ 4 điều kiện (áp, tần số, thứ tự pha, trùng pha). Khi đã nối lưới công suất vô cùng lớn (U, f = const): muốn đổi <b>P</b> thì đổi <b>công suất cơ</b> trên trục tuốc bin; muốn đổi <b>Q</b> (cả MF lẫn ĐC) thì đổi <b>dòng kích thích I<sub>t</sub></b>.",
-    "formulaHtml": "<b>Chỉnh P</b> ↔ Công suất cơ P<sub>cơ</sub> &nbsp;|&nbsp; <b>Chỉnh Q</b> ↔ Dòng kích thích I<sub>t</sub> &nbsp;|&nbsp; <b>3 cách mở máy ĐC ĐB:</b> Không đồng bộ (phổ biến) · Hòa đồng bộ · Biến tần",
+    "formulaHtml": "<b>Chỉnh <i>P</i></b> ↔ Công suất cơ <i>P</i><sub>cơ</sub> &nbsp;|&nbsp; <b>Chỉnh <i>Q</i></b> ↔ Dòng kích thích <i>I</i><sub>t</sub><br><b>3 cách mở máy ĐC ĐB:</b> Không đồng bộ (phổ biến) · Hòa đồng bộ · Biến tần",
     "mnemonic": "<b>Cặp vàng ăn điểm tuyệt đối:</b> <b>P đi với Cơ</b> (mở van nước/hơi), <b>Q đi với Kích từ I<sub>t</sub></b>. Hòa không cần so sánh áp/tần/pha = <b>Tự đồng bộ</b>!"
   }
 ];
@@ -350,27 +350,27 @@ window.SCB_FORMULAS = [
     "items": [
       {
         "name": "Sức điện động, Mô-men & Công suất điện từ",
-        "eq": "E<sub>ư</sub> = C<sub>E</sub>Φn &nbsp;(C<sub>E</sub> = pN / 60a) &nbsp;·&nbsp; M<sub>đt</sub> = C<sub>M</sub>ΦI<sub>ư</sub> = 9,55·P<sub>đt</sub>/n &nbsp;(C<sub>M</sub> = pN / 2πa)",
+        "eq": "<i>E</i><sub>ư</sub> = <i>C</i><sub>E</sub><i>Φn</i> &nbsp;(<i>C</i><sub>E</sub> = <span class=\"frac\"><span><i>pN</i></span><span>60<i>a</i></span></span>) &nbsp;·&nbsp; <i>M</i><sub>đt</sub> = <i>C</i><sub>M</sub><i>ΦI</i><sub>ư</sub> = 9,55·<span class=\"frac\"><span><i>P</i><sub>đt</sub></span><span><i>n</i></span></span> &nbsp;(<i>C</i><sub>M</sub> = <span class=\"frac\"><span><i>pN</i></span><span>2π<i>a</i></span></span>)",
         "note": "Đính chính SCB Tr.4: Sách gốc in nhầm C<sub>M</sub> = pN/60a; công thức vật lý đúng là C<sub>M</sub> = pN/(2πa) ≈ 9,55·C<sub>E</sub>. P<sub>đt</sub> = E<sub>ư</sub>·I<sub>ư</sub> = M<sub>đt</sub>·ω."
       },
       {
         "name": "Số đôi mạch nhánh song song (a)",
-        "eq": "Xếp đơn: a = p &nbsp;|&nbsp; Xếp phức tạp: a = m·p &nbsp;|&nbsp; Sóng đơn: a = 1 &nbsp;|&nbsp; Sóng phức tạp: a = m",
+        "eq": "Xếp đơn: <i>a</i> = <i>p</i> &nbsp;|&nbsp; Xếp phức tạp: <i>a</i> = <i>m</i>·<i>p</i> &nbsp;|&nbsp; Sóng đơn: <i>a</i> = 1 &nbsp;|&nbsp; Sóng phức tạp: <i>a</i> = <i>m</i>",
         "note": "Mẹo: Sóng không có p, Xếp luôn có p. Quy ước: 1 hp = 746 W."
       },
       {
         "name": "Bảng so sánh Máy Phát (MF) vs Động Cơ (ĐC)",
-        "eq": "<b>MF:</b> P<sub>đm</sub> = U<sub>đmI</sub><sub>đm</sub> · E<sub>ư</sub> = U + I<sub>ưR</sub><sub>ư</sub> · I<sub>ư</sub> = I<sub>đm</sub> + I<sub>t</sub> (//)<br><b>ĐC:</b> P<sub>đm</sub> = ηU<sub>đmI</sub><sub>đm</sub> · E<sub>ư</sub> = U − I<sub>ưR</sub><sub>ư</sub> · I<sub>ư</sub> = I<sub>đm</sub> − I<sub>t</sub> (//)",
+        "eq": "<b>MF:</b> <i>P</i><sub>đm</sub> = <i>U</i><sub>đm</sub>×<i>I</i><sub>đm</sub> &nbsp;·&nbsp; <i>E</i><sub>ư</sub> = <i>U</i> + <i>I</i><sub>ư</sub><i>R</i><sub>ư</sub> &nbsp;·&nbsp; <i>I</i><sub>ư</sub> = <i>I</i><sub>đm</sub> + <i>I</i><sub>t</sub> (//)<br><b>ĐC:</b> <i>P</i><sub>đm</sub> = <i>η</i>·<i>U</i><sub>đm</sub>×<i>I</i><sub>đm</sub> &nbsp;·&nbsp; <i>E</i><sub>ư</sub> = <i>U</i> − <i>I</i><sub>ư</sub><i>R</i><sub>ư</sub> &nbsp;·&nbsp; <i>I</i><sub>ư</sub> = <i>I</i><sub>đm</sub> − <i>I</i><sub>t</sub> (//)",
         "note": "Tổng tổn hao ΣΔP = P<sub>1</sub> − P<sub>2</sub>. Với MF: P<sub>1</sub> = P<sub>cơ</sub> = P<sub>đm</sub>/η; với ĐC: P<sub>1</sub> = U<sub>đm</sub>·I<sub>đm</sub> = P<sub>đm</sub>/η."
       },
       {
         "name": "Mở máy & Điều chỉnh tốc độ Động cơ DC",
-        "eq": "I<sub>mm</sub> = U / R<sub>ư</sub> &nbsp;·&nbsp; R<sub>f</sub> = U / (k·I<sub>đm</sub>) − R<sub>ư</sub> &nbsp;·&nbsp; n<sub>2</sub>/n<sub>1</sub> = (E<sub>ư2</sub>/E<sub>ư1</sub>)·(Φ<sub>1</sub>/Φ<sub>2</sub>)",
+        "eq": "<i>I</i><sub>mm</sub> = <span class=\"frac\"><span><i>U</i></span><span><i>R</i><sub>ư</sub></span></span> &nbsp;·&nbsp; <i>R</i><sub>f</sub> = <span class=\"frac\"><span><i>U</i></span><span><i>k</i>·<i>I</i><sub>đm</sub></span></span> − <i>R</i><sub>ư</sub> &nbsp;·&nbsp; <span class=\"frac\"><span><i>n</i><sub>2</sub></span><span><i>n</i><sub>1</sub></span></span> = <span class=\"frac\"><span><i>E</i><sub>ư2</sub></span><span><i>E</i><sub>ư1</sub></span></span>·<span class=\"frac\"><span><i>Φ</i><sub>1</sub></span><span><i>Φ</i><sub>2</sub></span></span>",
         "note": "Hệ số từ thông khi thiếu thông số hình học: KΦ<sub>đm</sub> = E<sub>ư</sub> / ω = 9,55·E<sub>ư</sub> / n<sub>đm</sub>."
       },
       {
         "name": "Phản ứng phần ứng & Cấp cách điện",
-        "eq": "A = I<sub>ưN</sub> / (2a·πD<sub>ư</sub>) · F<sub>ưmax</sub> = Aτ/2 · F<sub>ưd</sub> = (2β/τ)F<sub>ưmax</sub> · F<sub>ưq</sub> = (1−2β/τ)F<sub>ưmax</sub>",
+        "eq": "<i>A</i> = <span class=\"frac\"><span><i>I</i><sub>ư</sub><i>N</i></span><span>2<i>a</i>·π<i>D</i><sub>ư</sub></span></span> &nbsp;·&nbsp; <i>F</i><sub>ưmax</sub> = <span class=\"frac\"><span><i>Aτ</i></span><span>2</span></span> &nbsp;·&nbsp; <i>F</i><sub>ưd</sub> = <span class=\"frac\"><span>2<i>β</i></span><span><i>τ</i></span></span><i>F</i><sub>ưmax</sub> &nbsp;·&nbsp; <i>F</i><sub>ưq</sub> = (1 − <span class=\"frac\"><span>2<i>β</i></span><span><i>τ</i></span></span>)<i>F</i><sub>ưmax</sub>",
         "note": "7 cấp cách điện tăng dần: Y (90°) – A (105°) – E (120°) – B (130°) – F (155°) – H (180°) – C (>180°)."
       }
     ]
@@ -382,22 +382,22 @@ window.SCB_FORMULAS = [
     "items": [
       {
         "name": "Thần chú Sao (Y) vs Tam giác (Δ) & Công suất định mức",
-        "eq": "Đấu Y: I<sub>d</sub> = I<sub>p</sub>, U<sub>d</sub> = √3·U<sub>p</sub> &nbsp;|&nbsp; Đấu Δ: U<sub>d</sub> = U<sub>p</sub>, I<sub>d</sub> = √3·I<sub>p</sub><br>S<sub>đm</sub> = √3·U<sub>1dI</sub><sub>1d</sub> = √3·U<sub>2dI</sub><sub>2d</sub> (3 pha) &nbsp;|&nbsp; S<sub>đm</sub> = U<sub>1I</sub><sub>1</sub> (1 pha)",
+        "eq": "Đấu Y: <i>I</i><sub>d</sub> = <i>I</i><sub>p</sub>, &nbsp;<i>U</i><sub>d</sub> = √3·<i>U</i><sub>p</sub> &nbsp;|&nbsp; Đấu Δ: <i>U</i><sub>d</sub> = <i>U</i><sub>p</sub>, &nbsp;<i>I</i><sub>d</sub> = √3·<i>I</i><sub>p</sub><br><i>S</i><sub>đm</sub> = √3·<i>U</i><sub>1d</sub><i>I</i><sub>1d</sub> = √3·<i>U</i><sub>2d</sub><i>I</i><sub>2d</sub> (3 pha) &nbsp;|&nbsp; <i>S</i><sub>đm</sub> = <i>U</i><sub>1</sub><i>I</i><sub>1</sub> (1 pha)",
         "note": "SCB: \"Đấu hình sao thì I bằng, còn đấu hình tam giác thì U bằng\". Từ thông Φ<sub>m</sub> = B<sub>m</sub>·S (đổi cm² → m² nhân 10⁻⁴); W₁ = U<sub>1p</sub> / (4,44·f·Φ<sub>m</sub>)."
       },
       {
         "name": "Thí nghiệm Không tải (P₀) & Ngắn mạch (P<sub>n</sub>) — tính theo 1 PHA",
-        "eq": "z<sub>0</sub> = U<sub>1p</sub>/I<sub>0p</sub>, r<sub>0</sub> = P<sub>0</sub>/(3I<sub>0p</sub>²), x<sub>0</sub> = √(z<sub>0</sub>² − r<sub>0</sub>²)<br>z<sub>n</sub> = U<sub>1np</sub>/I<sub>1p</sub>, r<sub>n</sub> = P<sub>n</sub>/(3I<sub>1p</sub>²), x<sub>n</sub> = √(z<sub>n</sub>² − r<sub>n</sub>²)",
+        "eq": "<i>z</i><sub>0</sub> = <span class=\"frac\"><span><i>U</i><sub>1p</sub></span><span><i>I</i><sub>0p</sub></span></span>, &nbsp;<i>r</i><sub>0</sub> = <span class=\"frac\"><span><i>P</i><sub>0</sub></span><span>3<i>I</i><sub>0p</sub><sup>2</sup></span></span>, &nbsp;<i>x</i><sub>0</sub> = √(<i>z</i><sub>0</sub><sup>2</sup> − <i>r</i><sub>0</sub><sup>2</sup>)<br><i>z</i><sub>n</sub> = <span class=\"frac\"><span><i>U</i><sub>1np</sub></span><span><i>I</i><sub>1p</sub></span></span>, &nbsp;<i>r</i><sub>n</sub> = <span class=\"frac\"><span><i>P</i><sub>n</sub></span><span>3<i>I</i><sub>1p</sub><sup>2</sup></span></span>, &nbsp;<i>x</i><sub>n</sub> = √(<i>z</i><sub>n</sub><sup>2</sup> − <i>r</i><sub>n</sub><sup>2</sup>)",
         "note": "Đính chính SCB Tr.11: Bảng ngắn mạch in nhầm chữ r₀ thay vì r<sub>n</sub>; đúng là r<sub>n</sub> = P<sub>n</sub> / (3·I<sub>1p</sub>²). P₀ ≈ ΔP<sub>Fe</sub>; P<sub>n</sub> ≈ ΔP<sub>Cu.đm</sub>."
       },
       {
         "name": "Điện áp ngắn mạch %, ΔU% & Hiệu suất η",
-        "eq": "u<sub>nr</sub>% = (P<sub>n</sub> / S<sub>đm</sub>)·100% = P<sub>n</sub>(W) / [10·S<sub>đm</sub>(kVA)] &nbsp;·&nbsp; u<sub>nx</sub>% = √(u<sub>n</sub>%² − u<sub>nr</sub>%²)<br>ΔU% = β(u<sub>nr</sub>%cosφ<sub>2</sub> ± u<sub>nx</sub>%sinφ<sub>2</sub>) &nbsp;·&nbsp; β<sub>ηmax</sub> = √(P<sub>0</sub>/P<sub>n</sub>)",
+        "eq": "<i>u</i><sub>nr</sub>% = <span class=\"frac\"><span><i>P</i><sub>n</sub></span><span><i>S</i><sub>đm</sub></span></span>×100% = <span class=\"frac\"><span><i>P</i><sub>n</sub>(W)</span><span>10·<i>S</i><sub>đm</sub>(kVA)</span></span> &nbsp;·&nbsp; <i>u</i><sub>nx</sub>% = √(<i>u</i><sub>n</sub>%<sup>2</sup> − <i>u</i><sub>nr</sub>%<sup>2</sup>)<br>Δ<i>U</i>% = <i>β</i>(<i>u</i><sub>nr</sub>%cos<i>φ</i><sub>2</sub> ± <i>u</i><sub>nx</sub>%sin<i>φ</i><sub>2</sub>) &nbsp;·&nbsp; <i>β</i><sub>ηmax</sub> = √<span class=\"frac\"><span><i>P</i><sub>0</sub></span><span><i>P</i><sub>n</sub></span></span>",
         "note": "ΔU%: dấu (+) cho tải cảm (U₂ < E₂), dấu (−) cho tải dung (U₂ > E₂). P₁ = P₂ + P₀ + β²P<sub>n</sub>."
       },
       {
         "name": "Nhiều MBA làm việc song song (Dạng tủ CK)",
-        "eq": "a = Σ(S<sub>đmi</sub> / u<sub>ni</sub>%) &nbsp;·&nbsp; S<sub>i</sub> = (S/a)·(S<sub>đmi</sub>/u<sub>ni</sub>%) &nbsp;·&nbsp; S<sub>max</sub> = β<sub>max</sub>·u<sub>n,min</sub>%·a",
+        "eq": "<i>a</i> = Σ<span class=\"frac\"><span><i>S</i><sub>đmi</sub></span><span><i>u</i><sub>ni</sub>%</span></span> &nbsp;·&nbsp; <i>S</i><sub>i</sub> = <span class=\"frac\"><span><i>S</i></span><span><i>a</i></span></span>·<span class=\"frac\"><span><i>S</i><sub>đmi</sub></span><span><i>u</i><sub>ni</sub>%</span></span> &nbsp;·&nbsp; <i>S</i><sub>max</sub> = <i>β</i><sub>max</sub>·<i>u</i><sub>n,min</sub>%·<i>a</i>",
         "note": "Máy có u<sub>n%</sub> NHỎ nhất có β<sub>i</sub> LỚN nhất → chạm giới hạn trước! Cho phép quá tải p% thì β<sub>max</sub> = 1 + p/100."
       }
     ]
@@ -409,17 +409,17 @@ window.SCB_FORMULAS = [
     "items": [
       {
         "name": "Thông số rãnh, bước cực & góc lệch điện",
-        "eq": "τ = Z / (2p) &nbsp;·&nbsp; q = Z / (2pm) &nbsp;·&nbsp; α = p·360° / Z = 180° / τ",
+        "eq": "<i>τ</i> = <span class=\"frac\"><span><i>Z</i></span><span>2<i>p</i></span></span> &nbsp;·&nbsp; <i>q</i> = <span class=\"frac\"><span><i>Z</i></span><span>2<i>pm</i></span></span> &nbsp;·&nbsp; <i>α</i> = <span class=\"frac\"><span>360°·<i>p</i></span><span><i>Z</i></span></span> = <span class=\"frac\"><span>180°</span><span><i>τ</i></span></span>",
         "note": "Số phần tử: 1 lớp S = Z/2 (y = τ); 2 lớp S = Z (y < τ). Khoảng cách 2 pha máy 3 pha = 120° điện = 2τ/3 rãnh; máy 1 pha = 90° điện."
       },
       {
         "name": "Cực thật vs Cực giả & Hệ số dây quấn",
-        "eq": "Cực thật: n = 2p &nbsp;|&nbsp; Cực giả: n = p<br>k<sub>r</sub> = sin(qα/2) / (q·sin(α/2)) &nbsp;·&nbsp; k<sub>n</sub> = sin(β·90°) &nbsp;·&nbsp; k<sub>dq</sub> = k<sub>r</sub>·k<sub>n</sub>",
+        "eq": "Cực thật: <i>n</i> = 2<i>p</i> &nbsp;|&nbsp; Cực giả: <i>n</i> = <i>p</i><br><i>k</i><sub>r</sub> = <span class=\"frac\"><span>sin(<i>qα</i>/2)</span><span><i>q</i>·sin(<i>α</i>/2)</span></span> &nbsp;·&nbsp; <i>k</i><sub>n</sub> = sin(<i>β</i>·90°) &nbsp;·&nbsp; <i>k</i><sub>dq</sub> = <i>k</i><sub>r</sub>·<i>k</i><sub>n</sub>",
         "note": "Rút ngắn β = 4/5 (giảm 1/5·τ) → triệt hài bậc 5; β = 5/6 → giảm cả bậc 5 & 7. Xẻ rãnh chéo → triệt sóng điều hòa răng."
       },
       {
         "name": "Sức điện động cơ bản dây quấn AC",
-        "eq": "1 bối: E<sub>s</sub> = 4,44·f·W<sub>s</sub>·k<sub>n</sub>·Φ &nbsp;|&nbsp; 1 nhóm: E<sub>q</sub> = q·k<sub>r</sub>·E<sub>s</sub> &nbsp;|&nbsp; 1 pha: E = 4,44·f·W·k<sub>dq</sub>·Φ",
+        "eq": "1 bối: <i>E</i><sub>s</sub> = 4,44·<i>f</i>·<i>W</i><sub>s</sub>·<i>k</i><sub>n</sub>·<i>Φ</i> &nbsp;|&nbsp; 1 nhóm: <i>E</i><sub>q</sub> = <i>q</i>·<i>k</i><sub>r</sub>·<i>E</i><sub>s</sub> &nbsp;|&nbsp; 1 pha: <i>E</i> = 4,44·<i>f</i>·<i>W</i>·<i>k</i><sub>dq</sub>·<i>Φ</i>",
         "note": "Ghi nhớ: 1 bối chỉ nhân k<sub>n</sub>; từ 1 nhóm bối trở lên nhân đầy đủ k<sub>dq</sub> = k<sub>r</sub>·k<sub>n</sub>."
       }
     ]
@@ -431,17 +431,17 @@ window.SCB_FORMULAS = [
     "items": [
       {
         "name": "Tốc độ đồng bộ, Hệ số trượt & Tần số rôto",
-        "eq": "n<sub>1</sub> = 60f<sub>1</sub> / p &nbsp;·&nbsp; s = (n<sub>1</sub> − n) / n<sub>1</sub> &nbsp;·&nbsp; f<sub>2</sub> = s·f<sub>1</sub>",
+        "eq": "<i>n</i><sub>1</sub> = <span class=\"frac\"><span>60<i>f</i><sub>1</sub></span><span><i>p</i></span></span> &nbsp;·&nbsp; <i>s</i> = <span class=\"frac\"><span><i>n</i><sub>1</sub> − <i>n</i></span><span><i>n</i><sub>1</sub></span></span> &nbsp;·&nbsp; <i>f</i><sub>2</sub> = <i>s</i>·<i>f</i><sub>1</sub>",
         "note": "Động cơ: 0 < s < 1; Máy phát: s < 0; Hãm: s > 1. Luôn lấy p = (2p)/2!"
       },
       {
         "name": "Giản đồ công suất & Hệ số trượt theo công suất",
-        "eq": "P<sub>1</sub> →[−ΔP<sub>Cu1</sub>, −ΔP<sub>Fe</sub>]→ P<sub>đt</sub> →[−ΔP<sub>Cu2</sub>]→ P<sub>cơ</sub> →[−ΔP<sub>cơ</sub>, −ΔP<sub>f</sub>]→ P<sub>2</sub><br>ΔP<sub>Cu2</sub> = s·P<sub>đt</sub> &nbsp;·&nbsp; P<sub>cơ</sub> = (1−s)·P<sub>đt</sub> &nbsp;·&nbsp; P<sub>1</sub> = √3U<sub>1dI</sub><sub>1dcos</sub>φ = P<sub>đm</sub>/η",
+        "eq": "<i>P</i><sub>1</sub> →[−Δ<i>P</i><sub>Cu1</sub>, −Δ<i>P</i><sub>Fe</sub>]→ <i>P</i><sub>đt</sub> →[−Δ<i>P</i><sub>Cu2</sub>]→ <i>P</i><sub>cơ</sub> →[−Δ<i>P</i><sub>cơ</sub>, −Δ<i>P</i><sub>f</sub>]→ <i>P</i><sub>2</sub><br>Δ<i>P</i><sub>Cu2</sub> = <i>s</i>·<i>P</i><sub>đt</sub> &nbsp;·&nbsp; <i>P</i><sub>cơ</sub> = (1 − <i>s</i>)·<i>P</i><sub>đt</sub> &nbsp;·&nbsp; <i>P</i><sub>1</sub> = √3<i>U</i><sub>1d</sub><i>I</i><sub>1d</sub>cos<i>φ</i> = <span class=\"frac\"><span><i>P</i><sub>đm</sub></span><span><i>η</i></span></span>",
         "note": "Thần chú SCB: \"Một cục sắt điện từ bán một củ hai thì được P<sub>cơ</sub>, bỏ cơ thừa với phụ được P<sub>đm</sub>\". Đính chính SCB Tr.16: ΔP<sub>Cu1</sub> = 3·R₁·I<sub>1p</sub>² (chú ý I<sub>1p</sub> theo đấu Y/Δ)."
       },
       {
         "name": "Mô-men, Điện trở phụ rôto & Công thức Kloss",
-        "eq": "M<sub>đt</sub> = 9,55·P<sub>đt</sub>/n<sub>1</sub> = 9,55·P<sub>cơ</sub>/n &nbsp;·&nbsp; M<sub>đm</sub> = 9,55·P<sub>đm</sub>/n<sub>đm</sub><br>M ∝ U<sub>1</sub>² &nbsp;·&nbsp; r'<sub>f</sub> = r'<sub>2</sub>(s<sub>2</sub>/s<sub>1</sub> − 1) &nbsp;·&nbsp; M/M<sub>max</sub> = 2 / (s/s<sub>th</sub> + s<sub>th</sub>/s)",
+        "eq": "<i>M</i><sub>đt</sub> = 9,55·<span class=\"frac\"><span><i>P</i><sub>đt</sub></span><span><i>n</i><sub>1</sub></span></span> = 9,55·<span class=\"frac\"><span><i>P</i><sub>cơ</sub></span><span><i>n</i></span></span> &nbsp;·&nbsp; <i>M</i><sub>đm</sub> = 9,55·<span class=\"frac\"><span><i>P</i><sub>đm</sub></span><span><i>n</i><sub>đm</sub></span></span><br><i>M</i> ∝ <i>U</i><sub>1</sub><sup>2</sup> &nbsp;·&nbsp; <i>r</i>'<sub>f</sub> = <i>r</i>'<sub>2</sub>(<span class=\"frac\"><span><i>s</i><sub>2</sub></span><span><i>s</i><sub>1</sub></span></span> − 1) &nbsp;·&nbsp; <span class=\"frac\"><span><i>M</i></span><span><i>M</i><sub>max</sub></span></span> = <span class=\"frac\"><span>2</span><span><i>s</i>/<i>s</i><sub>th</sub> + <i>s</i><sub>th</sub>/<i>s</i></span></span>",
         "note": "M<sub>max</sub> KHÔNG phụ thuộc r'₂, chỉ tỉ lệ U₁². Thêm r'<sub>f</sub> vào rôto dây quấn giúp tăng s<sub>th</sub> và tăng M<sub>mm</sub> mà giữ nguyên M<sub>max</sub>."
       }
     ]
@@ -453,17 +453,17 @@ window.SCB_FORMULAS = [
     "items": [
       {
         "name": "Cấu tạo & Phân loại",
-        "eq": "n = n<sub>1</sub> = 60f/p (s = 0) &nbsp;|&nbsp; Stator = Phần ứng · Rotor = Phần cảm",
+        "eq": "<i>n</i> = <i>n</i><sub>1</sub> = <span class=\"frac\"><span>60<i>f</i></span><span><i>p</i></span></span> (<i>s</i> = 0) &nbsp;|&nbsp; Stator = Phần ứng · Rotor = Phần cảm",
         "note": "Cực ẩn: khe hở đều, tốc độ cao (2p = 2, 4, tuốc bin hơi). Cực lồi: khe hở không đều (x<sub>d</sub> > x<sub>q</sub>), tốc độ thấp (thủy điện)."
       },
       {
         "name": "Phương trình điện áp & Công suất điện từ",
-        "eq": "MF cực ẩn: <span class=\"dot\">U</span> = <span class=\"dot\">E</span><sub>0</sub> − j<span class=\"dot\">I</span>x<sub>đb</sub> − <span class=\"dot\">I</span>r<sub>ư</sub><br>P<sub>đt</sub>(MF) = P<sub>1</sub> − (ΔP<sub>cơ</sub> + ΔP<sub>t</sub> + ΔP<sub>f</sub>) &nbsp;|&nbsp; P<sub>đt</sub>(ĐC) = P<sub>1</sub> − (ΔP<sub>Cu</sub> + ΔP<sub>Fe</sub>)",
+        "eq": "MF cực ẩn: <span class=\"dot\"><i>U</i></span> = <span class=\"dot\"><i>E</i></span><sub>0</sub> − j<span class=\"dot\"><i>I</i></span><i>x</i><sub>đb</sub> − <span class=\"dot\"><i>I</i></span><i>r</i><sub>ư</sub><br><i>P</i><sub>đt</sub>(MF) = <i>P</i><sub>1</sub> − (Δ<i>P</i><sub>cơ</sub> + Δ<i>P</i><sub>t</sub> + Δ<i>P</i><sub>f</sub>) &nbsp;|&nbsp; <i>P</i><sub>đt</sub>(ĐC) = <i>P</i><sub>1</sub> − (Δ<i>P</i><sub>Cu</sub> + Δ<i>P</i><sub>Fe</sub>)",
         "note": "Phản ứng phần ứng phụ thuộc trị số & tính chất tải: R (ngang trục), L (dọc trục khử từ), C (dọc trục trợ từ)."
       },
       {
         "name": "Hòa đồng bộ & Điều chỉnh công suất P, Q",
-        "eq": "4 ĐK hòa //: U<sub>F</sub> = U<sub>L</sub> · f<sub>F</sub> = f<sub>L</sub> · Cùng thứ tự pha · Trùng pha (Δφ = 0)<br>Chỉnh P ↔ Công suất cơ P<sub>cơ</sub> &nbsp;|&nbsp; Chỉnh Q (MF & ĐC) ↔ Dòng kích thích I<sub>t</sub>",
+        "eq": "4 ĐK hòa //: <i>U</i><sub>F</sub> = <i>U</i><sub>L</sub> · <i>f</i><sub>F</sub> = <i>f</i><sub>L</sub> · Cùng thứ tự pha · Trùng pha (Δ<i>φ</i> = 0)<br>Chỉnh <i>P</i> ↔ Công suất cơ <i>P</i><sub>cơ</sub> &nbsp;|&nbsp; Chỉnh <i>Q</i> (MF &amp; ĐC) ↔ Dòng kích thích <i>I</i><sub>t</sub>",
         "note": "Hòa chính xác: bộ ánh sáng / điện từ. Tự đồng bộ: không cần so sánh áp, tần, pha. Mở máy ĐC ĐB: không đồng bộ, hòa đồng bộ, biến tần."
       }
     ]
@@ -478,8 +478,8 @@ window.SCB_FORMS = [
     "steps": [
       "<b>Bước 1 — Đọc loại máy:</b> Chốt ngay là <b>Máy phát (MF)</b> hay <b>Động cơ (ĐC)</b> để chọn bộ dấu (+) hay (−) và công thức I<sub>đm</sub>.",
       "<b>Bước 2 — Tính I<sub>đm</sub> & phân nhánh kích từ:</b> MF dùng I<sub>đm</sub> = P<sub>đm</sub>/U<sub>đm</sub>; ĐC dùng I<sub>đm</sub> = P<sub>đm</sub>/(ηU<sub>đm</sub>). Nếu kích từ // thì I<sub>t</sub> = U/R<sub>t</sub> rồi tính I<sub>ư</sub> = I<sub>đm</sub> ± I<sub>t</sub>.",
-      "<b>Bước 3 — Tính sức điện động E<sub>ư</sub>:</b> MF: E<sub>ư</sub> = U + I<sub>ưR</sub><sub>ư</sub> (+ 2ΔU<sub>tx</sub>); ĐC: E<sub>ư</sub> = U − I<sub>ưR</sub><sub>ư</sub> (− 2ΔU<sub>tx</sub>). Nếu có cuộn nối tiếp thì cộng thêm R<sub>nt</sub> vào ngoặc.",
-      "<b>Bước 4 — Tính P<sub>đt</sub>, M<sub>đt</sub>, M<sub>đm</sub>:</b> P<sub>đt</sub> = E<sub>ưI</sub><sub>ư</sub>; M<sub>đt</sub> = 9,55·P<sub>đt</sub>/n<sub>đm</sub>; M<sub>đm</sub> = 9,55·P<sub>đm</sub>/n<sub>đm</sub>.",
+      "<b>Bước 3 — Tính sức điện động E<sub>ư</sub>:</b> MF: E<sub>ư</sub> = U + I<sub>ư</sub>R<sub>ư</sub> (+ 2ΔU<sub>tx</sub>); ĐC: E<sub>ư</sub> = U − I<sub>ư</sub>R<sub>ư</sub> (− 2ΔU<sub>tx</sub>). Nếu có cuộn nối tiếp thì cộng thêm R<sub>nt</sub> vào ngoặc.",
+      "<b>Bước 4 — Tính P<sub>đt</sub>, M<sub>đt</sub>, M<sub>đm</sub>:</b> P<sub>đt</sub> = E<sub>ư</sub>I<sub>ư</sub>; M<sub>đt</sub> = 9,55·P<sub>đt</sub>/n<sub>đm</sub>; M<sub>đm</sub> = 9,55·P<sub>đm</sub>/n<sub>đm</sub>.",
       "<b>Bước 5 — Mở máy / Tốc độ (nếu hỏi):</b> I<sub>mm</sub> = U/R<sub>ư</sub>; R<sub>f</sub> = U/(k·I<sub>đm</sub>) − R<sub>ư</sub>; kiểm tra hợp lý 0 < η < 1 và E<sub>ư</sub> so với U."
     ]
   },
@@ -514,7 +514,7 @@ window.SCB_FORMS = [
     "steps": [
       "<b>Bước 1 — Đọc nhãn & chọn cách đấu:</b> So U<sub>dây lưới</sub> với nhãn U<sub>Y</sub>/U<sub>Δ</sub> (trùng số lớn đấu Y; trùng số nhỏ đấu Δ). Chỉ đấu Δ mới khởi động Y–Δ được.",
       "<b>Bước 2 — Tốc độ & trượt:</b> Lấy p = (2p)/2 → n<sub>1</sub> = 60f<sub>1</sub>/p → s = (n<sub>1</sub> − n)/n<sub>1</sub> → f<sub>2</sub> = s·f<sub>1</sub>. (Kiểm tra 0 < s < 1!).",
-      "<b>Bước 3 — Leo chuỗi công suất:</b> P<sub>1</sub> = P<sub>đm</sub>/η = √3U<sub>1dI</sub><sub>1dcos</sub>φ; đi từ trên xuống: P<sub>đt</sub> = P<sub>1</sub> − ΔP<sub>Cu1</sub> − ΔP<sub>Fe</sub>; hoặc đi ngược từ dưới lên: P<sub>đt</sub> = P<sub>2</sub> + ΔP<sub>cơ</sub> + ΔP<sub>f</sub> + ΔP<sub>Cu2</sub>.",
+      "<b>Bước 3 — Leo chuỗi công suất:</b> P<sub>1</sub> = P<sub>đm</sub>/η = √3U<sub>1d</sub>I<sub>1d</sub>cosφ; đi từ trên xuống: P<sub>đt</sub> = P<sub>1</sub> − ΔP<sub>Cu1</sub> − ΔP<sub>Fe</sub>; hoặc đi ngược từ dưới lên: P<sub>đt</sub> = P<sub>2</sub> + ΔP<sub>cơ</sub> + ΔP<sub>f</sub> + ΔP<sub>Cu2</sub>.",
       "<b>Bước 4 — Liên hệ trượt & Mô-men:</b> ΔP<sub>Cu2</sub> = s·P<sub>đt</sub>, P<sub>cơ</sub> = (1−s)·P<sub>đt</sub>; M<sub>đt</sub> = 9,55·P<sub>đt</sub>/n<sub>1</sub>; M<sub>đm</sub> = 9,55·P<sub>đm</sub>/n<sub>đm</sub>.",
       "<b>Bước 5 — Mở máy / Điện trở phụ:</b> Giảm áp k lần ⇒ I'<sub>mm</sub> = k·I<sub>mm</sub> nhưng <b>M'<sub>mm</sub> = k²·M<sub>mm</sub></b>. Rôto dây quấn: r'<sub>f</sub> = r'<sub>2</sub>(s<sub>2</sub>/s<sub>1</sub> − 1)."
     ]
@@ -536,7 +536,7 @@ window.SCB_FORMS = [
 window.SCB_TRAPS = [
   {
     "title": "Nhầm dấu E<sub>ư</sub> giữa Máy phát và Động cơ DC",
-    "desc": "Máy phát: E<sub>ư</sub> = U + I<sub>ưR</sub><sub>ư</sub> (E > U) và I<sub>ư</sub> = I + I<sub>t</sub>. Động cơ: E<sub>ư</sub> = U − I<sub>ưR</sub><sub>ư</sub> (E < U) và I<sub>ư</sub> = I − I<sub>t</sub>."
+    "desc": "Máy phát: E<sub>ư</sub> = U + I<sub>ư</sub>R<sub>ư</sub> (E > U) và I<sub>ư</sub> = I + I<sub>t</sub>. Động cơ: E<sub>ư</sub> = U − I<sub>ư</sub>R<sub>ư</sub> (E < U) và I<sub>ư</sub> = I − I<sub>t</sub>."
   },
   {
     "title": "Thay nhầm 2p vào công thức n₁ = 60f/p",
@@ -631,7 +631,7 @@ window.QUESTION_META = {
     "topicId": "mba_van_hanh",
     "isCalc": false,
     "inRealExam": true,
-    "tip": "P₂ là công suất tác dụng đầu ra thứ cấp: P₂ = √3·U<sub>2I</sub>₂cosφ₂ (3 pha) = β·S<sub>đm</sub>·cosφ₂.",
+    "tip": "P₂ là công suất tác dụng đầu ra thứ cấp: P₂ = √3·U<sub>2</sub>I<sub>2</sub>cosφ₂ (3 pha) = β·S<sub>đm</sub>·cosφ₂.",
     "hint": "MBA là máy điện tĩnh nên không có tổn hao cơ; công suất ra P₂ bằng công suất vào P₁ trừ đi tổn hao đồng ở hai cuộn dây và tổn hao sắt lõi thép."
   },
   "rd51kd:8": {
@@ -1156,7 +1156,7 @@ window.QUESTION_META = {
     "topicId": "mba_van_hanh",
     "isCalc": false,
     "inRealExam": true,
-    "tip": "P₂ = √3·U<sub>2I</sub>₂cosφ₂ = β·S<sub>đm</sub>·cosφ₂ (3 pha) — công suất tác dụng cấp ra tải.",
+    "tip": "P₂ = √3·U<sub>2</sub>I<sub>2</sub>cosφ₂ = β·S<sub>đm</sub>·cosφ₂ (3 pha) — công suất tác dụng cấp ra tải.",
     "hint": "Công suất ra P₂ của máy biến áp luôn nhỏ hơn công suất vào P₁ đúng bằng tổng 3 thành phần tổn hao đồng sơ cấp, sắt từ và đồng thứ cấp."
   },
   "4bcddd:13": {
@@ -1219,7 +1219,7 @@ window.QUESTION_META = {
     "topicId": "mba_van_hanh",
     "isCalc": false,
     "inRealExam": false,
-    "tip": "P₁ = P₂ + ΔP = P₂ + P₀ + β²P<sub>n</sub> = √3·U<sub>1I</sub>₁cosφ₁.",
+    "tip": "P₁ = P₂ + ΔP = P₂ + P₀ + β²P<sub>n</sub> = √3·U<sub>1</sub>I<sub>1</sub>cosφ₁.",
     "hint": "Bảo toàn công suất trong máy biến áp (không có bộ phận quay): công suất đầu vào sơ cấp P₁ bằng công suất đầu ra P₂ cộng tổng tổn hao điện từ."
   },
   "4bcddd:22": {
@@ -1555,7 +1555,7 @@ window.QUESTION_META = {
     "topicId": "kdb_toc_do_truot",
     "isCalc": false,
     "inRealExam": true,
-    "tip": "k<sub>e</sub> = E₁/E₂ = (W<sub>1k</sub><sub>dq1</sub>)/(W<sub>2k</sub><sub>dq2</sub>) (tỉ số sđđ 1 pha lúc đứng yên).",
+    "tip": "k<sub>e</sub> = E₁/E₂ = (W<sub>1</sub>k<sub>dq1</sub>)/(W<sub>2</sub>k<sub>dq2</sub>) (tỉ số sđđ 1 pha lúc đứng yên).",
     "hint": "Hệ số biến đổi sức điện động k<sub>e</sub> chỉ là tỉ số tích số vòng dây và hệ số dây quấn giữa 1 pha stator và 1 pha rotor (không chứa m₁, m₂)."
   },
   "dwapon:7": {
