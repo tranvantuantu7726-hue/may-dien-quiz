@@ -160,9 +160,9 @@
     .hub-hero {
       background: linear-gradient(135deg, #eef4ff 0%, #f0fdfa 100%);
       border: 1px solid #bfdbfe;
-      border-radius: 16px;
-      padding: 20px 20px 18px;
-      margin-bottom: 18px;
+      border-radius: 14px;
+      padding: 15px 18px;
+      margin-bottom: 14px;
       box-shadow: var(--shadow);
     }
     [data-theme="dark"] .hub-hero {
@@ -170,9 +170,9 @@
       border-color: rgba(96, 165, 250, 0.34);
     }
     .hub-hero h1 {
-      margin: 0 0 6px;
+      margin: 0;
       font-family: "Montserrat", "Be Vietnam Pro", sans-serif;
-      font-size: 21px;
+      font-size: 19.5px;
       font-weight: 800;
       color: #1e3a8a;
     }
@@ -365,7 +365,6 @@
     <main class="hub-main">
       <section class="hub-hero">
         <h1>Chọn môn ôn thi</h1>
-        <p>3 môn · 1.284 câu trắc nghiệm · Tự lưu tiến độ &amp; đồng bộ cài đặt</p>
       </section>
 
       <section class="subject-grid" aria-label="Danh sách môn học">
@@ -374,10 +373,9 @@
             <h2 class="card-title"><a class="card-link" href="#may-dien" data-subject="may-dien">Máy Điện</a></h2>
             <span class="card-count">185 câu</span>
           </div>
-          <p class="card-desc">Học hiểu theo sách SCB K23 (27 dạng), 5 chương trọng tâm, Đề thực chiến 30 phút và Sổ tay công thức.</p>
           <div class="card-foot">
             <div class="card-stats" id="stats-may-dien"></div>
-            <span class="card-enter" aria-hidden="true">Vào học →</span>
+            <span class="card-enter" aria-hidden="true">→</span>
           </div>
         </article>
 
@@ -386,10 +384,9 @@
             <h2 class="card-title"><a class="card-link" href="#dlcb" data-subject="dlcb">Đo Lường &amp; Cảm Biến</a></h2>
             <span class="card-count">843 câu</span>
           </div>
-          <p class="card-desc">SEME431744 · 12 chuyên đề Đo lường &amp; Cảm biến, đề GK C7–C10 Thầy Hiền, Đề mẫu CK 50 câu/75 phút &amp; SVG mạch cầu.</p>
           <div class="card-foot">
             <div class="card-stats" id="stats-dlcb"></div>
-            <span class="card-enter" aria-hidden="true">Vào học →</span>
+            <span class="card-enter" aria-hidden="true">→</span>
           </div>
         </article>
 
@@ -398,15 +395,12 @@
             <h2 class="card-title"><a class="card-link" href="#mdt1" data-subject="mdt1">Mạch Điện Tử 1</a></h2>
             <span class="card-count">256 câu</span>
           </div>
-          <p class="card-desc">ELEC230262 · 9 bộ đề thi CK thật 2023–2027 (kèm mạch điện &amp; Datasheet BJT), 111 câu Cô Ngà và Tờ A4 công thức.</p>
           <div class="card-foot">
             <div class="card-stats" id="stats-mdt1"></div>
-            <span class="card-enter" aria-hidden="true">Vào học →</span>
+            <span class="card-enter" aria-hidden="true">→</span>
           </div>
         </article>
       </section>
-
-      <p class="hub-foot-note">Chạm vào môn bất kỳ để bắt đầu · Bấm <strong>← Trang chủ</strong> ở góc trên trái để quay lại đổi môn.</p>
     </main>
   </div>
 
@@ -536,7 +530,6 @@
             if (mastered > 0) chips.push(`<span class="stat-chip ok">✓ Hiểu ${mastered}/164</span>`);
             if (drafts > 0) chips.push(`<span class="stat-chip resume">Đang làm dở</span>`);
           }
-          if (!chips.length) chips.push(`<span class="stat-chip">Sẵn sàng ôn tập</span>`);
           mdEl.innerHTML = chips.join("");
         }
 
@@ -553,7 +546,6 @@
             if (wrong > 0) chips.push(`<span class="stat-chip bad">✘ ${wrong} câu sai</span>`);
             else if (drafts > 0) chips.push(`<span class="stat-chip resume">Đang làm dở</span>`);
           }
-          if (!chips.length) chips.push(`<span class="stat-chip">Sẵn sàng ôn tập</span>`);
           dlEl.innerHTML = chips.join("");
         }
 
@@ -570,7 +562,6 @@
             if (wrong > 0) chips.push(`<span class="stat-chip bad">✘ ${wrong} câu sai</span>`);
             else if (drafts > 0) chips.push(`<span class="stat-chip resume">Đang làm dở</span>`);
           }
-          if (!chips.length) chips.push(`<span class="stat-chip">Sẵn sàng ôn tập</span>`);
           mdtEl.innerHTML = chips.join("");
         }
       }
