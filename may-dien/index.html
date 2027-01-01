@@ -1029,10 +1029,10 @@
   </form>
 </dialog>
 
-<script src="data.js?v=20270101b"></script>
-<script src="normalize.js?v=20270101b"></script>
-<script src="study-data.js?v=20270101b"></script>
-<script src="../guide/guide.js?v=20270101b"></script>
+<script src="data.js?v=20270101c"></script>
+<script src="normalize.js?v=20270101c"></script>
+<script src="study-data.js?v=20270101c"></script>
+<script src="../guide/guide.js?v=20270101c"></script>
 <script>
 const STORAGE_KEY = "maydien_hcmute_hub_v1";
 const SHARED_PREFS_KEY = "ute_quiz_shared_prefs_v1";
@@ -1350,16 +1350,25 @@ function shuffleArr(arr) {
 function hasOrderDependentOptions(optHtmls) {
   const clean = (optHtmls || []).map(s => String(s || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim());
   if (clean.some(t => /^[a-d]\s*[\/\)\.]\s+/i.test(t))) return true;
-  const pat = /(tất\s*cả(\s*(các\s*)?(ý|câu|phương\s*án|đáp\s*án|giá\s*trị|trường\s*hợp|nhận\s*định|phát\s*biểu|điều))?(\s*trên)?\s*(đều\s*)?(đúng|sai)|tất\s*cả\s*(các\s*)?(ý|câu|phương\s*án|đáp\s*án|giá\s*trị|phát\s*biểu|điều)\s*trên|cả\s*(2|3|4|hai|ba|bốn)(\s*(ý|câu|phương\s*án|đáp\s*án))?(\s*trên)?\s*(đều\s*)?(đúng|sai)|cả\s*(câu|ý|đáp\s*án|phương\s*án)?\s*[a-d]\s*(,|và|&)\s*(câu|ý|đáp\s*án|phương\s*án)?\s*[a-d]|(câu|đáp\s*án|phương\s*án|ý)\s+[a-d]\s*(,|và|&)\s*(câu|đáp\s*án|phương\s*án|ý)?\s*[a-d]|các\s*(ý|câu|phương\s*án|đáp\s*án|phát\s*biểu)\s*trên|không\s*(có\s*)?(câu|ý|đáp\s*án|phương\s*án)\s*nào|chỉ\s*(có\s*)?(câu|ý|đáp\s*án)\s*[a-d]|^[a-d]\s*(,|và|&)\s*[a-d]\s*(đều\s*)?(đúng|sai)?\.?$|^(cả\s*)?[a-d]\s*,\s*[a-d]\s*(và|,)\s*[a-d]|đáp\s*án\s*khác|phương\s*án\s*khác|ý\s*khác)/i;
+  const pat = /(tất\s*cả(\s*(các\s*)?(ý|câu|phương\s*án|đáp\s*án|lựa\s*chọn|giá\s*trị|trường\s*hợp|nhận\s*định|phát\s*biểu|điều))?(\s*trên)?\s*(đều\s*)?(đúng|sai)|tất\s*cả\s*(các\s*)?(ý|câu|phương\s*án|đáp\s*án|lựa\s*chọn|giá\s*trị|phát\s*biểu|điều)\s*trên|cả\s*(2|3|4|hai|ba|bốn)(\s*(ý|câu|phương\s*án|đáp\s*án|lựa\s*chọn|mạch|trường\s*hợp))?(\s*trên)?\s*(đều\b|đúng|sai|trên)|cả\s*(câu|ý|đáp\s*án|phương\s*án)?\s*[\(\[]?[a-d][\)\]]?\s*(,|và|&)\s*(câu|ý|đáp\s*án|phương\s*án)?\s*[\(\[]?[a-d][\)\]]?|(câu|đáp\s*án|phương\s*án|ý)\s+[\(\[]?[a-d][\)\]]?\s*(,|và|&)\s*(câu|ý|đáp\s*án|phương\s*án)?\s*[\(\[]?[a-d][\)\]]?|các\s*(ý|câu|phương\s*án|đáp\s*án|lựa\s*chọn|phát\s*biểu|nhận\s*định)\s*trên|không\s*(có\s*)?(câu|ý|đáp\s*án|phương\s*án|lựa\s*chọn|cái)\s*(nào|đúng|sai)|chỉ\s*(có\s*)?(câu|ý|đáp\s*án|phương\s*án)\s*[\(\[]?[a-d][\)\]]?|^[\(\[]?[a-d][\)\]]?\s*(,|và|&)\s*[\(\[]?[a-d][\)\]]?\s*(đều\s*)?(đúng|sai)?\.?$|^(cả\s*)?[\(\[]?[a-d][\)\]]?\s*,\s*[\(\[]?[a-d][\)\]]?\s*(và|,|&)\s*[\(\[]?[a-d][\)\]]?|(đáp\s*án|phương\s*án|kết\s*quả|lựa\s*chọn|ý)\s*khác)/i;
   return clean.some(t => pat.test(t));
 }
 
 function buildOptOrderForQ(q, shuffleOpt) {
   if (q.type !== "mcq") return null;
   const ks = q.opts.map(o => o.k);
-  if (!shuffleOpt) return ks;
+  if (!shuffleOpt || q.lockOptions) return ks;
   if (hasOrderDependentOptions(q.opts.map(o => o.html))) return ks;
   return shuffleArr(ks);
+}
+
+function enforceLockedOptionOrders(sess, qs) {
+  if (!sess || !sess.optOrders) return;
+  (qs || []).forEach(q => {
+    if (q.type === "mcq" && (q.lockOptions || hasOrderDependentOptions(q.opts.map(o => o.html)))) {
+      sess.optOrders[q.id] = q.opts.map(o => o.k);
+    }
+  });
 }
 
 function buildOrders(questions, shuffleQ, shuffleOpt) {
@@ -1448,6 +1457,7 @@ function startMixExam(resume) {
     if (!session.submitted) session.mode = p.grading;
     session.view = p.layout;
     session.rawAzota = p.showOrig;
+    enforceLockedOptionOrders(session, session.mixQuestions || []);
     persistDraft();
   } else {
     const qs = generateMixQuestions(store.mixCfg);
@@ -1481,6 +1491,7 @@ function openExam(examId, resume) {
     if (!session.submitted) session.mode = p.grading;
     session.view = p.layout;
     session.rawAzota = p.showOrig;
+    enforceLockedOptionOrders(session, exam.questions);
     persistDraft();
   } else {
     const { order, optOrders } = buildOrders(exam.questions, p.shuffleQ, p.shuffleO);

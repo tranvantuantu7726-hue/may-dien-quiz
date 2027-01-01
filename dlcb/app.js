@@ -280,10 +280,11 @@
   }
 
   function hasOrderDependentOptions(q) {
+    if (q && q.lockOptions) return true;
     const opts = (q && q.options) || [];
     const clean = opts.map(o => String(typeof o === "string" ? o : (o && o.text) || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim());
     if (clean.some(t => /^[a-d]\s*[\/\)\.]\s+/i.test(t))) return true;
-    const pat = /(tất\s*cả(\s*(các\s*)?(ý|câu|phương\s*án|đáp\s*án|giá\s*trị|trường\s*hợp|nhận\s*định|phát\s*biểu|điều))?(\s*trên)?\s*(đều\s*)?(đúng|sai)|tất\s*cả\s*(các\s*)?(ý|câu|phương\s*án|đáp\s*án|giá\s*trị|phát\s*biểu|điều)\s*trên|cả\s*(2|3|4|hai|ba|bốn)(\s*(ý|câu|phương\s*án|đáp\s*án))?(\s*trên)?\s*(đều\s*)?(đúng|sai)|cả\s*(câu|ý|đáp\s*án|phương\s*án)?\s*[a-d]\s*(,|và|&)\s*(câu|ý|đáp\s*án|phương\s*án)?\s*[a-d]|(câu|đáp\s*án|phương\s*án|ý)\s+[a-d]\s*(,|và|&)\s*(câu|đáp\s*án|phương\s*án|ý)?\s*[a-d]|các\s*(ý|câu|phương\s*án|đáp\s*án|phát\s*biểu)\s*trên|không\s*(có\s*)?(câu|ý|đáp\s*án|phương\s*án)\s*nào|chỉ\s*(có\s*)?(câu|ý|đáp\s*án)\s*[a-d]|^[a-d]\s*(,|và|&)\s*[a-d]\s*(đều\s*)?(đúng|sai)?\.?$|^(cả\s*)?[a-d]\s*,\s*[a-d]\s*(và|,)\s*[a-d]|đáp\s*án\s*khác|phương\s*án\s*khác|ý\s*khác)/i;
+    const pat = /(tất\s*cả(\s*(các\s*)?(ý|câu|phương\s*án|đáp\s*án|lựa\s*chọn|giá\s*trị|trường\s*hợp|nhận\s*định|phát\s*biểu|điều))?(\s*trên)?\s*(đều\s*)?(đúng|sai)|tất\s*cả\s*(các\s*)?(ý|câu|phương\s*án|đáp\s*án|lựa\s*chọn|giá\s*trị|phát\s*biểu|điều)\s*trên|cả\s*(2|3|4|hai|ba|bốn)(\s*(ý|câu|phương\s*án|đáp\s*án|lựa\s*chọn|mạch|trường\s*hợp))?(\s*trên)?\s*(đều\b|đúng|sai|trên)|cả\s*(câu|ý|đáp\s*án|phương\s*án)?\s*[\(\[]?[a-d][\)\]]?\s*(,|và|&)\s*(câu|ý|đáp\s*án|phương\s*án)?\s*[\(\[]?[a-d][\)\]]?|(câu|đáp\s*án|phương\s*án|ý)\s+[\(\[]?[a-d][\)\]]?\s*(,|và|&)\s*(câu|ý|đáp\s*án|phương\s*án)?\s*[\(\[]?[a-d][\)\]]?|các\s*(ý|câu|phương\s*án|đáp\s*án|lựa\s*chọn|phát\s*biểu|nhận\s*định)\s*trên|không\s*(có\s*)?(câu|ý|đáp\s*án|phương\s*án|lựa\s*chọn|cái)\s*(nào|đúng|sai)|chỉ\s*(có\s*)?(câu|ý|đáp\s*án|phương\s*án)\s*[\(\[]?[a-d][\)\]]?|^[\(\[]?[a-d][\)\]]?\s*(,|và|&)\s*[\(\[]?[a-d][\)\]]?\s*(đều\s*)?(đúng|sai)?\.?$|^(cả\s*)?[\(\[]?[a-d][\)\]]?\s*,\s*[\(\[]?[a-d][\)\]]?\s*(và|,|&)\s*[\(\[]?[a-d][\)\]]?|(đáp\s*án|phương\s*án|kết\s*quả|lựa\s*chọn|ý)\s*khác)/i;
     return clean.some(t => pat.test(t));
   }
 
@@ -291,6 +292,16 @@
     const base = [0, 1, 2, 3];
     if (!shuffleO || hasOrderDependentOptions(q)) return base;
     return shuffleArr(base);
+  }
+
+  function enforceLockedOptionOrders(sess) {
+    if (!sess || !Array.isArray(sess.items)) return;
+    sess.items.forEach(it => {
+      const entry = Q_MAP[it.id];
+      if (entry && hasOrderDependentOptions(entry.q)) {
+        it.optOrder = [0, 1, 2, 3];
+      }
+    });
   }
 
   // Group-preserving shuffle (keeps calculation clusters contiguous!)
@@ -419,6 +430,7 @@
       applyTheme();
       applyFontScale();
       session = saved;
+      enforceLockedOptionOrders(session);
       if (typeof store.prefs.lockFormulas === "boolean") session.lockFormulas = store.prefs.lockFormulas;
       filterMode = "all";
       view = "exam";
@@ -539,6 +551,7 @@
     applyTheme();
     applyFontScale();
     session = saved;
+    enforceLockedOptionOrders(session);
     if (typeof store.prefs.lockFormulas === "boolean") session.lockFormulas = store.prefs.lockFormulas;
     filterMode = "all";
     view = "exam";

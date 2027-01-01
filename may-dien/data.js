@@ -220,20 +220,19 @@ window.EXAM_SETS = [
           },
           {
             "k": "b",
-            "html": "<span class=\"math\">η% = <span class=\"frac\"><span>P<sub>1</sub></span><span>P<sub>2</sub></span></span> · 100</span>"
+            "html": "<span class=\"math\">η% = (1 − <span class=\"frac\"><span>P<sub>0</sub> + p<sub>cu.t</sub> + I<sub>ư</sub>²R<sub>ư</sub> + p<sub>tx</sub> + p<sub>f</sub></span><span>U(I<sub>ư</sub> + I<sub>t</sub>)</span></span>) · 100</span>"
           },
           {
             "k": "c",
-            "html": "<span class=\"math\">η% = (1 − <span class=\"frac\"><span>P<sub>0</sub> + p<sub>cu.t</sub> + I<sub>ư</sub>²R<sub>ư</sub> + p<sub>tx</sub> + p<sub>f</sub></span><span>U(I<sub>ư</sub> + I<sub>t</sub>)</span></span>) · 100</span>"
+            "html": "<span class=\"math\">η% = <span class=\"frac\"><span>P<sub>1</sub></span><span>P<sub>2</sub></span></span> · 100</span>"
           },
           {
             "k": "d",
             "html": "Cả câu a và câu b đều đúng."
           }
         ],
-        "ans": "a",
-        "exp": "Công thức định nghĩa hiệu suất động cơ: <strong>η% = (P<sub>2</sub> / P<sub>1</sub>) × 100%</strong>. Ngoài ra dạng khai triển <strong>η% = [1 − (P<sub>0</sub> + p<sub>cu.t</sub> + I<sub>ư</sub>²R<sub>ư</sub> + p<sub>tx</sub> + p<sub>f</sub>) / U(I<sub>ư</sub> + I<sub>t</sub>)] × 100%</strong> cũng đúng cho động cơ kích từ song song.",
-        "warn": "Cảnh báo lỗi trộn đáp án trên Azota: Trong đề gốc chưa trộn, câu (a) và câu (c) đứng cạnh nhau ở vị trí a và b nên đáp án gốc là 'Cả câu a và câu b đều đúng'. Khi Azota đảo vị trí, câu b hiện tại lại là P₁/P₂ (sai)!"
+        "ans": "d",
+        "exp": "Công thức định nghĩa hiệu suất động cơ: <strong>η% = (P<sub>2</sub> / P<sub>1</sub>) × 100%</strong>. Ngoài ra dạng khai triển <strong>η% = [1 − (P<sub>0</sub> + p<sub>cu.t</sub> + I<sub>ư</sub>²R<sub>ư</sub> + p<sub>tx</sub> + p<sub>f</sub>) / U(I<sub>ư</sub> + I<sub>t</sub>)] × 100%</strong> cũng đúng cho động cơ kích từ song song."
       },
       {
         "id": 10,
@@ -345,24 +344,23 @@ window.EXAM_SETS = [
         "opts": [
           {
             "k": "a",
-            "html": "Cả câu a và c đều đúng."
+            "html": "P<sub>1</sub> = P<sub>đt</sub> + Δp<sub>cu1</sub> + Δp<sub>fe</sub>"
           },
           {
             "k": "b",
-            "html": "P<sub>1</sub> = P<sub>2</sub> + Δp<sub>cơ</sub> + Δp<sub>f</sub> + Δp<sub>cu2</sub>"
-          },
-          {
-            "k": "c",
             "html": "P<sub>1</sub> = P<sub>2</sub> + Δp<sub>cơ</sub> + Δp<sub>f</sub> + Δp<sub>cu2</sub> + Δp<sub>cu1</sub> + Δp<sub>fe</sub>"
           },
           {
+            "k": "c",
+            "html": "P<sub>1</sub> = P<sub>2</sub> + Δp<sub>cơ</sub> + Δp<sub>f</sub> + Δp<sub>cu2</sub>"
+          },
+          {
             "k": "d",
-            "html": "P<sub>1</sub> = P<sub>đt</sub> + Δp<sub>cu1</sub> + Δp<sub>fe</sub>"
+            "html": "Cả câu a và câu b đều đúng."
           }
         ],
-        "ans": "a",
-        "exp": "Theo giản đồ năng lượng ĐC KĐB, công suất tác dụng lấy từ lưới P<sub>1</sub> có hai dạng biểu diễn tương đương đều đúng:<br>• <strong>P<sub>1</sub> = P<sub>đt</sub> + Δp<sub>cu1</sub> + Δp<sub>fe</sub></strong><br>• <strong>P<sub>1</sub> = P<sub>2</sub> + Δp<sub>cơ</sub> + Δp<sub>f</sub> + Δp<sub>cu2</sub> + Δp<sub>cu1</sub> + Δp<sub>fe</sub></strong>.",
-        "warn": "Cảnh báo lỗi trộn đáp án trên Azota: Đề gốc đặt 2 biểu thức đúng ở (a) và (c), còn 'Cả câu a và c đều đúng' là đáp án đúng (d) — khi Azota trộn câu hỏi đã đẩy dòng này lên vị trí (a)!"
+        "ans": "d",
+        "exp": "Theo giản đồ năng lượng ĐC KĐB, công suất tác dụng lấy từ lưới P<sub>1</sub> có hai dạng biểu diễn tương đương đều đúng:<br>• <strong>P<sub>1</sub> = P<sub>đt</sub> + Δp<sub>cu1</sub> + Δp<sub>fe</sub></strong><br>• <strong>P<sub>1</sub> = P<sub>2</sub> + Δp<sub>cơ</sub> + Δp<sub>f</sub> + Δp<sub>cu2</sub> + Δp<sub>cu1</sub> + Δp<sub>fe</sub></strong>."
       },
       {
         "id": 15,
@@ -371,24 +369,23 @@ window.EXAM_SETS = [
         "opts": [
           {
             "k": "a",
-            "html": "<span class=\"math\">k<sub>r</sub> = <span class=\"frac\"><span>sin(qα/2)</span><span>q · sin(α/2)</span></span> · sin<span class=\"frac\"><span>βπ</span><span>2</span></span></span>"
-          },
-          {
-            "k": "b",
             "html": "<span class=\"math\">k<sub>r</sub> = <span class=\"frac\"><span>sin(qα/2)</span><span>q · sin(α/2)</span></span></span>"
           },
           {
+            "k": "b",
+            "html": "<span class=\"math\">k<sub>r</sub> = <span class=\"frac\"><span>E<sub>q</sub></span><span>q · E<sub>s</sub></span></span></span>"
+          },
+          {
             "k": "c",
-            "html": "Cả câu a và b đều đúng."
+            "html": "<span class=\"math\">k<sub>r</sub> = <span class=\"frac\"><span>sin(qα/2)</span><span>q · sin(α/2)</span></span> · sin<span class=\"frac\"><span>βπ</span><span>2</span></span></span>"
           },
           {
             "k": "d",
-            "html": "<span class=\"math\">k<sub>r</sub> = <span class=\"frac\"><span>E<sub>q</sub></span><span>q · E<sub>s</sub></span></span></span>"
+            "html": "Cả câu a và câu b đều đúng."
           }
         ],
-        "ans": "b",
-        "exp": "Hệ số quấn rải <strong>k<sub>r</sub> = E<sub>q</sub> / (q·E<sub>s</sub>) = sin(qα/2) / [q·sin(α/2)]</strong> (cả hai dạng định nghĩa và lượng giác đều đúng; còn tích k<sub>r</sub>·k<sub>n</sub> là hệ số dây quấn k<sub>dq</sub>).",
-        "warn": "Cảnh báo lỗi trộn đáp án trên Azota: 'Cả câu a và b đều đúng' xuất phát từ đề gốc đặt 2 công thức đúng kᵣ = E<sub>q</sub>/(qE<sub>s</sub>) và sin(qα/2)/[q sin(α/2)] ở vị trí a và b."
+        "ans": "d",
+        "exp": "Hệ số quấn rải <strong>k<sub>r</sub> = E<sub>q</sub> / (q·E<sub>s</sub>) = sin(qα/2) / [q·sin(α/2)]</strong> (cả hai dạng định nghĩa và lượng giác đều đúng; còn tích k<sub>r</sub>·k<sub>n</sub> là hệ số dây quấn k<sub>dq</sub>)."
       },
       {
         "id": 16,
@@ -500,24 +497,23 @@ window.EXAM_SETS = [
         "opts": [
           {
             "k": "a",
-            "html": "<span class=\"math\">M<sub>mm</sub> = <span class=\"frac\"><span>p m<sub>1</sub> U<sub>1</sub>² r<sub>2</sub>'</span><span>2πf<sub>1</sub> [(r<sub>1</sub> + σ<sub>1r</sub><sub>2</sub>')² + (x<sub>1</sub> + σ<sub>1x</sub><sub>2</sub>')²]</span></span></span>"
-          },
-          {
-            "k": "b",
             "html": "<span class=\"math\">M<sub>đt</sub> = <span class=\"frac\"><span>p m<sub>1</sub> U<sub>1</sub>² (r<sub>2</sub>'/s)</span><span>2πf<sub>1</sub> [(r<sub>1</sub> + σ<sub>1r</sub><sub>2</sub>'/s)² + (x<sub>1</sub> + σ<sub>1x</sub><sub>2</sub>')²]</span></span></span>"
           },
           {
+            "k": "b",
+            "html": "<span class=\"math\">M<sub>đt</sub> = <span class=\"frac\"><span>p m<sub>1</sub> U<sub>1</sub>² (R<sub>2</sub>'/s)</span><span>2πf<sub>1</sub> [(R<sub>1</sub> + R<sub>2</sub>'/s)² + (X<sub>1</sub> + X<sub>2</sub>')²]</span></span></span>"
+          },
+          {
             "k": "c",
-            "html": "Cả câu a và b đều đúng."
+            "html": "<span class=\"math\">M<sub>mm</sub> = <span class=\"frac\"><span>p m<sub>1</sub> U<sub>1</sub>² r<sub>2</sub>'</span><span>2πf<sub>1</sub> [(r<sub>1</sub> + σ<sub>1r</sub><sub>2</sub>')² + (x<sub>1</sub> + σ<sub>1x</sub><sub>2</sub>')²]</span></span></span>"
           },
           {
             "k": "d",
-            "html": "<span class=\"math\">M<sub>đt</sub> = <span class=\"frac\"><span>p m<sub>1</sub> U<sub>1</sub>² (R<sub>2</sub>'/s)</span><span>2πf<sub>1</sub> [(R<sub>1</sub> + R<sub>2</sub>'/s)² + (X<sub>1</sub> + X<sub>2</sub>')²]</span></span></span>"
+            "html": "Cả câu a và câu b đều đúng."
           }
         ],
-        "ans": "b",
-        "exp": "Công thức chính xác của mô-men điện từ M<sub>đt</sub> theo mạch thay thế hình L có hệ số σ<sub>1</sub>: <strong>M<sub>đt</sub> = p·m<sub>1</sub>·U<sub>1</sub>²·(r<sub>2</sub>'/s) / {2πf<sub>1</sub>[(r<sub>1</sub> + σ<sub>1r</sub><sub>2</sub>'/s)² + (x<sub>1</sub> + σ<sub>1x</sub><sub>2</sub>')²]}</strong>; dạng gần đúng khi lấy σ<sub>1</sub> ≈ 1 cũng đúng. Tránh nhầm với công thức không có hệ số trượt s — đó là mô-men <em>mở máy</em> M<sub>mm</sub> (ứng với s = 1).",
-        "warn": "Cảnh báo lỗi trộn đáp án trên Azota: Đề gốc thường đặt cả (b) và (d) ở vị trí a và b nên có đáp án 'Cả câu a và b đều đúng'."
+        "ans": "d",
+        "exp": "Công thức chính xác của mô-men điện từ M<sub>đt</sub> theo mạch thay thế hình L có hệ số σ<sub>1</sub>: <strong>M<sub>đt</sub> = p·m<sub>1</sub>·U<sub>1</sub>²·(r<sub>2</sub>'/s) / {2πf<sub>1</sub>[(r<sub>1</sub> + σ<sub>1r</sub><sub>2</sub>'/s)² + (x<sub>1</sub> + σ<sub>1x</sub><sub>2</sub>')²]}</strong>; dạng gần đúng khi lấy σ<sub>1</sub> ≈ 1 cũng đúng. Tránh nhầm với công thức không có hệ số trượt s — đó là mô-men <em>mở máy</em> M<sub>mm</sub> (ứng với s = 1)."
       }
     ]
   },
@@ -616,18 +612,18 @@ window.EXAM_SETS = [
           },
           {
             "k": "b",
-            "html": "Cả câu a và câu c đều đúng."
-          },
-          {
-            "k": "c",
             "html": "<span class=\"math\">η% = (1 − <span class=\"frac\"><span>ΣΔP</span><span>P<sub>1</sub></span></span>) · 100</span>"
           },
           {
-            "k": "d",
+            "k": "c",
             "html": "<span class=\"math\">η% = <span class=\"frac\"><span>P<sub>1</sub></span><span>P<sub>2</sub></span></span> · 100</span>"
+          },
+          {
+            "k": "d",
+            "html": "Cả câu a và câu b đều đúng."
           }
         ],
-        "ans": "b",
+        "ans": "d",
         "exp": "Hiệu suất động cơ điện một chiều được tính theo hai dạng tương đương đều đúng: <strong>η% = (P<sub>2</sub> / P<sub>1</sub>)·100</strong> và <strong>η% = (1 − ΣΔP / P<sub>1</sub>)·100</strong>."
       },
       {
@@ -770,11 +766,11 @@ window.EXAM_SETS = [
           },
           {
             "k": "c",
-            "html": "Cả câu a và câu b đều đúng."
+            "html": "P<sub>đt</sub> = P<sub>2</sub> + (Δp<sub>cơ</sub> + Δp<sub>fe</sub>)."
           },
           {
             "k": "d",
-            "html": "P<sub>đt</sub> = P<sub>2</sub> + (Δp<sub>cơ</sub> + Δp<sub>fe</sub>)."
+            "html": "Cả câu a và câu b đều đúng."
           }
         ],
         "ans": "b",
@@ -1208,10 +1204,10 @@ window.EXAM_SETS = [
           },
           {
             "k": "d",
-            "html": "Cả câu b và c đều đúng."
+            "html": "Cả câu a và câu b đều đúng."
           }
         ],
-        "ans": "a",
+        "ans": "d",
         "exp": "Từ thông tổng do cực từ chính sinh ra gồm từ thông chính qua khe hở Φ<sub>0</sub> và từ thông tản Φ<sub>σ</sub>: <strong>Φ<sub>C</sub> = Φ<sub>0</sub> + Φ<sub>σ</sub> = σ<sub>t</sub>·Φ<sub>0</sub></strong> (với hệ số từ tản cực từ σ<sub>t</sub> = Φ<sub>C</sub>/Φ<sub>0</sub> &gt; 1)."
       },
       {
@@ -1247,22 +1243,22 @@ window.EXAM_SETS = [
         "opts": [
           {
             "k": "a",
-            "html": "Cả câu b và c đều đúng."
-          },
-          {
-            "k": "b",
             "html": "<span class=\"math\">I<sub>đm</sub> = <span class=\"frac\"><span>P<sub>đm</sub></span><span>U<sub>đm</sub> · η<sub>đm</sub></span></span></span>"
           },
           {
-            "k": "c",
+            "k": "b",
             "html": "<span class=\"math\">I<sub>đm</sub> = <span class=\"frac\"><span>P<sub>đm</sub></span><span>U<sub>đm</sub></span></span></span>"
           },
           {
-            "k": "d",
+            "k": "c",
             "html": "<span class=\"math\">I<sub>đm</sub> = <span class=\"frac\"><span>P<sub>đm</sub> · η<sub>đm</sub></span><span>U<sub>đm</sub></span></span></span>"
+          },
+          {
+            "k": "d",
+            "html": "Cả câu a và câu b đều đúng."
           }
         ],
-        "ans": "b",
+        "ans": "a",
         "exp": "Với <strong>động cơ</strong>, P<sub>đm</sub> là công suất cơ đầu trục P<sub>2</sub> ⇒ P<sub>1</sub> = P<sub>đm</sub> / η<sub>đm</sub> = U<sub>đm</sub>·I<sub>đm</sub> ⇒ <strong>I<sub>đm</sub> = P<sub>đm</sub> / (U<sub>đm</sub>·η<sub>đm</sub>)</strong>."
       },
       {
@@ -1454,18 +1450,18 @@ window.EXAM_SETS = [
           },
           {
             "k": "b",
-            "html": "Cả câu a và câu c đều đúng."
-          },
-          {
-            "k": "c",
             "html": "<span class=\"math\">M<sub>đt</sub> = <span class=\"frac\"><span>P<sub>đt</sub></span><span>ω</span></span> = 9,55 · <span class=\"frac\"><span>E<sub>ư</sub> I<sub>ư</sub></span><span>n</span></span></span>"
           },
           {
-            "k": "d",
+            "k": "c",
             "html": "<span class=\"math\">M<sub>đt</sub> = C<sub>e</sub> Φ n</span>"
+          },
+          {
+            "k": "d",
+            "html": "Cả câu a và câu b đều đúng."
           }
         ],
-        "ans": "b",
+        "ans": "d",
         "exp": "Mô-men điện từ của động cơ điện một chiều có hai dạng biểu thức tương đương đều đúng: <strong>M<sub>đt</sub> = C<sub>M</sub>·Φ·I<sub>ư</sub></strong> và <strong>M<sub>đt</sub> = P<sub>đt</sub> / ω = 9,55 · E<sub>ư</sub>·I<sub>ư</sub> / n</strong>."
       },
       {
@@ -1707,20 +1703,19 @@ window.EXAM_SETS = [
           },
           {
             "k": "b",
-            "html": "Công suất đầu vào của máy điện P<sub>1đm</sub>."
-          },
-          {
-            "k": "c",
             "html": "Công suất ở đầu trục của động cơ điện P<sub>đm</sub>."
           },
           {
+            "k": "c",
+            "html": "Công suất đầu vào của máy điện P<sub>1đm</sub>."
+          },
+          {
             "k": "d",
-            "html": "Cả câu c và b đều đúng."
+            "html": "Cả câu a và câu b đều đúng."
           }
         ],
-        "ans": "c",
-        "exp": "Công suất định mức P<sub>đm</sub> ghi trên nhãn máy điện luôn là <strong>công suất có ích đầu ra (P<sub>2</sub>)</strong>: với <strong>máy phát</strong> là công suất điện ở đầu cực, còn với <strong>động cơ</strong> là công suất cơ ở đầu trục (cả hai phát biểu này đều đúng).",
-        "warn": "Cảnh báo lỗi trộn đáp án trên Azota: Đề gốc đặt 2 ý đúng (đầu cực máy phát & đầu trục động cơ) ở vị trí b và c rồi có đáp án 'Cả câu c và b đều đúng'. Khi Azota trộn đáp án đã đẩy ý đúng (a) lên đầu và đưa ý sai (P1đm) vào vị trí b!"
+        "ans": "d",
+        "exp": "Công suất định mức P<sub>đm</sub> ghi trên nhãn máy điện luôn là <strong>công suất có ích đầu ra (P<sub>2</sub>)</strong>: với <strong>máy phát</strong> là công suất điện ở đầu cực, còn với <strong>động cơ</strong> là công suất cơ ở đầu trục (cả hai phát biểu này đều đúng)."
       },
       {
         "id": 48,
@@ -1762,14 +1757,14 @@ window.EXAM_SETS = [
           },
           {
             "k": "c",
-            "html": "Câu a, b đúng."
+            "html": "Máy điện tĩnh: Các loại máy biến áp.<br>Máy điện quay:<br>• Máy điện DC: Các động cơ điện DC, các máy phát điện DC.<br>• Máy điện AC: Máy điện không đồng bộ (động cơ, máy phát KĐB); Máy điện đồng bộ (động cơ, máy phát đồng bộ)."
           },
           {
             "k": "d",
-            "html": "Máy điện tĩnh: Các loại máy biến áp.<br>Máy điện quay:<br>• Máy điện DC: Các động cơ điện DC, các máy phát điện DC.<br>• Máy điện AC: Máy điện không đồng bộ (động cơ, máy phát KĐB); Máy điện đồng bộ (động cơ, máy phát đồng bộ)."
+            "html": "Cả câu a và câu b đều đúng."
           }
         ],
-        "ans": "d",
+        "ans": "c",
         "exp": "Sơ đồ phân loại đầy đủ và chính xác nhất theo Giáo trình Máy điện HCMUTE gồm: <strong>Máy điện tĩnh</strong> (các loại máy biến áp) và <strong>Máy điện quay</strong> (Máy điện DC gồm động cơ/máy phát DC; Máy điện AC gồm máy điện không đồng bộ và máy điện đồng bộ)."
       },
       {
@@ -1818,18 +1813,18 @@ window.EXAM_SETS = [
           },
           {
             "k": "b",
-            "html": "Cả 3 câu đều đúng."
-          },
-          {
-            "k": "c",
             "html": "<span class=\"math\">U<sub>nx</sub>% = √(U<sub>n</sub>%² − U<sub>nr</sub>%²)</span>"
           },
           {
-            "k": "d",
+            "k": "c",
             "html": "<span class=\"math\">U<sub>nx</sub>% = U<sub>n</sub>% · sinφ<sub>n</sub></span>"
+          },
+          {
+            "k": "d",
+            "html": "Cả 3 câu đều đúng."
           }
         ],
-        "ans": "b",
+        "ans": "d",
         "exp": "Thành phần điện kháng của điện áp ngắn mạch phần trăm có 3 cách tính tương đương: <strong>U<sub>nx</sub>% = (I<sub>1đm</sub>X<sub>n</sub>/U<sub>1đm</sub>)·100% = U<sub>n</sub>%·sinφ<sub>n</sub> = √(U<sub>n</sub>%² − U<sub>nr</sub>%²)</strong> → Cả 3 đều đúng."
       },
       {
@@ -1865,22 +1860,22 @@ window.EXAM_SETS = [
         "opts": [
           {
             "k": "a",
-            "html": "Cả câu b và c đều đúng."
-          },
-          {
-            "k": "b",
             "html": "<span class=\"math\">I<sub>1đm</sub> = <span class=\"frac\"><span>S<sub>đm</sub></span><span>U<sub>1đm</sub></span></span> ; &nbsp; I<sub>2đm</sub> = <span class=\"frac\"><span>S<sub>đm</sub></span><span>U<sub>2đm</sub></span></span>.</span>"
           },
           {
-            "k": "c",
+            "k": "b",
             "html": "<span class=\"math\">I<sub>1đm</sub> = <span class=\"frac\"><span>S<sub>đm</sub></span><span>√3 · U<sub>1đm</sub></span></span> ; &nbsp; I<sub>2đm</sub> = <span class=\"frac\"><span>S<sub>đm</sub></span><span>√3 · U<sub>2đm</sub></span></span></span>"
           },
           {
-            "k": "d",
+            "k": "c",
             "html": "<span class=\"math\">I<sub>1đm</sub> = <span class=\"frac\"><span>P<sub>đm</sub></span><span>U<sub>1đm</sub></span></span></span>"
+          },
+          {
+            "k": "d",
+            "html": "Cả câu a và câu b đều đúng."
           }
         ],
-        "ans": "b",
+        "ans": "a",
         "exp": "Với <strong>MBA 1 pha</strong> (S<sub>đm</sub> = U<sub>đm</sub>·I<sub>đm</sub>, KHÔNG có √3!): <strong>I<sub>1đm</sub> = S<sub>đm</sub> / U<sub>1đm</sub></strong> và <strong>I<sub>2đm</sub> = S<sub>đm</sub> / U<sub>2đm</sub></strong>."
       },
       {
@@ -2284,14 +2279,14 @@ window.EXAM_SETS = [
           },
           {
             "k": "c",
-            "html": "Cả câu a và b đều đúng."
+            "html": "<span class=\"math\">η% = <span class=\"frac\"><span>P<sub>1</sub></span><span>P<sub>2</sub></span></span> · 100%</span>"
           },
           {
             "k": "d",
-            "html": "<span class=\"math\">η% = <span class=\"frac\"><span>P<sub>1</sub></span><span>P<sub>2</sub></span></span> · 100%</span>"
+            "html": "Cả câu a và câu b đều đúng."
           }
         ],
-        "ans": "c",
+        "ans": "d",
         "exp": "Hiệu suất của máy biến áp có hai dạng biểu thức tương đương đều đúng: dạng định nghĩa <strong>η% = (P<sub>2</sub> / P<sub>1</sub>)·100%</strong> và dạng khai triển theo hệ số tải β: <strong>η% = [1 − (P<sub>0</sub> + β²P<sub>n</sub>)/(βS<sub>đm</sub>cosφ<sub>2</sub> + P<sub>0</sub> + β²P<sub>n</sub>)]·100%</strong>."
       },
       {
@@ -2382,22 +2377,22 @@ window.EXAM_SETS = [
         "opts": [
           {
             "k": "a",
-            "html": "Cả câu b và c đều đúng."
-          },
-          {
-            "k": "b",
             "html": "<span class=\"math\">U<sub>n</sub>% = <span class=\"frac\"><span>U<sub>n</sub></span><span>U<sub>1đm</sub></span></span> · 100% = <span class=\"frac\"><span>I<sub>1đm</sub> Z<sub>n</sub></span><span>U<sub>1đm</sub></span></span> · 100%</span>"
           },
           {
-            "k": "c",
+            "k": "b",
             "html": "<span class=\"math\">U<sub>n</sub>% = √(U<sub>nr</sub>%² + U<sub>nx</sub>%²)</span>"
           },
           {
-            "k": "d",
+            "k": "c",
             "html": "<span class=\"math\">U<sub>n</sub>% = U<sub>nr</sub>% + U<sub>nx</sub>%</span>"
+          },
+          {
+            "k": "d",
+            "html": "Cả câu a và câu b đều đúng."
           }
         ],
-        "ans": "a",
+        "ans": "d",
         "exp": "Điện áp ngắn mạch phần trăm có hai dạng biểu diễn tương đương đều đúng: theo định nghĩa <strong>U<sub>n</sub>% = (U<sub>n</sub> / U<sub>1đm</sub>)·100%</strong> và theo hai thành phần vuông góc <strong>U<sub>n</sub>% = √(U<sub>nr</sub>%² + U<sub>nx</sub>%²)</strong>."
       },
       {
@@ -2514,15 +2509,15 @@ window.EXAM_SETS = [
           },
           {
             "k": "b",
-            "html": "Cả câu a và c đều đúng."
-          },
-          {
-            "k": "c",
             "html": "<span class=\"math\">I<sub>1đm</sub> = <span class=\"frac\"><span>S<sub>đm</sub></span><span>U<sub>1đm</sub></span></span> ; &nbsp; I<sub>2đm</sub> = <span class=\"frac\"><span>S<sub>đm</sub></span><span>U<sub>2đm</sub></span></span></span>"
           },
           {
-            "k": "d",
+            "k": "c",
             "html": "<span class=\"math\">I<sub>1đm</sub> = <span class=\"frac\"><span>S<sub>đm</sub></span><span>3 · U<sub>1đm</sub></span></span>.</span>"
+          },
+          {
+            "k": "d",
+            "html": "Cả câu a và câu b đều đúng."
           }
         ],
         "ans": "a",
@@ -2536,22 +2531,22 @@ window.EXAM_SETS = [
         "opts": [
           {
             "k": "a",
-            "html": "Cả câu b, c và d đều đúng cả."
-          },
-          {
-            "k": "b",
             "html": "<span class=\"math\">η% = <span class=\"frac\"><span>P<sub>2</sub></span><span>P<sub>1</sub></span></span> · 100%</span>"
           },
           {
-            "k": "c",
+            "k": "b",
             "html": "<span class=\"math\">η% = <span class=\"frac\"><span>P<sub>2</sub></span><span>P<sub>2</sub> + P<sub>0</sub> + β²P<sub>n</sub></span></span> · 100%</span>"
           },
           {
-            "k": "d",
+            "k": "c",
             "html": "<span class=\"math\">η% = (1 − <span class=\"frac\"><span>P<sub>0</sub> + β²P<sub>n</sub></span><span>β S<sub>đm</sub> cosφ<sub>2</sub> + P<sub>0</sub> + β²P<sub>n</sub></span></span>) · 100%</span>"
+          },
+          {
+            "k": "d",
+            "html": "Cả câu a, b và c đều đúng."
           }
         ],
-        "ans": "a",
+        "ans": "d",
         "exp": "Cả 3 dạng biểu diễn hiệu suất MBA — theo <strong>P<sub>2</sub>/P<sub>1</sub></strong>, theo <strong>P<sub>2</sub>/(P<sub>2</sub> + P<sub>0</sub> + β²P<sub>n</sub>)</strong> và theo <strong>1 − ΔP/P<sub>1</sub></strong> — đều tương đương nhau và hoàn toàn chính xác."
       },
       {
@@ -2681,18 +2676,18 @@ window.EXAM_SETS = [
           },
           {
             "k": "b",
-            "html": "Cả câu a và c đều đúng."
-          },
-          {
-            "k": "c",
             "html": "<span class=\"math\">k<sub>r</sub> = <span class=\"frac\"><span>E<sub>q</sub></span><span>q · E<sub>s</sub></span></span></span>"
           },
           {
-            "k": "d",
+            "k": "c",
             "html": "<span class=\"math\">k<sub>r</sub> = <span class=\"frac\"><span>sin(qα/2)</span><span>q · sin(α/2)</span></span> · sin<span class=\"frac\"><span>βπ</span><span>2</span></span></span>"
+          },
+          {
+            "k": "d",
+            "html": "Cả câu a và câu b đều đúng."
           }
         ],
-        "ans": "b",
+        "ans": "d",
         "exp": "Hệ số quấn rải <strong>k<sub>r</sub> = E<sub>q</sub> / (q·E<sub>s</sub>) = sin(qα/2) / [q·sin(α/2)]</strong> (cả hai dạng định nghĩa và lượng giác đều đúng; còn tích k<sub>r</sub>·k<sub>n</sub> là hệ số dây quấn k<sub>dq</sub>)."
       },
       {
@@ -3053,22 +3048,22 @@ window.EXAM_SETS = [
         "opts": [
           {
             "k": "a",
-            "html": "Cả câu b và c đều đúng."
-          },
-          {
-            "k": "b",
             "html": "<span class=\"math\">q = <span class=\"frac\"><span>Z</span><span>2pm</span></span></span>"
           },
           {
-            "k": "c",
+            "k": "b",
             "html": "<span class=\"math\">q = <span class=\"frac\"><span>τ</span><span>m</span></span></span>"
           },
           {
-            "k": "d",
+            "k": "c",
             "html": "<span class=\"math\">q = <span class=\"frac\"><span>Z</span><span>pm</span></span></span>"
+          },
+          {
+            "k": "d",
+            "html": "Cả câu a và câu b đều đúng."
           }
         ],
-        "ans": "a",
+        "ans": "d",
         "exp": "Do bước cực τ = Z/(2p) nên số rãnh của một pha dưới một cực từ có hai công thức tương đương đều đúng: <strong>q = Z/(2pm) = τ/m</strong>."
       },
       {
@@ -3133,18 +3128,18 @@ window.EXAM_SETS = [
           },
           {
             "k": "b",
-            "html": "<span class=\"math\">q = b − <span class=\"frac\"><span>c</span><span>d</span></span></span>"
+            "html": "<span class=\"math\">q = <span class=\"frac\"><span>bd + c</span><span>d</span></span></span>"
           },
           {
             "k": "c",
-            "html": "Cả câu a và d đều đúng."
+            "html": "<span class=\"math\">q = b − <span class=\"frac\"><span>c</span><span>d</span></span></span>"
           },
           {
             "k": "d",
-            "html": "<span class=\"math\">q = <span class=\"frac\"><span>bd + c</span><span>d</span></span></span>"
+            "html": "Cả câu a và câu b đều đúng."
           }
         ],
-        "ans": "c",
+        "ans": "d",
         "exp": "Với dây quấn q phân số: <strong>q = Z/(2pm) = b + c/d = (bd + c)/d</strong> (c/d tối giản, d không là bội số của m = 3 để đảm bảo đối xứng 3 pha)."
       },
       {
@@ -3421,22 +3416,22 @@ window.EXAM_SETS = [
         "opts": [
           {
             "k": "a",
-            "html": "<span class=\"math\">k<sub>n</sub> = cos<span class=\"frac\"><span>βπ</span><span>2</span></span></span>"
-          },
-          {
-            "k": "b",
             "html": "<span class=\"math\">k<sub>n</sub> = sin(<span class=\"frac\"><span>βπ</span><span>2</span></span>)</span>"
           },
           {
+            "k": "b",
+            "html": "<span class=\"math\">k<sub>n</sub> = sin(<span class=\"frac\"><span>y</span><span>τ</span></span> · <span class=\"frac\"><span>π</span><span>2</span></span>)</span>"
+          },
+          {
             "k": "c",
-            "html": "Cả câu b và d đều đúng."
+            "html": "<span class=\"math\">k<sub>n</sub> = cos<span class=\"frac\"><span>βπ</span><span>2</span></span></span>"
           },
           {
             "k": "d",
-            "html": "<span class=\"math\">k<sub>n</sub> = sin(<span class=\"frac\"><span>y</span><span>τ</span></span> · <span class=\"frac\"><span>π</span><span>2</span></span>)</span>"
+            "html": "Cả câu a và câu b đều đúng."
           }
         ],
-        "ans": "c",
+        "ans": "d",
         "exp": "Vì hệ số rút ngắn bước quấn là β = y/τ nên hệ số bước ngắn có hai dạng biểu diễn tương đương đều đúng: <strong>k<sub>n</sub> = sin(βπ/2) = sin[(y/τ)·(π/2)]</strong>."
       },
       {
@@ -3495,12 +3490,11 @@ window.EXAM_SETS = [
           },
           {
             "k": "d",
-            "html": "Cả câu a và c đều đúng."
+            "html": "Cả câu a và câu b đều đúng."
           }
         ],
-        "ans": "a",
-        "exp": "Theo giản đồ năng lượng ĐC KĐB, công suất tác dụng lấy từ lưới P<sub>1</sub> có hai biểu thức tương đương đều đúng: <strong>P<sub>1</sub> = P<sub>đt</sub> + Δp<sub>cu1</sub> + Δp<sub>fe</sub></strong> và <strong>P<sub>1</sub> = P<sub>2</sub> + Δp<sub>cơ</sub> + Δp<sub>f</sub> + Δp<sub>cu2</sub> + Δp<sub>cu1</sub> + Δp<sub>fe</sub></strong>.",
-        "warn": "Cảnh báo lỗi trộn đáp án trên Azota: Đề gốc đặt 2 biểu thức đúng ở (a) và (c) nên câu (d) ghi 'Cả câu a và c đều đúng'. Khi Azota trộn đáp án đã đẩy câu đúng thứ 2 lên vị trí (b)!"
+        "ans": "d",
+        "exp": "Theo giản đồ năng lượng ĐC KĐB, công suất tác dụng lấy từ lưới P<sub>1</sub> có hai biểu thức tương đương đều đúng: <strong>P<sub>1</sub> = P<sub>đt</sub> + Δp<sub>cu1</sub> + Δp<sub>fe</sub></strong> và <strong>P<sub>1</sub> = P<sub>2</sub> + Δp<sub>cơ</sub> + Δp<sub>f</sub> + Δp<sub>cu2</sub> + Δp<sub>cu1</sub> + Δp<sub>fe</sub></strong>."
       },
       {
         "id": 2,
@@ -3571,14 +3565,14 @@ window.EXAM_SETS = [
           },
           {
             "k": "c",
-            "html": "Cả câu a và b đều đúng."
+            "html": "<span class=\"math\">M<sub>max</sub> = <span class=\"frac\"><span>p m<sub>1</sub> U<sub>1</sub>² r<sub>2</sub>'</span><span>2πf<sub>1</sub> [(r<sub>1</sub> + r<sub>2</sub>')² + (x<sub>1</sub> + x<sub>2</sub>')²]</span></span></span>"
           },
           {
             "k": "d",
-            "html": "<span class=\"math\">M<sub>max</sub> = <span class=\"frac\"><span>p m<sub>1</sub> U<sub>1</sub>² r<sub>2</sub>'</span><span>2πf<sub>1</sub> [(r<sub>1</sub> + r<sub>2</sub>')² + (x<sub>1</sub> + x<sub>2</sub>')²]</span></span></span>"
+            "html": "Cả câu a và câu b đều đúng."
           }
         ],
-        "ans": "c",
+        "ans": "d",
         "exp": "Mô-men cực đại M<sub>max</sub> không phụ thuộc r<sub>2</sub>': cả công thức đầy đủ <strong>M<sub>max</sub> = p·m<sub>1</sub>·U<sub>1</sub>² / {4πf<sub>1</sub>[r<sub>1</sub> + √(r<sub>1</sub>² + (x<sub>1</sub> + x<sub>2</sub>')²)]}</strong> và công thức gần đúng khi bỏ qua r<sub>1</sub> <strong>M<sub>max</sub> ≈ p·m<sub>1</sub>·U<sub>1</sub>² / [4πf<sub>1</sub>(x<sub>1</sub> + x<sub>2</sub>')]</strong> đều đúng (tránh nhầm với công thức có r<sub>2</sub>' trên tử — đó là M<sub>mm</sub>)."
       },
       {
@@ -3670,22 +3664,22 @@ window.EXAM_SETS = [
         "opts": [
           {
             "k": "a",
-            "html": "Câu a và c đều đúng."
-          },
-          {
-            "k": "b",
             "html": "Tốc độ quay của rotor khác tốc độ quay của từ trường quay: n ≠ n<sub>1</sub>."
           },
           {
-            "k": "c",
+            "k": "b",
             "html": "Công suất đầu vào bằng công suất đầu ra P<sub>1</sub> = P<sub>2</sub>"
           },
           {
-            "k": "d",
+            "k": "c",
             "html": "Tốc độ quay của rotor bằng tốc độ quay của từ trường quay: n = n<sub>1</sub>"
+          },
+          {
+            "k": "d",
+            "html": "Cả câu a và câu b đều đúng."
           }
         ],
-        "ans": "b",
+        "ans": "a",
         "exp": "Ở máy điện không đồng bộ, rotor luôn quay với tốc độ <strong>n ≠ n<sub>1</sub></strong> (khác tốc độ từ trường quay) để có chuyển động tương đối cảm ứng sức điện động và dòng điện trong rotor."
       },
       {
@@ -3834,14 +3828,14 @@ window.EXAM_SETS = [
           },
           {
             "k": "c",
-            "html": "Cả câu a và b đều đúng."
+            "html": "<span class=\"math\">M<sub>đt</sub> = <span class=\"frac\"><span>p m<sub>1</sub> U<sub>1</sub>² (r<sub>2</sub>'/s)</span><span>2πf<sub>1</sub> [(r<sub>1</sub> + r<sub>2</sub>'/s)² + (x<sub>1</sub> + x<sub>2</sub>')²]</span></span></span>"
           },
           {
             "k": "d",
-            "html": "<span class=\"math\">M<sub>đt</sub> = <span class=\"frac\"><span>p m<sub>1</sub> U<sub>1</sub>² (r<sub>2</sub>'/s)</span><span>2πf<sub>1</sub> [(r<sub>1</sub> + r<sub>2</sub>'/s)² + (x<sub>1</sub> + x<sub>2</sub>')²]</span></span></span>"
+            "html": "Cả câu a và câu b đều đúng."
           }
         ],
-        "ans": "c",
+        "ans": "d",
         "exp": "Khi mở máy (n = 0 ⇒ s = 1), thay s = 1 vào biểu thức M<sub>đt</sub> ta được mô-men mở máy M<sub>mm</sub>: cả dạng chính xác (có hệ số σ<sub>1</sub>) và dạng gần đúng (lấy σ<sub>1</sub> ≈ 1) đều đúng."
       },
       {
@@ -3908,7 +3902,7 @@ window.EXAM_SETS = [
           },
           {
             "k": "b",
-            "html": "Cả câu a và b đều đúng."
+            "html": "P<sub>đt</sub> = P<sub>1</sub> – (Δp<sub>cu1</sub> + Δp<sub>fe</sub>)"
           },
           {
             "k": "c",
@@ -3916,12 +3910,11 @@ window.EXAM_SETS = [
           },
           {
             "k": "d",
-            "html": "P<sub>đt</sub> = P<sub>1</sub> – (Δp<sub>cu1</sub> + Δp<sub>fe</sub>)"
+            "html": "Cả câu a và câu b đều đúng."
           }
         ],
-        "ans": "a",
-        "exp": "Theo giản đồ năng lượng ĐC KĐB, công suất điện từ truyền qua khe hở không khí P<sub>đt</sub> có hai biểu thức tương đương đều đúng: <strong>P<sub>đt</sub> = P<sub>2</sub> + Δp<sub>cơ</sub> + Δp<sub>f</sub> + Δp<sub>cu2</sub></strong> và <strong>P<sub>đt</sub> = P<sub>1</sub> − (Δp<sub>cu1</sub> + Δp<sub>fe</sub>)</strong>.",
-        "warn": "Cảnh báo lỗi trộn đáp án trên Azota: Đề gốc đặt 2 biểu thức đúng ở (a) và (b), còn 'Cả câu a và b đều đúng' là đáp án gốc (d). Khi Azota trộn đáp án đã đẩy câu này vào vị trí (b)!"
+        "ans": "d",
+        "exp": "Theo giản đồ năng lượng ĐC KĐB, công suất điện từ truyền qua khe hở không khí P<sub>đt</sub> có hai biểu thức tương đương đều đúng: <strong>P<sub>đt</sub> = P<sub>2</sub> + Δp<sub>cơ</sub> + Δp<sub>f</sub> + Δp<sub>cu2</sub></strong> và <strong>P<sub>đt</sub> = P<sub>1</sub> − (Δp<sub>cu1</sub> + Δp<sub>fe</sub>)</strong>."
       },
       {
         "id": 18,
@@ -4013,15 +4006,15 @@ window.EXAM_SETS = [
           },
           {
             "k": "b",
-            "html": "Cả a và b đều đúng."
-          },
-          {
-            "k": "c",
             "html": "Vỏ máy, mạch từ, dây quấn."
           },
           {
-            "k": "d",
+            "k": "c",
             "html": "Mạch từ, lõi thép, dây quấn."
+          },
+          {
+            "k": "d",
+            "html": "Cả câu a và câu b đều đúng."
           }
         ],
         "ans": "a",
@@ -4038,18 +4031,18 @@ window.EXAM_SETS = [
           },
           {
             "k": "b",
-            "html": "Cả câu a và c đều đúng."
-          },
-          {
-            "k": "c",
             "html": "Công suất định mức ở đầu cực P<sub>đm</sub> (W hay kW)."
           },
           {
-            "k": "d",
+            "k": "c",
             "html": "Công suất định mức ở đầu trục P<sub>đm</sub> (W hay kW)."
+          },
+          {
+            "k": "d",
+            "html": "Cả câu a và câu b đều đúng."
           }
         ],
-        "ans": "d",
+        "ans": "c",
         "exp": "Công suất định mức ghi trên nhãn động cơ luôn là <strong>công suất cơ định mức ở đầu trục P<sub>đm</sub> = P<sub>2</sub></strong> (W hoặc kW)."
       },
       {
@@ -4116,22 +4109,22 @@ window.EXAM_SETS = [
         "opts": [
           {
             "k": "a",
-            "html": "Cả câu b và c đều đúng."
-          },
-          {
-            "k": "b",
             "html": "<span class=\"math\">I<sub>đm</sub> = <span class=\"frac\"><span>P<sub>đm</sub></span><span>√3 · U<sub>đm</sub> · cosφ<sub>đm</sub> · η<sub>đm</sub></span></span></span>"
           },
           {
-            "k": "c",
+            "k": "b",
             "html": "<span class=\"math\">I<sub>đm</sub> = <span class=\"frac\"><span>P<sub>1đm</sub></span><span>√3 · U<sub>đm</sub> · cosφ<sub>đm</sub></span></span></span>"
           },
           {
-            "k": "d",
+            "k": "c",
             "html": "<span class=\"math\">I<sub>đm</sub> = <span class=\"frac\"><span>P<sub>đm</sub></span><span>U<sub>đm</sub> · cosφ<sub>đm</sub></span></span></span>"
+          },
+          {
+            "k": "d",
+            "html": "Cả câu a và câu b đều đúng."
           }
         ],
-        "ans": "a",
+        "ans": "d",
         "exp": "Vì công suất cơ đầu trục P<sub>đm</sub> = P<sub>2</sub> = η<sub>đm</sub>·P<sub>1đm</sub> = √3·U<sub>đm</sub>·I<sub>đm</sub>·cosφ<sub>đm</sub>·η<sub>đm</sub> nên dòng điện định mức có hai dạng biểu thức tương đương đều đúng: <strong>I<sub>đm</sub> = P<sub>đm</sub> / (√3·U<sub>đm</sub>·cosφ<sub>đm</sub>·η<sub>đm</sub>) = P<sub>1đm</sub> / (√3·U<sub>đm</sub>·cosφ<sub>đm</sub>)</strong>."
       },
       {
@@ -4281,14 +4274,14 @@ window.EXAM_SETS = [
           },
           {
             "k": "c",
-            "html": "Cả câu a và b đều đúng."
+            "html": "<span class=\"math\">M<sub>mm</sub> = <span class=\"frac\"><span>p m<sub>1</sub> U<sub>1</sub>² r<sub>2</sub>'</span><span>2πf<sub>1</sub> [(r<sub>1</sub> + r<sub>2</sub>')² + (x<sub>1</sub> + x<sub>2</sub>')²]</span></span></span>"
           },
           {
             "k": "d",
-            "html": "<span class=\"math\">M<sub>mm</sub> = <span class=\"frac\"><span>p m<sub>1</sub> U<sub>1</sub>² r<sub>2</sub>'</span><span>2πf<sub>1</sub> [(r<sub>1</sub> + r<sub>2</sub>')² + (x<sub>1</sub> + x<sub>2</sub>')²]</span></span></span>"
+            "html": "Cả câu a và câu b đều đúng."
           }
         ],
-        "ans": "c",
+        "ans": "d",
         "exp": "Cả biểu thức chính xác (có hệ số σ<sub>1</sub>) và biểu thức gần đúng (σ<sub>1</sub> ≈ 1) đều là công thức mô-men điện từ M<sub>đt</sub>."
       },
       {
@@ -4493,20 +4486,19 @@ window.EXAM_SETS = [
           },
           {
             "k": "b",
-            "html": "Cả câu b và c đều đúng."
-          },
-          {
-            "k": "c",
             "html": "Phần đứng yên."
           },
           {
-            "k": "d",
+            "k": "c",
             "html": "Phần cảm."
+          },
+          {
+            "k": "d",
+            "html": "Cả câu a và câu b đều đúng."
           }
         ],
-        "ans": "a",
-        "exp": "Ở máy điện đồng bộ công suất trung bình và lớn, <strong>Stator là phần đứng yên và đóng vai trò phần ứng</strong> (dễ cách điện điện áp cao và đưa dòng lớn ra lưới); còn Rotor là phần cảm quay mang dòng kích từ DC.",
-        "warn": "Cảnh báo lỗi trộn đáp án trên Azota: Đề gốc đặt 'Phần ứng' và 'Phần đứng yên' ở vị trí b và c rồi đặt đáp án 'Cả câu b và c đều đúng'. Khi Azota trộn đáp án đã đẩy câu này vào đúng vị trí b!"
+        "ans": "d",
+        "exp": "Ở máy điện đồng bộ công suất trung bình và lớn, <strong>Stator là phần đứng yên và đóng vai trò phần ứng</strong> (dễ cách điện điện áp cao và đưa dòng lớn ra lưới); còn Rotor là phần cảm quay mang dòng kích từ DC."
       },
       {
         "id": 3,
@@ -4795,7 +4787,7 @@ window.EXAM_SETS = [
           },
           {
             "k": "b",
-            "html": "Câu a và b đều đúng"
+            "html": "Tốc độ quay của rotor khác tốc độ quay của từ trường quay: n ≠ n<sub>1</sub>"
           },
           {
             "k": "c",
@@ -4803,7 +4795,7 @@ window.EXAM_SETS = [
           },
           {
             "k": "d",
-            "html": "Tốc độ quay của rotor khác tốc độ quay của từ trường quay: n ≠ n<sub>1</sub>"
+            "html": "Cả câu a và câu b đều đúng."
           }
         ],
         "ans": "c",
@@ -4824,11 +4816,11 @@ window.EXAM_SETS = [
           },
           {
             "k": "c",
-            "html": "Cả câu b và c đều đúng."
+            "html": "Phần ứng."
           },
           {
             "k": "d",
-            "html": "Phần ứng."
+            "html": "Cả câu a và câu b đều đúng."
           }
         ],
         "ans": "b",
