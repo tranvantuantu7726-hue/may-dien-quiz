@@ -227,7 +227,7 @@
   function render() {
     const el = ensureRoot();
     el.classList.toggle("open", isOpen);
-    if (!isOpen) { el.innerHTML = ""; return; }
+    if (!isOpen) { el.replaceChildren(); return; }
 
     const tabsHtml = STEPS.map((s, i) => `
       <button type="button" class="ug-tab ${!viewAll && curStep === i ? "active" : ""}" data-ug-step="${i}">${s.short}</button>

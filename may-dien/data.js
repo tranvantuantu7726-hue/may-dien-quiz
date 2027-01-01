@@ -63,22 +63,22 @@ window.EXAM_SETS = [
         "opts": [
           {
             "k": "a",
-            "html": "a/ P<sub>1</sub> = 30 KW, η% = 97%"
+            "html": "P<sub>1</sub> = 30 KW, η% = 97%"
           },
           {
             "k": "b",
-            "html": "b/ P<sub>1</sub> = 54 KW, η% = 92%"
+            "html": "P<sub>1</sub> = 54 KW, η% = 92%"
           },
           {
             "k": "c",
-            "html": "d/ Cả 3 đều sai."
+            "html": "P<sub>1</sub> = 28 KW, η% = 87%"
           },
           {
             "k": "d",
-            "html": "c/ P<sub>1</sub> = 28 KW, η% = 87%"
+            "html": "Cả 3 đều sai."
           }
         ],
-        "ans": "c",
+        "ans": "d",
         "exp": "Áp dụng với hệ số tải β = 0,5:<br>• P<sub>2</sub> = β · S<sub>đm</sub> · cosφ<sub>2</sub> = 0,5 × 60 × 0,9 = <strong>27 kW</strong>.<br>• Tổng tổn hao: ΔP = P<sub>0</sub> + β²·P<sub>n</sub> = 502 + 0,5² × 1200 = <strong>802 W = 0,802 kW</strong>.<br>• Công suất sơ cấp: P<sub>1</sub> = P<sub>2</sub> + ΔP = 27 + 0,802 = <strong>27,802 kW</strong>.<br>• Hiệu suất: η% = (27 / 27,802) × 100% = <strong>97,12%</strong>.<br>→ Không phương án số nào đúng ⇒ Chọn <strong>Cả 3 đều sai</strong>."
       },
       {
@@ -117,13 +117,13 @@ window.EXAM_SETS = [
             "ans": true
           },
           {
-            "k": "c",
-            "html": "c) E<sub>ư</sub> = 245,16V",
+            "k": "b",
+            "html": "b) E<sub>ư</sub> = 234,8V",
             "ans": false
           },
           {
-            "k": "b",
-            "html": "b) E<sub>ư</sub> = 234,8V",
+            "k": "c",
+            "html": "c) E<sub>ư</sub> = 245,16V",
             "ans": false
           },
           {
@@ -296,13 +296,13 @@ window.EXAM_SETS = [
             "ans": true
           },
           {
-            "k": "c",
-            "html": "c) <span class=\"math\">α = <span class=\"frac\"><span>z · 360°</span><span>2p</span></span></span>",
+            "k": "b",
+            "html": "b) <span class=\"math\">α = <span class=\"frac\"><span>z · 180°</span><span>p</span></span></span>",
             "ans": false
           },
           {
-            "k": "b",
-            "html": "b) <span class=\"math\">α = <span class=\"frac\"><span>z · 180°</span><span>p</span></span></span>",
+            "k": "c",
+            "html": "c) <span class=\"math\">α = <span class=\"frac\"><span>z · 360°</span><span>2p</span></span></span>",
             "ans": false
           },
           {
@@ -426,13 +426,13 @@ window.EXAM_SETS = [
             "ans": true
           },
           {
-            "k": "c",
-            "html": "c) β = 2/3",
+            "k": "b",
+            "html": "b) β = 4/5",
             "ans": false
           },
           {
-            "k": "b",
-            "html": "b) β = 4/5",
+            "k": "c",
+            "html": "c) β = 2/3",
             "ans": false
           },
           {
@@ -967,13 +967,13 @@ window.EXAM_SETS = [
             "ans": true
           },
           {
-            "k": "c",
-            "html": "c) E<sub>ư</sub> = 194,84V",
+            "k": "b",
+            "html": "b) E<sub>ư</sub> = 234,8V",
             "ans": false
           },
           {
-            "k": "b",
-            "html": "b) E<sub>ư</sub> = 234,8V",
+            "k": "c",
+            "html": "c) E<sub>ư</sub> = 194,84V",
             "ans": false
           },
           {
@@ -1096,13 +1096,13 @@ window.EXAM_SETS = [
             "ans": true
           },
           {
-            "k": "c",
-            "html": "c) E<sub>ư</sub> = 245,16V",
+            "k": "b",
+            "html": "b) E<sub>ư</sub> = 205,2V",
             "ans": false
           },
           {
-            "k": "b",
-            "html": "b) E<sub>ư</sub> = 205,2V",
+            "k": "c",
+            "html": "c) E<sub>ư</sub> = 245,16V",
             "ans": false
           },
           {
@@ -1945,13 +1945,13 @@ window.EXAM_SETS = [
             "ans": false
           },
           {
-            "k": "c",
-            "html": "c) Hạn chế tổn hao.",
+            "k": "b",
+            "html": "b) Hạn chế điện kháng ngắn mạch",
             "ans": false
           },
           {
-            "k": "b",
-            "html": "b) Hạn chế điện kháng ngắn mạch",
+            "k": "c",
+            "html": "c) Hạn chế tổn hao.",
             "ans": false
           },
           {
@@ -1969,19 +1969,19 @@ window.EXAM_SETS = [
         "opts": [
           {
             "k": "a",
-            "html": "a/ P<sub>2</sub> = 26,998 KW."
+            "html": "P<sub>2</sub> = 26,998 KW."
           },
           {
             "k": "b",
-            "html": "b/ P<sub>2</sub> = 54 KW."
+            "html": "P<sub>2</sub> = 54 KW."
           },
           {
             "k": "c",
-            "html": "c/ P<sub>2</sub> = 30,802 KW."
+            "html": "P<sub>2</sub> = 30,802 KW."
           },
           {
             "k": "d",
-            "html": "d/ Cả 3 đều sai."
+            "html": "Cả 3 đều sai."
           }
         ],
         "ans": "d",
@@ -2044,22 +2044,22 @@ window.EXAM_SETS = [
         "opts": [
           {
             "k": "a",
-            "html": "a/ P<sub>1</sub> = 25,998 KW."
+            "html": "P<sub>1</sub> = 25,998 KW."
           },
           {
             "k": "b",
-            "html": "d/ Cả 3 đều sai."
+            "html": "P<sub>1</sub> = 54 KW."
           },
           {
             "k": "c",
-            "html": "b/ P<sub>1</sub> = 54 KW."
+            "html": "P<sub>1</sub> = 30,802 KW."
           },
           {
             "k": "d",
-            "html": "c/ P<sub>1</sub> = 30,802 KW."
+            "html": "Cả 3 đều sai."
           }
         ],
-        "ans": "c",
+        "ans": "b",
         "exp": "Ở chế độ định mức (β = 1): nếu tính trực tiếp từ S<sub>đm</sub> và cosφ<sub>1</sub>: <strong>P<sub>1</sub> = S<sub>đm</sub>·cosφ<sub>1</sub> = 60 × 0,9 = 54 kW</strong>.<br><em>Chú ý chặt chẽ:</em> Nếu coi P<sub>2</sub> = 54 kW thì P<sub>1</sub> = P<sub>2</sub> + P<sub>0</sub> + P<sub>n</sub> = 54 + 0,502 + 1,2 = <strong>55,702 kW</strong> (khi đó không trùng với các phương án số)."
       },
       {
@@ -2226,13 +2226,13 @@ window.EXAM_SETS = [
             "ans": true
           },
           {
-            "k": "c",
-            "html": "c) U<sub>2</sub> &lt; E<sub>2</sub>",
+            "k": "b",
+            "html": "b) U<sub>2</sub> = E<sub>2</sub>",
             "ans": false
           },
           {
-            "k": "b",
-            "html": "b) U<sub>2</sub> = E<sub>2</sub>",
+            "k": "c",
+            "html": "c) U<sub>2</sub> &lt; E<sub>2</sub>",
             "ans": false
           },
           {
@@ -2357,13 +2357,13 @@ window.EXAM_SETS = [
             "ans": true
           },
           {
-            "k": "c",
-            "html": "c) U<sub>2</sub> &gt; E<sub>2</sub>",
+            "k": "b",
+            "html": "b) Cả a và c đều đúng",
             "ans": false
           },
           {
-            "k": "b",
-            "html": "b) Cả a và c đều đúng",
+            "k": "c",
+            "html": "c) U<sub>2</sub> &gt; E<sub>2</sub>",
             "ans": false
           },
           {
@@ -2407,22 +2407,22 @@ window.EXAM_SETS = [
         "opts": [
           {
             "k": "a",
-            "html": "c/ P<sub>2</sub> = 156,6 KW."
+            "html": "P<sub>2</sub> = 156,6 KW."
           },
           {
             "k": "b",
-            "html": "b/ P<sub>2</sub> = 90 KW."
+            "html": "P<sub>2</sub> = 90 KW."
           },
           {
             "k": "c",
-            "html": "d/ Cả 3 đều sai."
+            "html": "P<sub>2</sub> = 78,3 KW."
           },
           {
             "k": "d",
-            "html": "a/ P<sub>2</sub> = 78,3 KW."
+            "html": "Cả 3 đều sai."
           }
         ],
-        "ans": "d",
+        "ans": "c",
         "exp": "Ở hệ số tải β = 0,5:<br><strong>P<sub>2</sub> = β · S<sub>đm</sub> · cosφ<sub>2</sub> = 0,5 × 180 × 0,87 = 78,3 kW</strong>."
       },
       {
@@ -2432,22 +2432,22 @@ window.EXAM_SETS = [
         "opts": [
           {
             "k": "a",
-            "html": "c/ P<sub>1</sub> = 28 KW, η% = 87%"
+            "html": "P<sub>1</sub> = 28 KW, η% = 87%"
           },
           {
             "k": "b",
-            "html": "a/ P<sub>1</sub> = 30 KW, η% = 97%"
+            "html": "P<sub>1</sub> = 30 KW, η% = 97%"
           },
           {
             "k": "c",
-            "html": "d/ Cả 3 đều sai."
+            "html": "P<sub>1</sub> = 54 KW, η% = 92%"
           },
           {
             "k": "d",
-            "html": "b/ P<sub>1</sub> = 54 KW, η% = 92%"
+            "html": "Cả 3 đều sai."
           }
         ],
-        "ans": "c",
+        "ans": "d",
         "exp": "• Công suất thứ cấp: P<sub>2</sub> = 0,5 × 60 × 0,9 = <strong>27 kW</strong>.<br>• Tổng tổn hao: ΔP = P<sub>0</sub> + β²·P<sub>n</sub> = 502 + 0,5² × 1200 = <strong>802 W = 0,802 kW</strong>.<br>• Công suất sơ cấp và hiệu suất: P<sub>1</sub> = <strong>27,802 kW</strong>; η% = (27 / 27,802) × 100% = <strong>97,12%</strong> → Không khớp các phương án số (chọn <strong>Cả 3 đều sai</strong>)."
       },
       {
@@ -2627,13 +2627,13 @@ window.EXAM_SETS = [
             "ans": true
           },
           {
-            "k": "c",
-            "html": "c) E<sub>q</sub> = 4,44·w·f·k·Φ",
+            "k": "b",
+            "html": "b) E<sub>q</sub> = 4,44·w·f·k<sub>r</sub>·k<sub>n</sub>·Φ",
             "ans": false
           },
           {
-            "k": "b",
-            "html": "b) E<sub>q</sub> = 4,44·w·f·k<sub>r</sub>·k<sub>n</sub>·Φ",
+            "k": "c",
+            "html": "c) E<sub>q</sub> = 4,44·w·f·k·Φ",
             "ans": false
           },
           {
@@ -2732,14 +2732,14 @@ window.EXAM_SETS = [
             "ans": false
           },
           {
-            "k": "c",
-            "html": "c) Số cạnh tác dụng trong một rãnh",
-            "ans": true
-          },
-          {
             "k": "b",
             "html": "b) Số nhóm bối",
             "ans": false
+          },
+          {
+            "k": "c",
+            "html": "c) Số cạnh tác dụng trong một rãnh",
+            "ans": true
           },
           {
             "k": "d",
@@ -2760,13 +2760,13 @@ window.EXAM_SETS = [
             "ans": true
           },
           {
-            "k": "c",
-            "html": "c) <span class=\"math\">α = <span class=\"frac\"><span>z · 360°</span><span>2p</span></span></span>",
+            "k": "b",
+            "html": "b) <span class=\"math\">α = <span class=\"frac\"><span>z · 180°</span><span>p</span></span></span>",
             "ans": false
           },
           {
-            "k": "b",
-            "html": "b) <span class=\"math\">α = <span class=\"frac\"><span>z · 180°</span><span>p</span></span></span>",
+            "k": "c",
+            "html": "c) <span class=\"math\">α = <span class=\"frac\"><span>z · 360°</span><span>2p</span></span></span>",
             "ans": false
           },
           {
@@ -2839,14 +2839,14 @@ window.EXAM_SETS = [
             "ans": true
           },
           {
-            "k": "c",
-            "html": "c) n = p (khi đấu cực giả ở dây quấn 1 lớp)",
-            "ans": true
-          },
-          {
             "k": "b",
             "html": "b) n = 2mp",
             "ans": false
+          },
+          {
+            "k": "c",
+            "html": "c) n = p (khi đấu cực giả ở dây quấn 1 lớp)",
+            "ans": true
           },
           {
             "k": "d",
@@ -3002,14 +3002,14 @@ window.EXAM_SETS = [
             "ans": false
           },
           {
-            "k": "c",
-            "html": "c) β = 4/5",
-            "ans": false
-          },
-          {
             "k": "b",
             "html": "b) β = 5/6",
             "ans": true
+          },
+          {
+            "k": "c",
+            "html": "c) β = 4/5",
+            "ans": false
           },
           {
             "k": "d",
@@ -3159,13 +3159,13 @@ window.EXAM_SETS = [
             "ans": true
           },
           {
-            "k": "c",
-            "html": "c) <span class=\"math\"><span class=\"frac\"><span>360°</span><span>m</span></span></span> (với máy m pha bất kỳ)",
+            "k": "b",
+            "html": "b) Cả câu a và c đều đúng",
             "ans": true
           },
           {
-            "k": "b",
-            "html": "b) Cả câu a và c đều đúng",
+            "k": "c",
+            "html": "c) <span class=\"math\"><span class=\"frac\"><span>360°</span><span>m</span></span></span> (với máy m pha bất kỳ)",
             "ans": true
           },
           {
@@ -3237,13 +3237,13 @@ window.EXAM_SETS = [
             "ans": true
           },
           {
-            "k": "c",
-            "html": "c) <span class=\"math\">α = <span class=\"frac\"><span>z · 360°</span><span>2p</span></span></span>",
+            "k": "b",
+            "html": "b) <span class=\"math\">α = <span class=\"frac\"><span>z · 180°</span><span>p</span></span></span>",
             "ans": false
           },
           {
-            "k": "b",
-            "html": "b) <span class=\"math\">α = <span class=\"frac\"><span>z · 180°</span><span>p</span></span></span>",
+            "k": "c",
+            "html": "c) <span class=\"math\">α = <span class=\"frac\"><span>z · 360°</span><span>2p</span></span></span>",
             "ans": false
           },
           {
@@ -3316,13 +3316,13 @@ window.EXAM_SETS = [
             "ans": false
           },
           {
-            "k": "c",
-            "html": "c) E<sub>f</sub> = 4,44·w·f·k·Φ",
+            "k": "b",
+            "html": "b) E<sub>f</sub> = 4,44·w·f·β·k<sub>dq</sub>·Φ",
             "ans": false
           },
           {
-            "k": "b",
-            "html": "b) E<sub>f</sub> = 4,44·w·f·β·k<sub>dq</sub>·Φ",
+            "k": "c",
+            "html": "c) E<sub>f</sub> = 4,44·w·f·k·Φ",
             "ans": false
           },
           {
@@ -3396,13 +3396,13 @@ window.EXAM_SETS = [
             "ans": true
           },
           {
-            "k": "c",
-            "html": "c) <span class=\"math\">k<sub>r</sub> = <span class=\"frac\"><span>q · sin(α/2)</span><span>sin(qα/2)</span></span></span>",
+            "k": "b",
+            "html": "b) <span class=\"math\">k<sub>r</sub> = sin<span class=\"frac\"><span>βπ</span><span>2</span></span></span>",
             "ans": false
           },
           {
-            "k": "b",
-            "html": "b) <span class=\"math\">k<sub>r</sub> = sin<span class=\"frac\"><span>βπ</span><span>2</span></span></span>",
+            "k": "c",
+            "html": "c) <span class=\"math\">k<sub>r</sub> = <span class=\"frac\"><span>q · sin(α/2)</span><span>sin(qα/2)</span></span></span>",
             "ans": false
           },
           {
@@ -3450,13 +3450,13 @@ window.EXAM_SETS = [
             "ans": true
           },
           {
-            "k": "c",
-            "html": "c) E<sub>f</sub> = 4,44·w·Φ·f·k<sub>dq</sub>.",
+            "k": "b",
+            "html": "b) Câu a và c đều đúng.",
             "ans": true
           },
           {
-            "k": "b",
-            "html": "b) Câu a và c đều đúng.",
+            "k": "c",
+            "html": "c) E<sub>f</sub> = 4,44·w·Φ·f·k<sub>dq</sub>.",
             "ans": true
           },
           {
@@ -3592,14 +3592,14 @@ window.EXAM_SETS = [
             "ans": false
           },
           {
-            "k": "c",
-            "html": "c) Một bộ dây với tỉ số biến đổi 1:2",
-            "ans": true
-          },
-          {
             "k": "b",
             "html": "b) Hai bộ dây với tỉ số biến đổi 1:3",
             "ans": false
+          },
+          {
+            "k": "c",
+            "html": "c) Một bộ dây với tỉ số biến đổi 1:2",
+            "ans": true
           },
           {
             "k": "d",
@@ -3646,14 +3646,14 @@ window.EXAM_SETS = [
             "ans": false
           },
           {
-            "k": "c",
-            "html": "c) Đấu Y/Y",
-            "ans": false
-          },
-          {
             "k": "b",
             "html": "b) Đấu Y",
             "ans": true
+          },
+          {
+            "k": "c",
+            "html": "c) Đấu Y/Y",
+            "ans": false
           },
           {
             "k": "d",
@@ -3699,14 +3699,14 @@ window.EXAM_SETS = [
             "ans": false
           },
           {
-            "k": "c",
-            "html": "c) Cả a, b, c đều sai.",
-            "ans": false
-          },
-          {
             "k": "b",
             "html": "b) Đấu Δ",
             "ans": true
+          },
+          {
+            "k": "c",
+            "html": "c) Cả a, b, c đều sai.",
+            "ans": false
           },
           {
             "k": "d",
@@ -4223,14 +4223,14 @@ window.EXAM_SETS = [
             "ans": false
           },
           {
-            "k": "c",
-            "html": "c) 0 &lt; s &lt; 1 và M<sub>đt</sub> ngược chiều n",
-            "ans": false
-          },
-          {
             "k": "b",
             "html": "b) 0 &lt; s &lt; 1 và M<sub>đt</sub> cùng chiều n",
             "ans": true
+          },
+          {
+            "k": "c",
+            "html": "c) 0 &lt; s &lt; 1 và M<sub>đt</sub> ngược chiều n",
+            "ans": false
           },
           {
             "k": "d",
@@ -4298,22 +4298,22 @@ window.EXAM_SETS = [
         "opts": [
           {
             "k": "a",
-            "html": "c/ P<sub>đt</sub> = 12,92 kW; M<sub>đt</sub> = 121 Nm"
+            "html": "P<sub>đt</sub> = 12,92 kW; M<sub>đt</sub> = 121 Nm"
           },
           {
             "k": "b",
-            "html": "a/ P<sub>đt</sub> = 11,9 kW; M<sub>đt</sub> = 120 Nm"
+            "html": "P<sub>đt</sub> = 11,9 kW; M<sub>đt</sub> = 120 Nm"
           },
           {
             "k": "c",
-            "html": "d/ Cả 3 câu trên đều sai"
+            "html": "P<sub>đt</sub> = 12,62 kW; M<sub>đt</sub> = 120,52 Nm."
           },
           {
             "k": "d",
-            "html": "b/ P<sub>đt</sub> = 12,62 kW; M<sub>đt</sub> = 120,52 Nm."
+            "html": "Cả 3 câu trên đều sai"
           }
         ],
-        "ans": "d",
+        "ans": "c",
         "exp": "• Công suất điện từ: P<sub>đt</sub> = P<sub>2</sub> + Δp<sub>cơ</sub> + Δp<sub>f</sub> + Δp<sub>cu2</sub> = 11900 + 180 + 60 + 480 = <strong>12620 W = 12,62 kW</strong>.<br>• Tốc độ đồng bộ: 2p = 6 ⇒ p = 3 ⇒ n<sub>1</sub> = 60×50/3 = <strong>1000 v/ph</strong>.<br>• Mô-men điện từ: M<sub>đt</sub> = 9,55 · P<sub>đt</sub> / n<sub>1</sub> = 9,55 × 12620 / 1000 = <strong>120,52 N·m</strong>."
       },
       {

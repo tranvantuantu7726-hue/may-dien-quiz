@@ -149,6 +149,17 @@
   const $mobileExamBar = document.getElementById("mobileExamBar");
   const $mobileFab = document.getElementById("mobileFab");
   const $lightbox = document.getElementById("lightbox");
+  const $confirmDialog = document.getElementById("confirmDialog");
+  const $confirmMsg = document.getElementById("confirmMsg");
+  if ($confirmDialog && !("closedBy" in HTMLDialogElement.prototype)) {
+    const isOutside = (e) => {
+      const r = $confirmDialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    let pressedOutside = false;
+    $confirmDialog.addEventListener("pointerdown", (e) => { pressedOutside = isOutside(e); });
+    $confirmDialog.addEventListener("pointerup", (e) => { if (pressedOutside && isOutside(e)) $confirmDialog.close("cancel"); });
+  }
 
   function openLightbox(contentHtml, title = "Phóng to sơ đồ mạch") {
     if (!$lightbox) return;
@@ -166,7 +177,7 @@
   function closeLightbox() {
     if (!$lightbox) return;
     $lightbox.classList.add("hidden");
-    $lightbox.innerHTML = "";
+    $lightbox.replaceChildren();
   }
   if ($lightbox) {
     $lightbox.addEventListener("click", (e) => {
@@ -316,8 +327,10 @@
     }, 1000);
   }
   function updateTimerUI() {
+    const topTimer = document.getElementById("topTimer");
     if (!session || !session.timeLimitSec || session.submitted) {
       $mobileTimer.classList.add("hidden");
+      if (topTimer) topTimer.classList.add("hidden");
       return;
     }
     const urgent = session.remainingSec <= 180;
@@ -328,9 +341,12 @@
       sbVal.textContent = tStr;
       sbTimer.classList.toggle("urgent", urgent);
     }
-    $mobileTimer.textContent = `⏳ ${tStr}`;
-    $mobileTimer.classList.toggle("urgent", urgent);
-    $mobileTimer.classList.remove("hidden");
+    if (topTimer) {
+      topTimer.textContent = `⏳ ${tStr}`;
+      topTimer.classList.toggle("urgent", urgent);
+      topTimer.classList.remove("hidden");
+    }
+    $mobileTimer.classList.add("hidden");
   }
 
   // ---------- Session Lifecycle ----------
@@ -537,6 +553,28 @@
     startFreshTopic(key);
   }
 
+  function requestSubmitExam() {
+    if (!session || session.submitted) return;
+    const total = session.items.length;
+    const answered = Object.keys(session.answers).length;
+    const missing = total - answered;
+    if (missing <= 0 || !$confirmDialog || typeof $confirmDialog.showModal !== "function") {
+      submitExam(false);
+      return;
+    }
+    if ($confirmMsg) {
+      $confirmMsg.textContent = `Bạn mới trả lời ${answered}/${total} câu (còn ${missing} câu chưa chọn). Bạn có chắc muốn nộp bài ngay không?`;
+    }
+    $confirmDialog.returnValue = "";
+    const onClose = () => {
+      const val = $confirmDialog.returnValue;
+      $confirmDialog.returnValue = "";
+      if (val === "confirm") submitExam(false);
+    };
+    $confirmDialog.addEventListener("close", onClose, { once: true });
+    $confirmDialog.showModal();
+  }
+
   function submitExam(auto = false) {
     if (!session || session.submitted) return;
     session.submitted = true;
@@ -699,9 +737,10 @@
             </div>
           </button>
           <div class="top-actions">
-            ${wrongCount > 0 ? `<button class="btn btn-sm btn-danger-soft" id="btnWrongTop">✘ Ôn sai (${wrongCount})</button>` : ""}
+            ${wrongCount > 0 ? `<button class="btn btn-sm btn-danger-soft" id="btnWrongTop" title="Ôn lại ${wrongCount} câu sai">✘ <span class="hide-sm">Ôn sai </span>(${wrongCount})</button>` : ""}
             <button class="btn btn-sm" id="btnGuideTop" title="Hướng dẫn sử dụng">Hướng dẫn</button>
-            <button class="btn btn-sm" id="btnFormulaTop">📄 <span class="hide-sm">Tờ A4</span></button>
+            <button class="btn btn-sm" id="btnFormulaTop" title="Mở Tờ A4 công thức">📄 <span class="hide-sm">Tờ A4</span></button>
+            <button class="btn btn-sm" id="btnSettings" title="Tùy chỉnh làm bài">⚙ <span class="hide-sm">Tùy chỉnh</span></button>
             <button class="btn btn-sm" id="btnTheme" title="Đổi giao diện Sáng / Tối">${themeIcon} <span class="hide-sm">${store.theme === "dark" ? "Sáng" : "Tối"}</span></button>
           </div>
         </div>
@@ -709,6 +748,7 @@
       document.getElementById("btnBrand").onclick = goHome;
       document.getElementById("btnGuideTop").onclick = () => { if (window.openAppGuide) window.openAppGuide(0); };
       document.getElementById("btnFormulaTop").onclick = () => openDrawer("formulas");
+      document.getElementById("btnSettings").onclick = togglePopover;
       document.getElementById("btnTheme").onclick = toggleTheme;
       const bw = document.getElementById("btnWrongTop");
       if (bw) bw.onclick = startWrongReview;
@@ -723,15 +763,16 @@
             <button class="btn btn-sm btn-icon" id="btnBack" title="Về trang chủ">←</button>
             <span class="exam-top-title" title="${escapeHtml(session.title)}">${escapeHtml(session.title)}</span>
             <span class="pill">${answered}/${total}</span>
+            ${session.timeLimitSec && !session.submitted ? `<span class="top-timer ${session.remainingSec <= 180 ? "urgent" : ""}" id="topTimer">⏳ ${fmtTime(session.remainingSec)}</span>` : ""}
           </div>
           <div class="top-actions">
             <button class="btn btn-sm hide-exam-mob ${locked ? "btn-locked" : ""}" id="btnFormulaExam" title="${locked ? "Đang khóa Tờ A4 để tự thử sức" : "Mở Tờ A4 công thức nhanh"}">
               ${locked ? "🔒" : "📄"} <span class="hide-sm">${locked ? "Khóa A4" : "Tờ A4"}</span>
             </button>
-            <button class="btn btn-sm" id="btnSettings">⚙ <span class="hide-sm">Tùy chỉnh</span></button>
+            <button class="btn btn-sm" id="btnSettings" title="Tùy chỉnh làm bài">⚙ <span class="hide-sm">Tùy chỉnh</span></button>
             ${session.submitted
               ? `<button class="btn btn-sm btn-primary hide-exam-mob" id="btnRestartTop">↻ <span class="hide-sm">Làm lại</span></button>`
-              : `<button class="btn btn-sm btn-primary hide-exam-mob" id="btnSubmitTop">✔ <span class="hide-sm">Gửi bài</span></button>`}
+              : `<button class="btn btn-sm btn-primary hide-exam-mob" id="btnSubmitTop">✔ <span class="hide-sm">Nộp bài</span></button>`}
             <button class="btn btn-sm btn-icon hide-exam-mob" id="btnTheme" title="Đổi giao diện">${themeIcon}</button>
           </div>
         </div>
@@ -742,7 +783,7 @@
       document.getElementById("btnSettings").onclick = togglePopover;
       document.getElementById("btnTheme").onclick = toggleTheme;
       const bs = document.getElementById("btnSubmitTop");
-      if (bs) bs.onclick = () => submitExam(false);
+      if (bs) bs.onclick = requestSubmitExam;
       const br = document.getElementById("btnRestartTop");
       if (br) br.onclick = restartCurrent;
     }
@@ -751,7 +792,7 @@
   // ---------- Render Home Dashboard ----------
   function renderHome() {
     document.body.classList.remove("in-exam");
-    if ($mobileExamBar) { $mobileExamBar.classList.add("hidden"); $mobileExamBar.innerHTML = ""; }
+    if ($mobileExamBar) { $mobileExamBar.classList.add("hidden"); $mobileExamBar.replaceChildren(); }
     const doneTopics = DATA.topics.filter(t => (store.stats[t.id]?.attempts || 0) > 0);
     const avgPct = doneTopics.length
       ? Math.round(doneTopics.reduce((s, t) => s + (store.stats[t.id].bestPct || 0), 0) / doneTopics.length)
@@ -811,7 +852,7 @@
         <section class="featured-card" style="--feat-accent:#1e40af">
           <div class="featured-info">
             <h3>Thi thử chuẩn CK (15 câu / 20 phút)</h3>
-            <p>Đúng tỉ lệ 6 mảng đề thật · Mở sẵn Tờ A4 công thức</p>
+            <p>Đúng tỉ lệ 6 mảng đề thật · Cho phép tra Tờ A4 công thức</p>
             ${(mockSt && mockSt.attempts > 0) ? `
             <div class="card-chips" style="margin-top:8px">
               <span class="chip best">✓ ${mockSt.bestScore}/15 (${(mockSt.bestScore * 0.2).toFixed(1)}/3,0đ)</span>
@@ -1093,7 +1134,7 @@
     const bottomSubmitHtml = !session.submitted && visible.length ? `
       <div style="text-align:center;margin-top:16px">
         <button class="btn btn-gradient" id="btnSubmitBottom" style="padding:11px 26px;font-size:14.5px">
-          ✔ Gửi bài &amp; Xem đáp án (${answered}/${total})
+          ✔ Nộp bài &amp; Xem đáp án (${answered}/${total})
         </button>
       </div>
     ` : "";
@@ -1156,6 +1197,7 @@
     $mobileFab.classList.remove("hidden");
     if ($mobileExamBar) {
       $mobileExamBar.classList.remove("hidden");
+      const lockedMob = session.lockFormulas && !session.submitted;
       if (store.prefs.layout === "single" && visible.length) {
         const idx = session.currentIdx;
         const pos = visible.indexOf(idx);
@@ -1168,7 +1210,7 @@
           <button class="mbar-btn" id="mbarPal">📋 ${pos + 1}/${visible.length}</button>
           ${(!curRev && curQ.hint)
             ? `<button class="mbar-btn ${curHintOn ? "hint-on" : ""}" id="mbarHint">💡 Gợi ý</button>`
-            : `<button class="mbar-btn" id="mbarForm">📄 Tờ A4</button>`}
+            : `<button class="mbar-btn ${lockedMob ? "btn-locked" : ""}" id="mbarForm">${lockedMob ? "🔒 Khóa A4" : "📄 Tờ A4"}</button>`}
           ${pos < visible.length - 1
             ? `<button class="mbar-btn primary" id="mbarNext">Tiếp →</button>`
             : (!session.submitted
@@ -1180,19 +1222,19 @@
         const mpal = document.getElementById("mbarPal"); if (mpal) mpal.onclick = () => setMobilePalette(!mobilePaletteOpen);
         const mh = document.getElementById("mbarHint"); if (mh) mh.onclick = () => { hintsOpen[curIt.id] = !hintsOpen[curIt.id]; renderExam(); };
         const mf = document.getElementById("mbarForm"); if (mf) mf.onclick = () => openDrawer("formulas");
-        const ms = document.getElementById("mbarSubmit"); if (ms) ms.onclick = () => submitExam(false);
+        const ms = document.getElementById("mbarSubmit"); if (ms) ms.onclick = requestSubmitExam;
         const mr = document.getElementById("mbarRestart"); if (mr) mr.onclick = restartCurrent;
       } else {
         $mobileExamBar.innerHTML = `
           <button class="mbar-btn" id="mbarPal">📋 Bảng câu (${answered}/${total})</button>
-          <button class="mbar-btn" id="mbarForm">📄 Tờ A4</button>
+          <button class="mbar-btn ${lockedMob ? "btn-locked" : ""}" id="mbarForm">${lockedMob ? "🔒 Khóa A4" : "📄 Tờ A4"}</button>
           ${!session.submitted
             ? `<button class="mbar-btn primary" id="mbarSubmit">✔ Nộp bài</button>`
             : `<button class="mbar-btn primary" id="mbarRestart">↻ Làm lại</button>`}
         `;
         const mpal = document.getElementById("mbarPal"); if (mpal) mpal.onclick = () => setMobilePalette(!mobilePaletteOpen);
         const mf = document.getElementById("mbarForm"); if (mf) mf.onclick = () => openDrawer("formulas");
-        const ms = document.getElementById("mbarSubmit"); if (ms) ms.onclick = () => submitExam(false);
+        const ms = document.getElementById("mbarSubmit"); if (ms) ms.onclick = requestSubmitExam;
         const mr = document.getElementById("mbarRestart"); if (mr) mr.onclick = restartCurrent;
       }
     }
@@ -1234,7 +1276,7 @@
       };
     });
     const bsb = document.getElementById("btnSubmitBottom");
-    if (bsb) bsb.onclick = () => submitExam(false);
+    if (bsb) bsb.onclick = requestSubmitExam;
     const bcf = document.getElementById("btnClearFilter");
     if (bcf) bcf.onclick = () => { filterMode = "all"; renderExam(); };
     const brf = document.getElementById("btnResetFilterEmpty");

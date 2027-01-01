@@ -3,7 +3,7 @@
   const DATA = window.DLCB_DATA;
   const STORE_KEY = "dlcb_ute_quiz_v1";
   const SHARED_PREFS_KEY = "ute_quiz_shared_prefs_v1";
-  const LABELS = ["a", "b", "c", "d"];
+  const LABELS = ["A", "B", "C", "D"];
 
   // Map topicId -> topic object & questionId -> {q, topicId}
   const TOPIC_MAP = {};
@@ -138,6 +138,17 @@
   const $mobileExamBar = document.getElementById("mobileExamBar");
   const $mobileFab = document.getElementById("mobileFab");
   const $lightbox = document.getElementById("lightbox");
+  const $confirmDialog = document.getElementById("confirmDialog");
+  const $confirmMsg = document.getElementById("confirmMsg");
+  if ($confirmDialog && !("closedBy" in HTMLDialogElement.prototype)) {
+    const isOutside = (e) => {
+      const r = $confirmDialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    let pressedOutside = false;
+    $confirmDialog.addEventListener("pointerdown", (e) => { pressedOutside = isOutside(e); });
+    $confirmDialog.addEventListener("pointerup", (e) => { if (pressedOutside && isOutside(e)) $confirmDialog.close("cancel"); });
+  }
 
   function openLightbox(contentHtml, title = "Phóng to hình minh họa") {
     if (!$lightbox) return;
@@ -155,7 +166,7 @@
   function closeLightbox() {
     if (!$lightbox) return;
     $lightbox.classList.add("hidden");
-    $lightbox.innerHTML = "";
+    $lightbox.replaceChildren();
   }
   if ($lightbox) {
     $lightbox.addEventListener("click", (e) => {
@@ -326,8 +337,10 @@
     }, 1000);
   }
   function updateTimerUI() {
+    const topTimer = document.getElementById("topTimer");
     if (!session || !session.timeLimitSec || session.submitted) {
       $mobileTimer.classList.add("hidden");
+      if (topTimer) topTimer.classList.add("hidden");
       return;
     }
     const urgent = session.remainingSec <= 300;
@@ -338,9 +351,12 @@
       sbVal.textContent = tStr;
       sbTimer.classList.toggle("urgent", urgent);
     }
-    $mobileTimer.textContent = `⏳ ${tStr}`;
-    $mobileTimer.classList.toggle("urgent", urgent);
-    $mobileTimer.classList.remove("hidden");
+    if (topTimer) {
+      topTimer.textContent = `⏳ ${tStr}`;
+      topTimer.classList.toggle("urgent", urgent);
+      topTimer.classList.remove("hidden");
+    }
+    $mobileTimer.classList.add("hidden");
   }
 
   // ---------- Session Lifecycle ----------
@@ -359,7 +375,9 @@
     syncFromSharedPrefs();
     applyTheme();
     applyFontScale();
-    const effectiveLock = typeof store.prefs.lockFormulas === "boolean" ? store.prefs.lockFormulas : !!lockFormulas;
+    const effectiveLock = (isOfficialPreset || key === "gk_c78910_mock")
+      ? !!lockFormulas
+      : (typeof store.prefs.lockFormulas === "boolean" ? store.prefs.lockFormulas : !!lockFormulas);
     const ordered = buildOrderedItems(questions, store.prefs.shuffleQ, store.prefs.shuffleO);
     session = {
       key,
@@ -548,6 +566,28 @@
     startFreshTopic(key);
   }
 
+  function requestSubmitExam() {
+    if (!session || session.submitted) return;
+    const total = session.items.length;
+    const answered = Object.keys(session.answers).length;
+    const missing = total - answered;
+    if (missing <= 0 || !$confirmDialog || typeof $confirmDialog.showModal !== "function") {
+      submitExam(false);
+      return;
+    }
+    if ($confirmMsg) {
+      $confirmMsg.textContent = `Bạn mới trả lời ${answered}/${total} câu (còn ${missing} câu chưa chọn). Bạn có chắc muốn nộp bài ngay không?`;
+    }
+    $confirmDialog.returnValue = "";
+    const onClose = () => {
+      const val = $confirmDialog.returnValue;
+      $confirmDialog.returnValue = "";
+      if (val === "confirm") submitExam(false);
+    };
+    $confirmDialog.addEventListener("close", onClose, { once: true });
+    $confirmDialog.showModal();
+  }
+
   function submitExam(auto = false) {
     if (!session || session.submitted) return;
     session.submitted = true;
@@ -719,9 +759,10 @@
             </div>
           </button>
           <div class="top-actions">
-            ${wrongCount > 0 ? `<button class="btn btn-sm btn-danger-soft" id="btnWrongTop">✘ Ôn sai (${wrongCount})</button>` : ""}
+            ${wrongCount > 0 ? `<button class="btn btn-sm btn-danger-soft" id="btnWrongTop" title="Ôn lại ${wrongCount} câu sai">✘ <span class="hide-sm">Ôn sai </span>(${wrongCount})</button>` : ""}
             <button class="btn btn-sm" id="btnGuideTop" title="Hướng dẫn sử dụng">Hướng dẫn</button>
-            <button class="btn btn-sm" id="btnFormulaTop">📐 <span class="hide-sm">Công thức</span></button>
+            <button class="btn btn-sm" id="btnFormulaTop" title="Mở bảng công thức nhanh">📐 <span class="hide-sm">Công thức</span></button>
+            <button class="btn btn-sm" id="btnSettings" title="Tùy chỉnh làm bài">⚙ <span class="hide-sm">Tùy chỉnh</span></button>
             <button class="btn btn-sm" id="btnTheme" title="Đổi giao diện Sáng / Tối">${themeIcon} <span class="hide-sm">${store.theme === "dark" ? "Sáng" : "Tối"}</span></button>
           </div>
         </div>
@@ -729,6 +770,7 @@
       document.getElementById("btnBrand").onclick = goHome;
       document.getElementById("btnGuideTop").onclick = () => { if (window.openAppGuide) window.openAppGuide(0); };
       document.getElementById("btnFormulaTop").onclick = () => openDrawer("formulas");
+      document.getElementById("btnSettings").onclick = togglePopover;
       document.getElementById("btnTheme").onclick = toggleTheme;
       const bw = document.getElementById("btnWrongTop");
       if (bw) bw.onclick = startWrongReview;
@@ -743,15 +785,16 @@
             <button class="btn btn-sm btn-icon" id="btnBack" title="Về trang chủ">←</button>
             <span class="exam-top-title" title="${escapeHtml(session.title)}">${escapeHtml(session.title)}</span>
             <span class="pill">${answered}/${total}</span>
+            ${session.timeLimitSec && !session.submitted ? `<span class="top-timer ${session.remainingSec <= 300 ? "urgent" : ""}" id="topTimer">⏳ ${fmtTime(session.remainingSec)}</span>` : ""}
           </div>
           <div class="top-actions">
             <button class="btn btn-sm hide-exam-mob ${locked ? "btn-locked" : ""}" id="btnFormulaExam" title="${locked ? "Đang khóa trong chế độ thi nghiêm túc không tài liệu" : "Mở bảng công thức nhanh"}">
               ${locked ? "🔒" : "📐"} <span class="hide-sm">${locked ? "Khóa TL" : "Công thức"}</span>
             </button>
-            <button class="btn btn-sm" id="btnSettings">⚙ <span class="hide-sm">Tùy chỉnh</span></button>
+            <button class="btn btn-sm" id="btnSettings" title="Tùy chỉnh làm bài">⚙ <span class="hide-sm">Tùy chỉnh</span></button>
             ${session.submitted
               ? `<button class="btn btn-sm btn-primary hide-exam-mob" id="btnRestartTop">↻ <span class="hide-sm">Làm lại</span></button>`
-              : `<button class="btn btn-sm btn-primary hide-exam-mob" id="btnSubmitTop">✔ <span class="hide-sm">Gửi bài</span></button>`}
+              : `<button class="btn btn-sm btn-primary hide-exam-mob" id="btnSubmitTop">✔ <span class="hide-sm">Nộp bài</span></button>`}
             <button class="btn btn-sm btn-icon hide-exam-mob" id="btnTheme" title="Đổi giao diện">${themeIcon}</button>
           </div>
         </div>
@@ -762,7 +805,7 @@
       document.getElementById("btnSettings").onclick = togglePopover;
       document.getElementById("btnTheme").onclick = toggleTheme;
       const bs = document.getElementById("btnSubmitTop");
-      if (bs) bs.onclick = () => submitExam(false);
+      if (bs) bs.onclick = requestSubmitExam;
       const br = document.getElementById("btnRestartTop");
       if (br) br.onclick = restartCurrent;
     }
@@ -771,7 +814,7 @@
   // ---------- Render Home Dashboard ----------
   function renderHome() {
     document.body.classList.remove("in-exam");
-    if ($mobileExamBar) { $mobileExamBar.classList.add("hidden"); $mobileExamBar.innerHTML = ""; }
+    if ($mobileExamBar) { $mobileExamBar.classList.add("hidden"); $mobileExamBar.replaceChildren(); }
     const doneTopics = DATA.topics.filter(t => (store.stats[t.id]?.attempts || 0) > 0);
     const avgPct = doneTopics.length
       ? Math.round(doneTopics.reduce((s, t) => s + (store.stats[t.id].bestPct || 0), 0) / doneTopics.length)
@@ -1167,7 +1210,7 @@
     if (!session.submitted) {
       mainHtml += `
         <div class="submit-bar">
-          <button class="btn btn-gradient" id="btnSubmitBottom">✔ Gửi bài &amp; Xem đáp án (${answered}/${total})</button>
+          <button class="btn btn-gradient" id="btnSubmitBottom">✔ Nộp bài &amp; Xem đáp án (${answered}/${total})</button>
         </div>
       `;
     }
@@ -1183,9 +1226,9 @@
         ["Tính toán / Chùm", bd.TT],
       ].filter(([, [, tot]]) => tot > 0);
       scoreBannerHtml = `
-        <div class="score-banner">
+        <div class="score-banner main-score-card">
           <div class="score-main">${score} / ${total} (${point10} đ)</div>
-          <div class="score-sub">Tỉ lệ đúng: ${pct}%</div>
+          <div class="score-sub">Tỉ lệ đúng: ${pct}% · Sai/bỏ trống: ${wrongCount}</div>
           <div class="breakdown">
             ${parts.map(([lbl, [ok, tot]]) => `
               <div class="bd-row">
@@ -1193,6 +1236,12 @@
                 <div class="bd-bar"><div class="bd-fill" style="width:${Math.round((ok / tot) * 100)}%"></div></div>
               </div>
             `).join("")}
+          </div>
+          <div class="score-actions">
+            <button class="btn btn-sm ${filterMode === "all" ? "btn-primary" : ""}" data-filter="all">Tất cả (${total})</button>
+            ${wrongCount > 0 ? `<button class="btn btn-sm ${filterMode === "wrong" ? "btn-primary" : ""}" data-filter="wrong">✘ Câu sai (${wrongCount})</button>` : ""}
+            ${flagCount > 0 ? `<button class="btn btn-sm ${filterMode === "flagged" ? "btn-primary" : ""}" data-filter="flagged">⚑ Gắn cờ (${flagCount})</button>` : ""}
+            <button class="btn btn-sm" id="btnRestartMain">↻ Làm lại</button>
           </div>
         </div>
       `;
@@ -1214,7 +1263,7 @@
 
     $app.innerHTML = `
       <div class="exam-layout">
-        <div class="exam-main">${mainHtml}</div>
+        <div class="exam-main">${scoreBannerHtml}${mainHtml}</div>
         <aside class="sidebar ${mobilePaletteOpen ? "mobile-open" : ""}">
           ${session.timeLimitSec && !session.submitted ? `
             <div class="sidebar-timer" id="sidebarTimer">
@@ -1245,6 +1294,7 @@
     $mobileFab.classList.remove("hidden");
     if ($mobileExamBar) {
       $mobileExamBar.classList.remove("hidden");
+      const lockedMob = session.lockFormulas && !session.submitted;
       if (isSingle && visible.length) {
         const activeIdx = visible.includes(session.currentIdx) ? session.currentIdx : visible[0];
         const pos = visible.indexOf(activeIdx);
@@ -1257,7 +1307,7 @@
           <button class="mbar-btn" id="mbarPal">📋 ${pos + 1}/${visible.length}</button>
           ${(!curRev && curQ.hint)
             ? `<button class="mbar-btn ${curHintOn ? "hint-on" : ""}" id="mbarHint">💡 Gợi ý</button>`
-            : `<button class="mbar-btn" id="mbarForm">📐 Công thức</button>`}
+            : `<button class="mbar-btn ${lockedMob ? "btn-locked" : ""}" id="mbarForm">${lockedMob ? "🔒 Khóa TL" : "📐 Công thức"}</button>`}
           ${pos < visible.length - 1
             ? `<button class="mbar-btn primary" id="mbarNext">Tiếp →</button>`
             : (!session.submitted
@@ -1269,19 +1319,19 @@
         const mpal = document.getElementById("mbarPal"); if (mpal) mpal.onclick = () => setMobilePalette(!mobilePaletteOpen);
         const mh = document.getElementById("mbarHint"); if (mh) mh.onclick = () => { hintsOpen[curIt.id] = !hintsOpen[curIt.id]; renderExam(); };
         const mf = document.getElementById("mbarForm"); if (mf) mf.onclick = () => openDrawer("formulas");
-        const ms = document.getElementById("mbarSubmit"); if (ms) ms.onclick = () => submitExam(false);
+        const ms = document.getElementById("mbarSubmit"); if (ms) ms.onclick = requestSubmitExam;
         const mr = document.getElementById("mbarRestart"); if (mr) mr.onclick = restartCurrent;
       } else {
         $mobileExamBar.innerHTML = `
           <button class="mbar-btn" id="mbarPal">📋 Bảng câu (${answered}/${total})</button>
-          <button class="mbar-btn" id="mbarForm">📐 Công thức</button>
+          <button class="mbar-btn ${lockedMob ? "btn-locked" : ""}" id="mbarForm">${lockedMob ? "🔒 Khóa TL" : "📐 Công thức"}</button>
           ${!session.submitted
-            ? `<button class="mbar-btn primary" id="mbarSubmit">✔ Gửi bài</button>`
+            ? `<button class="mbar-btn primary" id="mbarSubmit">✔ Nộp bài</button>`
             : `<button class="mbar-btn primary" id="mbarRestart">↻ Làm lại</button>`}
         `;
         const mpal = document.getElementById("mbarPal"); if (mpal) mpal.onclick = () => setMobilePalette(!mobilePaletteOpen);
         const mf = document.getElementById("mbarForm"); if (mf) mf.onclick = () => openDrawer("formulas");
-        const ms = document.getElementById("mbarSubmit"); if (ms) ms.onclick = () => submitExam(false);
+        const ms = document.getElementById("mbarSubmit"); if (ms) ms.onclick = requestSubmitExam;
         const mr = document.getElementById("mbarRestart"); if (mr) mr.onclick = restartCurrent;
       }
     }
@@ -1338,7 +1388,9 @@
     const bn = document.getElementById("btnNext");
     if (bn) bn.onclick = () => moveSingle(1);
     const bsb = document.getElementById("btnSubmitBottom");
-    if (bsb) bsb.onclick = () => submitExam(false);
+    if (bsb) bsb.onclick = requestSubmitExam;
+    const brm = document.getElementById("btnRestartMain");
+    if (brm) brm.onclick = restartCurrent;
     const brs = document.getElementById("btnRestartSide");
     if (brs) brs.onclick = restartCurrent;
     const bhs = document.getElementById("btnHomeSide");

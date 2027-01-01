@@ -1199,18 +1199,30 @@ sub { bottom: -0.22em; }
    CALM MINIMALIST DECLUTTER LAYER (Matches Hub & Máy Điện)
    ========================================================================== */
 :root {
+  color-scheme: light;
   --bg: #f6f7f9; --surface: #ffffff; --surface-2: #f8fafc;
   --border: #e5e7eb; --text: #111827; --muted: #6b7280;
   --primary: #1e40af; --primary-soft: #eff6ff;
   --shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
   --shadow-lg: 0 8px 24px rgba(15, 23, 42, 0.12);
+  --scrollbar-thumb: #94a3b8; --scrollbar-track: #eef2f6;
 }
 [data-theme="dark"] {
+  color-scheme: dark;
   --bg: #0b0f19; --surface: #111827; --surface-2: #1a2234;
   --border: #1f2937; --text: #f3f4f6; --muted: #9ca3af;
+  --primary: #60a5fa; --primary-soft: rgba(96, 165, 250, 0.16);
   --shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  --scrollbar-thumb: #475569; --scrollbar-track: #0b0f19;
 }
-.topbar { box-shadow: none; }
+:root { scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track); scrollbar-width: thin; }
+@supports not (scrollbar-color: auto) {
+  :root { scrollbar-width: auto; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 999px; }
+  ::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+}
+.topbar { box-shadow: none; z-index: 85; }
 .logo-badge { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg, #1d4ed8, #0f766e); font-size: 14px; box-shadow: none; }
 .btn { border-radius: 10px; }
 .btn-gradient { background: #2563eb; box-shadow: none; }
@@ -1286,13 +1298,39 @@ sub { bottom: -0.22em; }
   border: 1px solid var(--border); background: var(--surface);
   border-radius: 11px; padding: 11px 13px; gap: 11px;
 }
-.opt-badge { width: 28px; height: 28px; border-width: 1px; background: var(--surface-2); }
+.opt-item.selected { border-color: var(--primary); background: var(--primary-soft); color: var(--text); }
+.opt-item:hover:not(.locked) { border-color: var(--primary); background: var(--primary-soft); color: var(--text); }
+.opt-badge { width: 28px; height: 28px; border-width: 1px; background: var(--surface-2); text-transform: uppercase; }
 .hint-btn, .flag-btn {
   border: 1px solid transparent; background: var(--surface-2); color: var(--muted);
-  border-radius: 8px; padding: 4px 8px; font-size: 12px; font-weight: 600;
+  border-radius: 8px; padding: 6px 10px; min-height: 36px; font-size: 12px; font-weight: 600;
 }
 .hint-btn.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
 .flag-btn.flagged { border-color: var(--flag); background: var(--flag-bg); color: var(--flag); }
+
+/* Inline Topbar Countdown Timer */
+.top-timer {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px 9px; border-radius: 999px;
+  border: 1px solid var(--primary); background: var(--primary-soft); color: var(--primary);
+  font-family: var(--font-heading); font-size: 12px; font-weight: 800;
+  font-variant-numeric: tabular-nums; white-space: nowrap; flex-shrink: 0;
+}
+.top-timer.urgent {
+  border-color: var(--bad); background: var(--bad-bg); color: var(--bad);
+  animation: pulse 1s infinite;
+}
+.mobile-timer-badge { display: none !important; }
+
+/* Main Score Summary Card (immediately visible after submit on Mobile & Desktop) */
+.main-score-card {
+  margin-bottom: 14px;
+}
+.main-score-card .score-actions {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;
+  padding-top: 10px; border-top: 1px solid var(--border);
+}
+.sidebar .score-banner { display: none; }
 
 /* Calm Unified Explanation */
 .explain {
@@ -1305,6 +1343,25 @@ sub { bottom: -0.22em; }
   color: var(--text); font-weight: 500; font-size: calc(13.5px * var(--q-scale));
 }
 
+/* Native Confirmation Modal Dialog (Modern Web Guidance) */
+dialog.confirm-dialog {
+  max-width: min(400px, calc(100vw - 32px)); width: 100%;
+  border: 1px solid var(--border); border-radius: 16px;
+  background: var(--surface); color: var(--text);
+  padding: 20px 20px 18px; box-shadow: var(--shadow-lg);
+}
+dialog.confirm-dialog:modal { overscroll-behavior: contain; }
+dialog.confirm-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.52); backdrop-filter: blur(3px);
+  overflow: hidden; overscroll-behavior: contain;
+}
+.confirm-title {
+  margin: 0 0 8px; font-family: var(--font-heading); font-size: 16px; font-weight: 800; color: var(--text);
+}
+.confirm-msg { margin: 0 0 18px; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+.confirm-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+.confirm-actions .btn { min-height: 40px; padding: 8px 14px; }
+
 /* Topbar progress hairline */
 .topbar-progress {
   position: absolute; left: 0; right: 0; bottom: 0; height: 2.5px;
@@ -1316,10 +1373,24 @@ sub { bottom: -0.22em; }
   body.in-exam .hide-exam-mob { display: none !important; }
 }
 @media (max-width: 680px) {
+  .topbar-inner { gap: 8px; }
+  .topbar .btn-sm { min-height: 38px; padding: 6px 9px; }
+  .topbar .btn-icon { min-width: 38px; min-height: 38px; }
+  .brand-title { font-size: 14px; }
+  .brand-sub { font-size: 11px; }
+  .top-actions { gap: 5px; }
+  .exam-top-left { gap: 6px; }
+  .exam-top-title { max-width: 120px; font-size: 13px; }
   .container { padding: 10px 12px 76px; }
   .q-card { padding: 16px 14px; margin-bottom: 14px; }
   .hero { padding: 14px 15px; }
   .builder-card { padding: 14px 15px; }
   .builder-card.mobile-collapsed .builder-head { margin-bottom: 4px; }
   .builder-card.mobile-collapsed .builder-foot { border-top: none; padding-top: 6px; }
+}
+
+@media (max-width: 440px) {
+  .brand-sub { display: none; }
+  .brand-title { font-size: 13.5px; }
+  .topbar .btn-sm { padding: 6px 7px; font-size: 12px; }
 }

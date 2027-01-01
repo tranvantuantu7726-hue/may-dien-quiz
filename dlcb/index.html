@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
   <title>Kho Trắc Nghiệm Đo Lường & Cảm Biến — HCMUTE (SEME431744)</title>
-  <meta name="description" content="Web ôn thi trắc nghiệm môn Đo lường và Cảm biến (SEME431744) HCMUTE: Thi Giữa Kỳ C7–C10 lọc chuẩn Slide Thầy Hiền (141 câu), Đề mẫu cuối kỳ 50 câu / 75 phút kiểm chứng Python, trọn bộ 12 chuyên đề (702 câu), SVG Dao động ký & mạch cầu." />
+  <meta name="description" content="Web ôn thi trắc nghiệm môn Đo lường và Cảm biến (SEME431744) HCMUTE: Thi Giữa Kỳ C7–C10 lọc chuẩn Slide Thầy Hiền (141 câu), Đề mẫu cuối kỳ 50 câu / 75 phút kiểm chứng Python, trọn bộ 12 chuyên đề (tổng 843 câu), SVG Dao động ký & mạch cầu." />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Montserrat:wght@600;700;800&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261230h" />
+  <link rel="stylesheet" href="styles.css?v=20270101a" />
 </head>
 <body>
   <header class="topbar" id="topbar"></header>
@@ -26,13 +27,23 @@
   <!-- Lightbox Image/SVG Zoom -->
   <div class="lightbox hidden" id="lightbox" role="dialog" aria-label="Phóng to hình minh họa"></div>
 
+  <!-- Native Confirm Submit Dialog -->
+  <dialog class="confirm-dialog" id="confirmDialog" closedby="any" aria-labelledby="confirmTitle">
+    <h1 class="confirm-title" id="confirmTitle">Xác nhận nộp bài?</h1>
+    <p class="confirm-msg" id="confirmMsg"></p>
+    <form method="dialog" class="confirm-actions">
+      <button type="submit" value="cancel" class="btn" autofocus>Tiếp tục làm</button>
+      <button type="submit" value="confirm" class="btn btn-primary">✔ Vẫn nộp bài</button>
+    </form>
+  </dialog>
+
   <!-- Mobile Floating Controls (visible in exam mode <= 920px) -->
   <div class="mobile-timer-badge hidden" id="mobileTimer"></div>
   <div class="mobile-exam-bar hidden" id="mobileExamBar"></div>
   <button class="mobile-fab hidden" id="mobileFab" title="Mở bảng câu hỏi" aria-label="Mở bảng câu hỏi">☰</button>
 
-  <script src="data.js?v=20261230k"></script>
-  <script src="app.js?v=20261230k"></script>
-  <script src="../guide/guide.js?v=20261230k"></script>
+  <script src="data.js?v=20270101a"></script>
+  <script src="app.js?v=20270101a"></script>
+  <script src="../guide/guide.js?v=20270101a"></script>
 </body>
 </html>
