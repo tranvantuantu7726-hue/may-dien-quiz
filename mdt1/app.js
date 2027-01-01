@@ -196,6 +196,12 @@
       } catch {}
     }
   }
+  function goHubHome() {
+    if (window.parent && window.parent !== window) {
+      try { window.parent.postMessage({ type: "ute-hub-go-home" }, "*"); return; } catch {}
+    }
+    location.href = "../index.html";
+  }
   function handleIncomingPrefs(raw) {
     const changed = syncFromSharedPrefs(raw);
     applyTheme();
@@ -729,13 +735,7 @@
       const wrongCount = store.wrongIds.length;
       $topbar.innerHTML = `
         <div class="topbar-inner">
-          <button class="brand-btn" id="btnBrand">
-            <div class="logo-badge">🔌</div>
-            <div class="brand-text">
-              <span class="brand-title">Mạch Điện Tử 1 HCMUTE</span>
-              <span class="brand-sub">${DATA.meta.code} · ${DATA.meta.totalTopics} Bộ đề (${DATA.meta.totalQuestions} câu TN)</span>
-            </div>
-          </button>
+          <button class="btn btn-sm" id="btnHubHome" title="Về trang chủ chọn môn">← Trang chủ</button>
           <div class="top-actions">
             ${wrongCount > 0 ? `<button class="btn btn-sm btn-danger-soft" id="btnWrongTop" title="Ôn lại ${wrongCount} câu sai">✘ <span class="hide-sm">Ôn sai </span>(${wrongCount})</button>` : ""}
             <button class="btn btn-sm" id="btnGuideTop" title="Hướng dẫn sử dụng">Hướng dẫn</button>
@@ -745,7 +745,7 @@
           </div>
         </div>
       `;
-      document.getElementById("btnBrand").onclick = goHome;
+      document.getElementById("btnHubHome").onclick = goHubHome;
       document.getElementById("btnGuideTop").onclick = () => { if (window.openAppGuide) window.openAppGuide(0); };
       document.getElementById("btnFormulaTop").onclick = () => openDrawer("formulas");
       document.getElementById("btnSettings").onclick = togglePopover;

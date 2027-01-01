@@ -9,8 +9,8 @@
       title: "Bước 1 · Chọn môn & Giao diện Trang chủ",
       img: BASE + "step1-home.png?v=" + VER,
       bullets: [
-        "<strong>Thanh dưới cùng</strong>: Chuyển nhanh giữa 3 môn <b>Máy Điện</b>, <b>Đo Lường CB</b> và <b>Mạch ĐT 1</b> ngay trên 1 đường link duy nhất.",
-        "<strong>Góc trên phải</strong>: Bấm <b>📖</b> để mở nhanh Sổ tay công thức, bấm <b>🌙 / ☀️</b> để đổi chế độ Sáng – Tối dịu mắt.",
+        "<strong>Trang chủ 3 môn</strong>: Chạm vào môn <b>Máy Điện</b>, <b>Đo Lường CB</b> hoặc <b>Mạch ĐT 1</b> để vào ôn tập; bấm <b>← Trang chủ</b> ở góc trên trái để quay lại đổi môn bất cứ lúc nào.",
+        "<strong>Góc trên phải</strong>: Bấm <b>📖 / 📐 / 📄</b> để mở nhanh Sổ tay công thức, bấm <b>⚙</b> để tùy chỉnh và <b>🌙 / ☀️</b> để đổi chế độ Sáng – Tối dịu mắt.",
         "<strong>Mẹo dùng như app thật</strong>: Trên iPhone mở bằng Safari → bấm <b>Chia sẻ</b> → <b>Thêm vào MH chính</b> để dùng toàn màn hình."
       ]
     },

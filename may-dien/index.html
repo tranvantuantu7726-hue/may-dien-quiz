@@ -98,7 +98,7 @@
 
   /* Home Dashboard */
   .container { max-width: 1180px; margin: 22px auto; padding: 0 16px 60px; }
-  body.in-hub .container { padding-bottom: 100px; }
+  body.in-hub .container { padding-bottom: 24px; }
   .hero {
     background: linear-gradient(135deg, #1e3a8a, #0f766e);
     color: #fff; border-radius: 16px; padding: 20px 24px; margin-bottom: 18px;
@@ -1003,10 +1003,7 @@
 
 <header class="topbar">
   <div class="topbar-left" id="topbar-left">
-    <button class="logo-btn" onclick="goHome()">
-      <span class="logo-badge">⚡</span>
-      <span>Máy Điện HCMUTE<span id="hdr-sub" style="font-weight:600;font-size:13px;color:var(--muted);margin-left:8px;"></span></span>
-    </button>
+    <button class="btn btn-sm" onclick="goHubHome()" title="Về trang chủ chọn môn">← Trang chủ</button>
   </div>
   <div class="topbar-right" id="topbar-right">
     <button class="btn btn-sm" id="theme-btn" onclick="toggleTheme()">🌙 Tối</button>
@@ -1032,10 +1029,10 @@
   </form>
 </dialog>
 
-<script src="data.js?v=20270101a"></script>
-<script src="normalize.js?v=20270101a"></script>
-<script src="study-data.js?v=20270101a"></script>
-<script src="../guide/guide.js?v=20270101a"></script>
+<script src="data.js?v=20270101b"></script>
+<script src="normalize.js?v=20270101b"></script>
+<script src="study-data.js?v=20270101b"></script>
+<script src="../guide/guide.js?v=20270101b"></script>
 <script>
 const STORAGE_KEY = "maydien_hcmute_hub_v1";
 const SHARED_PREFS_KEY = "ute_quiz_shared_prefs_v1";
@@ -1180,6 +1177,12 @@ function notifyHub(v) {
       window.parent.postMessage({ type: "ute-hub-state", subject: "may-dien", view: v, theme: store.theme }, "*");
     } catch {}
   }
+}
+function goHubHome() {
+  if (window.parent && window.parent !== window) {
+    try { window.parent.postMessage({ type: "ute-hub-go-home" }, "*"); return; } catch {}
+  }
+  location.href = "../index.html";
 }
 function applyIncomingPrefs(rawPrefs) {
   const prev = { ...store.prefs };
@@ -1530,10 +1533,7 @@ function renderHome() {
   const pfill = document.getElementById("topbar-progress-fill");
   if (pfill) pfill.style.width = "0%";
   document.getElementById("topbar-left").innerHTML = `
-    <button class="logo-btn" onclick="goHome()">
-      <span class="logo-badge">⚡</span>
-      <span>Máy Điện</span>
-    </button>
+    <button class="btn btn-sm" onclick="goHubHome()" title="Về trang chủ chọn môn">← Trang chủ</button>
   `;
   document.getElementById("topbar-right").innerHTML = `
     <button class="btn btn-sm" onclick="openAppGuide(0)" title="Hướng dẫn sử dụng">Hướng dẫn</button>

@@ -9,58 +9,313 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Ôn Thi UTE" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <title>Kho Trắc Nghiệm HCMUTE — Máy Điện · Đo Lường CB · Mạch Điện Tử 1</title>
+  <title>Ôn Thi HCMUTE — Máy Điện · Đo Lường CB · Mạch Điện Tử 1</title>
   <meta name="description" content="Cổng ôn thi trắc nghiệm HCMUTE gộp 3 môn trên 1 link duy nhất: Máy Điện (185 câu), Đo Lường & Cảm Biến SEME431744 (843 câu + GK Thầy Hiền), Mạch Điện Tử 1 ELEC230262 (9 đề CK thật + 111 câu Cô Ngà)." />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       color-scheme: light;
       --bg: #f6f7f9;
-      --topbar-bg: #ffffff;
-      --bar-bg: rgba(255, 255, 255, 0.94);
-      --bar-border: rgba(229, 231, 235, 0.95);
-      --bar-shadow: 0 6px 24px rgba(15, 23, 42, 0.09);
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e5e7eb;
       --text: #111827;
       --muted: #6b7280;
-      --tab-hover: rgba(37, 99, 235, 0.06);
-      --active-bg: #1e40af;
-      --active-text: #ffffff;
-      --active-sub: rgba(255, 255, 255, 0.85);
-      --active-shadow: 0 2px 10px rgba(30, 64, 175, 0.24);
+      --primary: #1e40af;
+      --primary-soft: #eff6ff;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --bad: #b91c1c;
+      --bad-bg: #fee2e2;
+      --flag: #b45309;
+      --flag-bg: #fef3c7;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-hover: 0 6px 20px rgba(15, 23, 42, 0.08);
+      --scrollbar-thumb: #94a3b8;
+      --scrollbar-track: #eef2f6;
     }
     [data-theme="dark"] {
       color-scheme: dark;
       --bg: #0b0f19;
-      --topbar-bg: #111827;
-      --bar-bg: rgba(17, 24, 39, 0.94);
-      --bar-border: rgba(31, 41, 55, 0.95);
-      --bar-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      --surface: #111827;
+      --surface-2: #1a2234;
+      --border: #1f2937;
       --text: #f3f4f6;
       --muted: #9ca3af;
-      --tab-hover: rgba(96, 165, 250, 0.1);
-      --active-bg: #2563eb;
-      --active-text: #ffffff;
-      --active-sub: rgba(255, 255, 255, 0.86);
-      --active-shadow: 0 2px 12px rgba(37, 99, 235, 0.3);
+      --primary: #60a5fa;
+      --primary-soft: rgba(96, 165, 250, 0.16);
+      --ok: #4ade80;
+      --ok-bg: rgba(74, 222, 128, 0.14);
+      --bad: #f87171;
+      --bad-bg: rgba(248, 113, 113, 0.14);
+      --flag: #fbbf24;
+      --flag-bg: rgba(251, 191, 36, 0.15);
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.42);
+      --scrollbar-thumb: #475569;
+      --scrollbar-track: #0b0f19;
+    }
+    :root {
+      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+      scrollbar-width: thin;
+    }
+    @supports not (scrollbar-color: auto) {
+      :root { scrollbar-width: auto; }
+      ::-webkit-scrollbar { width: 8px; height: 8px; }
+      ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 999px; }
+      ::-webkit-scrollbar-track { background: var(--scrollbar-track); }
     }
 
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
     html, body {
       margin: 0;
       padding: 0;
       width: 100%;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body.in-subject {
       height: 100%;
       overflow: hidden;
-      background: var(--topbar-bg);
-      font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
-      color: var(--text);
     }
 
+    /* Hub Landing View */
+    .hub-home {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+    body.in-subject .hub-home {
+      display: none;
+    }
+
+    .hub-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 10px;
+    }
+    .hub-topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .hub-brand {
+      font-family: "Montserrat", "Be Vietnam Pro", sans-serif;
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+    .hub-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hub-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: "Montserrat", "Be Vietnam Pro", sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background 0.14s, border-color 0.14s;
+      white-space: nowrap;
+    }
+    .hub-btn:hover {
+      background: var(--surface-2);
+      border-color: var(--primary);
+    }
+
+    .hub-main {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 16px calc(32px + env(safe-area-inset-bottom, 0px));
+      flex: 1;
+    }
+    .hub-hero {
+      background: linear-gradient(135deg, #eef4ff 0%, #f0fdfa 100%);
+      border: 1px solid #bfdbfe;
+      border-radius: 16px;
+      padding: 20px 20px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    [data-theme="dark"] .hub-hero {
+      background: linear-gradient(135deg, rgba(30, 58, 138, 0.34) 0%, rgba(15, 118, 110, 0.22) 100%);
+      border-color: rgba(96, 165, 250, 0.34);
+    }
+    .hub-hero h1 {
+      margin: 0 0 6px;
+      font-family: "Montserrat", "Be Vietnam Pro", sans-serif;
+      font-size: 21px;
+      font-weight: 800;
+      color: #1e3a8a;
+    }
+    [data-theme="dark"] .hub-hero h1 {
+      color: #eff6ff;
+    }
+    .hub-hero p {
+      margin: 0;
+      font-size: 13.5px;
+      color: #475569;
+    }
+    [data-theme="dark"] .hub-hero p {
+      color: #cbd5e1;
+    }
+
+    .subject-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 780px) {
+      .subject-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+    }
+
+    /* Accessible single-destination subject cards (Modern Web Guidance) */
+    .subject-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--card-accent, var(--primary));
+      border-radius: 15px;
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow);
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.16s ease;
+    }
+    .subject-card:has(a.card-link:hover) {
+      border-color: var(--card-accent, var(--primary));
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-1px);
+    }
+    .subject-card:has(a.card-link:active) {
+      transform: scale(0.99);
+    }
+    .subject-card:has(a.card-link:focus-visible) {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .card-title {
+      margin: 0;
+      font-family: "Montserrat", "Be Vietnam Pro", sans-serif;
+      font-size: 16.5px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .card-link {
+      color: var(--text);
+      text-decoration: none;
+    }
+    .card-link:focus-visible {
+      outline: none;
+    }
+    .card-link::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+    .card-count {
+      font-family: "Montserrat", "Be Vietnam Pro", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--card-accent, var(--primary));
+      background: var(--card-soft, var(--primary-soft));
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .card-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+      flex: 1;
+    }
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+    }
+    .card-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-width: 0;
+    }
+    .stat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 11.5px;
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+    .stat-chip.ok { background: var(--ok-bg); color: var(--ok); }
+    .stat-chip.bad { background: var(--bad-bg); color: var(--bad); }
+    .stat-chip.resume { background: var(--flag-bg); color: var(--flag); }
+    .card-enter {
+      font-family: "Montserrat", "Be Vietnam Pro", sans-serif;
+      font-weight: 700;
+      font-size: 12.5px;
+      color: var(--card-accent, var(--primary));
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .hub-foot-note {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Fullscreen Subject Stage (shown only when a subject is open) */
     .stage {
       position: fixed;
       top: env(safe-area-inset-top, 0px);
@@ -68,6 +323,10 @@
       right: env(safe-area-inset-right, 0px);
       bottom: 0;
       background: var(--bg);
+      display: none;
+    }
+    body.in-subject .stage {
+      display: block;
     }
     .subject-frame {
       position: absolute;
@@ -82,232 +341,139 @@
       display: block;
     }
 
-    /* Bottom 3-Subject Switcher Toolbar */
-    .bottom-dock-wrap {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 900;
-      display: flex;
-      justify-content: center;
-      padding: 0 14px calc(12px + env(safe-area-inset-bottom, 0px));
-      pointer-events: none;
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
-    }
-    body.bar-hidden .bottom-dock-wrap {
-      transform: translateY(125%);
-      opacity: 0;
-    }
-
-    .bottom-dock {
-      pointer-events: auto;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px;
-      width: 100%;
-      max-width: 620px;
-      padding: 5px;
-      border-radius: 16px;
-      background: var(--bar-bg);
-      border: 1px solid var(--bar-border);
-      box-shadow: var(--bar-shadow);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-    }
-
-    .sub-tab {
-      appearance: none;
-      border: none;
-      background: transparent;
-      color: var(--text);
-      border-radius: 11px;
-      padding: 7px 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      cursor: pointer;
-      transition: background 0.16s, color 0.16s, transform 0.14s, box-shadow 0.16s;
-      text-align: left;
-      min-width: 0;
-    }
-    .sub-tab:hover:not(.active) {
-      background: var(--tab-hover);
-    }
-    .sub-tab:active {
-      transform: scale(0.98);
-    }
-    .sub-tab.active {
-      background: var(--active-bg);
-      color: var(--active-text);
-      box-shadow: var(--active-shadow);
-    }
-
-    .sub-ico {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      display: grid;
-      place-items: center;
-      font-size: 14px;
-      flex-shrink: 0;
-      background: rgba(148, 163, 184, 0.14);
-    }
-    .sub-tab.active .sub-ico {
-      background: rgba(255, 255, 255, 0.18);
-    }
-    .sub-meta {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-    .sub-name {
-      font-family: "Montserrat", "Be Vietnam Pro", sans-serif;
-      font-size: 12.5px;
-      font-weight: 700;
-      line-height: 1.2;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .sub-desc {
-      font-size: 10.5px;
-      font-weight: 500;
-      color: var(--muted);
-      margin-top: 1px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .sub-tab.active .sub-desc {
-      color: var(--active-sub);
-    }
-
     @media (max-width: 600px) {
-      .bottom-dock-wrap {
-        padding: 0;
-      }
-      .bottom-dock {
-        max-width: none;
-        border-radius: 14px 14px 0 0;
-        border-left: none;
-        border-right: none;
-        border-bottom: none;
-        gap: 4px;
-        padding: 6px 6px calc(7px + env(safe-area-inset-bottom, 0px));
-      }
-      .sub-tab {
-        flex-direction: column;
-        gap: 2px;
-        padding: 5px 4px;
-        text-align: center;
-      }
-      .sub-ico {
-        width: 24px;
-        height: 24px;
-        font-size: 13px;
-        border-radius: 7px;
-      }
-      .sub-meta { align-items: center; }
-      .sub-name { font-size: 11.5px; }
-      .sub-desc { font-size: 10px; }
+      .hub-main { padding: 14px 12px calc(24px + env(safe-area-inset-bottom, 0px)); }
+      .hub-hero { padding: 16px 16px 15px; margin-bottom: 14px; }
+      .hub-hero h1 { font-size: 19px; }
+      .subject-card { padding: 16px 15px 14px; }
+      .hide-xs { display: none; }
     }
   </style>
 </head>
 <body>
+  <div class="hub-home" id="hubHome">
+    <header class="hub-topbar">
+      <div class="hub-topbar-inner">
+        <span class="hub-brand">Ôn Thi HCMUTE</span>
+        <div class="hub-actions">
+          <button type="button" class="hub-btn" id="btnHubGuide">Hướng dẫn</button>
+          <button type="button" class="hub-btn" id="btnHubTheme" title="Đổi giao diện Sáng / Tối">🌙 <span class="hide-xs">Tối</span></button>
+        </div>
+      </div>
+    </header>
+
+    <main class="hub-main">
+      <section class="hub-hero">
+        <h1>Chọn môn ôn thi</h1>
+        <p>3 môn · 1.284 câu trắc nghiệm · Tự lưu tiến độ &amp; đồng bộ cài đặt</p>
+      </section>
+
+      <section class="subject-grid" aria-label="Danh sách môn học">
+        <article class="subject-card" style="--card-accent:#0f766e;--card-soft:rgba(15,118,110,0.12)">
+          <div class="card-top">
+            <h2 class="card-title"><a class="card-link" href="#may-dien" data-subject="may-dien">Máy Điện</a></h2>
+            <span class="card-count">185 câu</span>
+          </div>
+          <p class="card-desc">Học hiểu theo sách SCB K23 (27 dạng), 5 chương trọng tâm, Đề thực chiến 30 phút và Sổ tay công thức.</p>
+          <div class="card-foot">
+            <div class="card-stats" id="stats-may-dien"></div>
+            <span class="card-enter" aria-hidden="true">Vào học →</span>
+          </div>
+        </article>
+
+        <article class="subject-card" style="--card-accent:#1e40af;--card-soft:rgba(30,64,175,0.12)">
+          <div class="card-top">
+            <h2 class="card-title"><a class="card-link" href="#dlcb" data-subject="dlcb">Đo Lường &amp; Cảm Biến</a></h2>
+            <span class="card-count">843 câu</span>
+          </div>
+          <p class="card-desc">SEME431744 · 12 chuyên đề Đo lường &amp; Cảm biến, đề GK C7–C10 Thầy Hiền, Đề mẫu CK 50 câu/75 phút &amp; SVG mạch cầu.</p>
+          <div class="card-foot">
+            <div class="card-stats" id="stats-dlcb"></div>
+            <span class="card-enter" aria-hidden="true">Vào học →</span>
+          </div>
+        </article>
+
+        <article class="subject-card" style="--card-accent:#4f46e5;--card-soft:rgba(79,70,229,0.12)">
+          <div class="card-top">
+            <h2 class="card-title"><a class="card-link" href="#mdt1" data-subject="mdt1">Mạch Điện Tử 1</a></h2>
+            <span class="card-count">256 câu</span>
+          </div>
+          <p class="card-desc">ELEC230262 · 9 bộ đề thi CK thật 2023–2027 (kèm mạch điện &amp; Datasheet BJT), 111 câu Cô Ngà và Tờ A4 công thức.</p>
+          <div class="card-foot">
+            <div class="card-stats" id="stats-mdt1"></div>
+            <span class="card-enter" aria-hidden="true">Vào học →</span>
+          </div>
+        </article>
+      </section>
+
+      <p class="hub-foot-note">Chạm vào môn bất kỳ để bắt đầu · Bấm <strong>← Trang chủ</strong> ở góc trên trái để quay lại đổi môn.</p>
+    </main>
+  </div>
+
   <div class="stage" id="stage">
     <iframe
       id="frame-may-dien"
       class="subject-frame"
       title="Kho Trắc Nghiệm Máy Điện HCMUTE"
-      data-src="may-dien/index.html?v=20270101a"
+      data-src="may-dien/index.html?v=20270101b"
     ></iframe>
     <iframe
       id="frame-dlcb"
       class="subject-frame"
       title="Kho Trắc Nghiệm Đo Lường & Cảm Biến HCMUTE"
-      data-src="dlcb/index.html?v=20270101a"
+      data-src="dlcb/index.html?v=20270101b"
     ></iframe>
     <iframe
       id="frame-mdt1"
       class="subject-frame"
       title="Kho Trắc Nghiệm Mạch Điện Tử 1 HCMUTE"
-      data-src="mdt1/index.html?v=20270101a"
+      data-src="mdt1/index.html?v=20270101b"
     ></iframe>
   </div>
 
-  <div class="bottom-dock-wrap" role="navigation" aria-label="Chuyển môn ôn thi">
-    <nav class="bottom-dock" id="subjectBar">
-      <button type="button" class="sub-tab" data-subject="may-dien" id="tab-may-dien">
-        <span class="sub-ico">⚡</span>
-        <span class="sub-meta">
-          <span class="sub-name">Máy Điện</span>
-          <span class="sub-desc">185 câu</span>
-        </span>
-      </button>
-      <button type="button" class="sub-tab" data-subject="dlcb" id="tab-dlcb">
-        <span class="sub-ico">📊</span>
-        <span class="sub-meta">
-          <span class="sub-name">Đo Lường CB</span>
-          <span class="sub-desc">843 câu</span>
-        </span>
-      </button>
-      <button type="button" class="sub-tab" data-subject="mdt1" id="tab-mdt1">
-        <span class="sub-ico">🔌</span>
-        <span class="sub-meta">
-          <span class="sub-name">Mạch ĐT 1</span>
-          <span class="sub-desc">256 câu</span>
-        </span>
-      </button>
-    </nav>
-  </div>
-
-  <script src="guide/guide.js?v=20270101a"></script>
+  <script src="guide/guide.js?v=20270101b"></script>
   <script>
     (() => {
-      const HUB_KEY = "ute_quiz_hub_subject_v1";
       const SHARED_PREFS_KEY = "ute_quiz_shared_prefs_v1";
+      const HUB_TITLE = "Ôn Thi HCMUTE — Máy Điện · Đo Lường CB · Mạch Điện Tử 1";
       const SUBJECTS = {
         "may-dien": {
-          title: "Máy Điện — Kho Trắc Nghiệm HCMUTE",
+          title: "Máy Điện — Ôn Thi HCMUTE",
           frame: document.getElementById("frame-may-dien"),
-          tab: document.getElementById("tab-may-dien"),
         },
         "dlcb": {
-          title: "Đo Lường & Cảm Biến — Kho Trắc Nghiệm HCMUTE",
+          title: "Đo Lường & Cảm Biến — Ôn Thi HCMUTE",
           frame: document.getElementById("frame-dlcb"),
-          tab: document.getElementById("tab-dlcb"),
         },
         "mdt1": {
-          title: "Mạch Điện Tử 1 — Kho Trắc Nghiệm HCMUTE",
+          title: "Mạch Điện Tử 1 — Ôn Thi HCMUTE",
           frame: document.getElementById("frame-mdt1"),
-          tab: document.getElementById("tab-mdt1"),
         },
       };
 
-      const viewBySubject = { "may-dien": "home", "dlcb": "home", "mdt1": "home" };
+      const $btnGuide = document.getElementById("btnHubGuide");
+      const $btnTheme = document.getElementById("btnHubTheme");
 
-      function readSharedPrefs() {
+      function readJson(key) {
         try {
-          const p = JSON.parse(localStorage.getItem(SHARED_PREFS_KEY) || "null");
-          if (p && typeof p === "object") return p;
-        } catch {}
-        return null;
+          const v = JSON.parse(localStorage.getItem(key) || "null");
+          return v && typeof v === "object" ? v : null;
+        } catch {
+          return null;
+        }
       }
 
-      let currentTheme = detectInitialTheme();
-      let activeSubject = detectInitialSubject();
+      function readSharedPrefs() {
+        return readJson(SHARED_PREFS_KEY);
+      }
 
       function detectInitialTheme() {
         const sp = readSharedPrefs();
         if (sp && (sp.theme === "dark" || sp.theme === "light")) return sp.theme;
-        try {
-          for (const k of ["maydien_hcmute_hub_v1", "dlcb_ute_quiz_v1", "mdt1_ute_quiz_v1"]) {
-            const o = JSON.parse(localStorage.getItem(k) || "null");
-            if (o && (o.theme === "dark" || o.theme === "light")) return o.theme;
-          }
-        } catch {}
+        for (const k of ["maydien_hcmute_hub_v1", "dlcb_ute_quiz_v1", "mdt1_ute_quiz_v1"]) {
+          const o = readJson(k);
+          if (o && (o.theme === "dark" || o.theme === "light")) return o.theme;
+        }
         return "light";
       }
 
@@ -319,14 +485,13 @@
         return null;
       }
 
-      function detectInitialSubject() {
-        const fromHash = normalizeHash(location.hash);
-        if (fromHash) return fromHash;
-        try {
-          const saved = localStorage.getItem(HUB_KEY);
-          if (saved && SUBJECTS[saved]) return saved;
-        } catch {}
-        return "may-dien";
+      let currentTheme = detectInitialTheme();
+      let activeSubject = normalizeHash(location.hash);
+
+      function updateThemeButton() {
+        if (!$btnTheme) return;
+        const isDark = currentTheme === "dark";
+        $btnTheme.innerHTML = `${isDark ? "☀️" : "🌙"} <span class="hide-xs">${isDark ? "Sáng" : "Tối"}</span>`;
       }
 
       function broadcastPrefs(prefs, exceptSubject = null) {
@@ -347,6 +512,7 @@
         document.documentElement.setAttribute("data-theme", theme);
         const mtc = document.getElementById("metaThemeColor");
         if (mtc) mtc.setAttribute("content", theme === "dark" ? "#111827" : "#ffffff");
+        updateThemeButton();
         if (broadcast) {
           Object.values(SUBJECTS).forEach(s => {
             if (s.frame.src && s.frame.contentWindow) {
@@ -358,31 +524,84 @@
         }
       }
 
-      function syncBarVisibility() {
-        const isExam = viewBySubject[activeSubject] === "exam";
-        document.body.classList.toggle("bar-hidden", isExam);
-      }
-
-      function switchSubject(id, updateHash = true) {
-        if (!SUBJECTS[id]) return;
-        activeSubject = id;
-        try { localStorage.setItem(HUB_KEY, id); } catch {}
-        if (updateHash) {
-          try { history.replaceState(null, "", "#" + id); } catch {}
+      function renderCardStats() {
+        // Máy Điện
+        const mdEl = document.getElementById("stats-may-dien");
+        if (mdEl) {
+          const md = readJson("maydien_hcmute_hub_v1");
+          const chips = [];
+          if (md) {
+            const mastered = Object.values(md.study || {}).filter(v => v === "mastered").length;
+            const drafts = Object.values(md.drafts || {}).filter(d => d && !d.submitted && Object.keys(d.ans || {}).length > 0).length;
+            if (mastered > 0) chips.push(`<span class="stat-chip ok">✓ Hiểu ${mastered}/164</span>`);
+            if (drafts > 0) chips.push(`<span class="stat-chip resume">Đang làm dở</span>`);
+          }
+          if (!chips.length) chips.push(`<span class="stat-chip">Sẵn sàng ôn tập</span>`);
+          mdEl.innerHTML = chips.join("");
         }
 
+        // DLCB
+        const dlEl = document.getElementById("stats-dlcb");
+        if (dlEl) {
+          const dl = readJson("dlcb_ute_quiz_v1");
+          const chips = [];
+          if (dl) {
+            const done = Object.values(dl.stats || {}).filter(s => (s?.attempts || 0) > 0).length;
+            const wrong = (dl.wrongIds || []).length;
+            const drafts = Object.keys(dl.savedSessions || {}).length;
+            if (done > 0) chips.push(`<span class="stat-chip ok">Đã làm ${done} phần</span>`);
+            if (wrong > 0) chips.push(`<span class="stat-chip bad">✘ ${wrong} câu sai</span>`);
+            else if (drafts > 0) chips.push(`<span class="stat-chip resume">Đang làm dở</span>`);
+          }
+          if (!chips.length) chips.push(`<span class="stat-chip">Sẵn sàng ôn tập</span>`);
+          dlEl.innerHTML = chips.join("");
+        }
+
+        // MĐT 1
+        const mdtEl = document.getElementById("stats-mdt1");
+        if (mdtEl) {
+          const m1 = readJson("mdt1_ute_quiz_v1");
+          const chips = [];
+          if (m1) {
+            const done = Object.values(m1.stats || {}).filter(s => (s?.attempts || 0) > 0).length;
+            const wrong = (m1.wrongIds || []).length;
+            const drafts = Object.keys(m1.savedSessions || {}).length;
+            if (done > 0) chips.push(`<span class="stat-chip ok">Đã làm ${done} đề</span>`);
+            if (wrong > 0) chips.push(`<span class="stat-chip bad">✘ ${wrong} câu sai</span>`);
+            else if (drafts > 0) chips.push(`<span class="stat-chip resume">Đang làm dở</span>`);
+          }
+          if (!chips.length) chips.push(`<span class="stat-chip">Sẵn sàng ôn tập</span>`);
+          mdtEl.innerHTML = chips.join("");
+        }
+      }
+
+      function showHubHome(updateHistory = true) {
+        activeSubject = null;
+        document.body.classList.remove("in-subject");
+        Object.values(SUBJECTS).forEach(cfg => cfg.frame.classList.remove("active"));
+        document.title = HUB_TITLE;
+        if (updateHistory && location.hash) {
+          try { history.pushState(null, "", location.pathname + location.search); } catch { location.hash = ""; }
+        }
+        renderCardStats();
+        window.scrollTo({ top: 0, behavior: "auto" });
+      }
+
+      function openSubject(id, updateHistory = true) {
+        if (!SUBJECTS[id]) { showHubHome(updateHistory); return; }
+        activeSubject = id;
+        if (updateHistory && normalizeHash(location.hash) !== id) {
+          try { history.pushState(null, "", "#" + id); } catch { location.hash = "#" + id; }
+        }
         Object.entries(SUBJECTS).forEach(([key, cfg]) => {
           const isAct = key === id;
-          cfg.tab.classList.toggle("active", isAct);
-          cfg.tab.setAttribute("aria-current", isAct ? "page" : "false");
           if (isAct && !cfg.frame.getAttribute("src")) {
             cfg.frame.src = cfg.frame.dataset.src;
           }
           cfg.frame.classList.toggle("active", isAct);
         });
-
+        document.body.classList.add("in-subject");
         document.title = SUBJECTS[id].title;
-        syncBarVisibility();
         const sp = readSharedPrefs();
         if (sp) {
           if (sp.theme === "dark" || sp.theme === "light") applyTheme(sp.theme, false);
@@ -395,6 +614,10 @@
       window.addEventListener("message", e => {
         const d = e.data;
         if (!d) return;
+        if (d.type === "ute-hub-go-home") {
+          showHubHome(true);
+          return;
+        }
         if (d.type === "ute-hub-open-guide") {
           if (window._openAppGuideLocal) window._openAppGuideLocal(d.step || 0);
           return;
@@ -408,12 +631,7 @@
           } catch {}
           return;
         }
-        if (d.type !== "ute-hub-state") return;
-        if (d.subject && SUBJECTS[d.subject]) {
-          if (d.view === "home" || d.view === "exam") {
-            viewBySubject[d.subject] = d.view;
-            if (d.subject === activeSubject) syncBarVisibility();
-          }
+        if (d.type === "ute-hub-state") {
           if ((d.theme === "dark" || d.theme === "light") && d.theme !== currentTheme) {
             applyTheme(d.theme, true);
           }
@@ -435,17 +653,45 @@
         });
       });
 
-      Object.entries(SUBJECTS).forEach(([key, cfg]) => {
-        cfg.tab.addEventListener("click", () => switchSubject(key, true));
+      document.querySelectorAll("a.card-link[data-subject]").forEach(a => {
+        a.addEventListener("click", (e) => {
+          e.preventDefault();
+          openSubject(a.dataset.subject, true);
+        });
       });
+
+      if ($btnGuide) {
+        $btnGuide.addEventListener("click", () => {
+          if (window.openAppGuide) window.openAppGuide(0);
+        });
+      }
+      if ($btnTheme) {
+        $btnTheme.addEventListener("click", () => {
+          const next = currentTheme === "dark" ? "light" : "dark";
+          const merged = { ...(readSharedPrefs() || {}), theme: next };
+          try { localStorage.setItem(SHARED_PREFS_KEY, JSON.stringify(merged)); } catch {}
+          applyTheme(next, true);
+          broadcastPrefs(merged);
+        });
+      }
 
       window.addEventListener("hashchange", () => {
         const target = normalizeHash(location.hash);
-        if (target && target !== activeSubject) switchSubject(target, false);
+        if (target) openSubject(target, false);
+        else showHubHome(false);
+      });
+      window.addEventListener("popstate", () => {
+        const target = normalizeHash(location.hash);
+        if (target) openSubject(target, false);
+        else showHubHome(false);
       });
 
       applyTheme(currentTheme, false);
-      switchSubject(activeSubject, false);
+      if (activeSubject) {
+        openSubject(activeSubject, false);
+      } else {
+        showHubHome(false);
+      }
     })();
   </script>
 </body>
