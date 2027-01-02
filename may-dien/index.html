@@ -1153,6 +1153,25 @@
   .essay-tnd-grid .essay-fig-box { margin: 0; }
   .tnd-svg { width: 100%; max-width: 265px; height: auto; display: block; margin: 0 auto; color: var(--text); }
   .essay-fig-cap { font-size: 11.5px; color: var(--muted); margin-top: 5px; font-weight: 600; }
+  .scb-orig-img {
+    display: block; margin: 0 auto; max-width: 175px; max-height: 270px;
+    width: auto; height: auto; object-fit: contain;
+    background: #ffffff; padding: 6px; border-radius: 8px;
+  }
+  [data-theme="dark"] .scb-orig-img { border: 1px solid #cbd5e1; }
+  .pv-fig .scb-orig-img { max-width: 145px; max-height: 220px; padding: 2px; border: none; }
+  .essay-tbl-wrap { margin: 8px 0 10px; overflow-x: auto; }
+  .essay-data-tbl {
+    width: 100%; border-collapse: collapse; font-family: var(--font-ui);
+    font-size: 13px; background: var(--surface);
+  }
+  .essay-data-tbl th, .essay-data-tbl td {
+    border: 1px solid var(--border); padding: 6px 8px; text-align: center;
+  }
+  .essay-data-tbl th { background: var(--surface-2); font-weight: 700; color: var(--text); }
+  .print-paper-mock .essay-data-tbl { background: #fff; color: #0f172a; font-size: 12px; }
+  .print-paper-mock .essay-data-tbl th, .print-paper-mock .essay-data-tbl td { border-color: #94a3b8; padding: 4px 6px; }
+  .print-paper-mock .essay-data-tbl th { background: #f1f5f9; color: #0f172a; }
 
   .essay-card-foot {
     margin-top: 11px; padding-top: 10px; border-top: 1px solid var(--border);
@@ -1311,11 +1330,11 @@
   </form>
 </dialog>
 
-<script src="data.js?v=20270102b"></script>
-<script src="normalize.js?v=20270102b"></script>
-<script src="study-data.js?v=20270102b"></script>
-<script src="essay-data.js?v=20270102b"></script>
-<script src="../guide/guide.js?v=20270102b"></script>
+<script src="data.js?v=20270102c"></script>
+<script src="normalize.js?v=20270102c"></script>
+<script src="study-data.js?v=20270102c"></script>
+<script src="essay-data.js?v=20270102c"></script>
+<script src="../guide/guide.js?v=20270102c"></script>
 <script>
 const STORAGE_KEY = "maydien_hcmute_hub_v1";
 const SHARED_PREFS_KEY = "ute_quiz_shared_prefs_v1";
@@ -3201,7 +3220,7 @@ document.addEventListener("keydown", e => {
 });
 
 </script>
-<script src="essay.js?v=20270102b"></script>
+<script src="essay.js?v=20270102c"></script>
 <script>
 applyTheme();
 applyFontScale();

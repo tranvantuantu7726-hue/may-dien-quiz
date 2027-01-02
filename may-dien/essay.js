@@ -243,7 +243,8 @@ function renderTndClockSvg(spec, opts = {}) {
   const mx = cx, my = cy - 54;
   svg += `<line x1="${cx}" y1="${cy}" x2="${mx}" y2="${my}" stroke="${priCol}" stroke-width="2.6" stroke-linecap="round"/>`;
   svg += `<polygon points="${mx},${my - 6} ${mx - 4.5},${my + 3} ${mx + 4.5},${my + 3}" fill="${priCol}"/>`;
-  svg += `<text x="${cx + 8}" y="${cy - 44}" font-size="10.5" font-weight="700" fill="${priCol}">Ė<tspan dy="2" font-size="8">AB</tspan></text>`;
+  const eabLeft = deg > 0 && deg <= 45;
+  svg += `<text x="${eabLeft ? cx - 8 : cx + 8}" y="${cy - 44}" text-anchor="${eabLeft ? "end" : "start"}" font-size="10.5" font-weight="700" fill="${priCol}">Ė<tspan dy="2" font-size="8">AB</tspan></text>`;
 
   const hLen = 42;
   const hx = cx + hLen * Math.cos(rad), hy = cy + hLen * Math.sin(rad);
@@ -434,15 +435,20 @@ function renderPracticeTabHtml(data, e) {
       groupHeading = `<div class="essay-group-sep">${pt ? pt.title : p.partLabel}</div>`;
     }
 
-    const problemFigHtml = (p.svgSpec && p.mode === "identify")
-      ? `<div class="essay-fig-box">${renderTndWindingSvg(p.svgSpec)}<div class="essay-fig-cap">Sơ đồ đấu dây đề bài (Câu ${p.scbNum})</div></div>`
-      : "";
+    const problemFigHtml = p.problemImg
+      ? `<div class="essay-fig-box scb-orig-wrap"><img class="scb-orig-img" src="${p.problemImg}" alt="Hình gốc SCB Câu ${p.scbNum}" loading="lazy"><div class="essay-fig-cap">Hình gốc SCB K23 · Câu ${p.scbNum}</div></div>`
+      : ((p.svgSpec && p.mode === "identify")
+        ? `<div class="essay-fig-box">${renderTndWindingSvg(p.svgSpec)}<div class="essay-fig-cap">Sơ đồ đấu dây đề bài (Câu ${p.scbNum})</div></div>`
+        : "");
 
     let solHtml = "";
     if (isSolOpen) {
+      const leftFigHtml = p.problemImg
+        ? `<div class="essay-fig-box scb-orig-wrap"><img class="scb-orig-img" src="${p.problemImg}" alt="Hình gốc SCB Câu ${p.scbNum}" loading="lazy"><div class="essay-fig-cap">Sơ đồ đề gốc SCB (${p.svgSpec ? p.svgSpec.label : ""})</div></div>`
+        : (p.svgSpec ? `<div class="essay-fig-box">${renderTndWindingSvg(p.svgSpec)}<div class="essay-fig-cap">Sơ đồ đấu dây 3 trụ (${p.svgSpec.label})</div></div>` : "");
       const solSvgHtml = p.svgSpec ? `
         <div class="essay-tnd-grid">
-          <div class="essay-fig-box">${renderTndWindingSvg(p.svgSpec)}<div class="essay-fig-cap">Sơ đồ đấu dây 3 trụ (${p.svgSpec.label})</div></div>
+          ${leftFigHtml}
           <div class="essay-fig-box">${renderTndClockSvg(p.svgSpec)}<div class="essay-fig-cap">Đồ thị vectơ đồng hồ (${p.svgSpec.hour} giờ)</div></div>
         </div>` : "";
       solHtml = `
@@ -533,9 +539,11 @@ function buildPrintPreviewBodyHtml(data, e, selectedProblems) {
         const pt = data.parts.find(x => x.id === p.part);
         html += `<div class="pv-part-head">${pt ? pt.title : p.partLabel}</div>`;
       }
-      const figHtml = (p.svgSpec && p.mode === "identify")
-        ? `<div class="pv-fig">${renderTndWindingSvg(p.svgSpec, { isPrint: true })}</div>`
-        : "";
+      const figHtml = p.problemImg
+        ? `<div class="pv-fig"><img class="scb-orig-img" src="${p.problemImg}" alt="Hình gốc SCB Câu ${p.scbNum}"></div>`
+        : ((p.svgSpec && p.mode === "identify")
+          ? `<div class="pv-fig">${renderTndWindingSvg(p.svgSpec, { isPrint: true })}</div>`
+          : "");
       let writeHtml = "";
       if (p.hasDrawBox) {
         const boxLbl = p.mode === "identify"
@@ -756,9 +764,11 @@ function buildEssayPrintHtml() {
         const pt = data.parts.find(x => x.id === p.part);
         partBanner = `<h3 class="p-part-heading">${pt ? pt.title : p.partLabel}</h3>`;
       }
-      const figHtml = (p.svgSpec && p.mode === "identify")
-        ? `<div class="p-fig">${renderTndWindingSvg(p.svgSpec, { isPrint: true })}</div>`
-        : "";
+      const figHtml = p.problemImg
+        ? `<div class="p-fig"><img class="scb-orig-img" src="${p.problemImg}" alt="Hình gốc SCB Câu ${p.scbNum}"></div>`
+        : ((p.svgSpec && p.mode === "identify")
+          ? `<div class="p-fig">${renderTndWindingSvg(p.svgSpec, { isPrint: true })}</div>`
+          : "");
       let writeHtml = "";
       if (p.hasDrawBox) {
         const boxTitle = p.mode === "identify"
@@ -802,12 +812,15 @@ function buildEssayPrintHtml() {
         const pt = data.parts.find(x => x.id === p.part);
         partBanner = `<h3 class="p-part-heading">${pt ? pt.title : p.partLabel}</h3>`;
       }
+      const leftSolFig = p.problemImg
+        ? `<div class="p-fig"><img class="scb-orig-img" src="${p.problemImg}" alt="Hình gốc SCB Câu ${p.scbNum}"></div>`
+        : (p.svgSpec ? `<div class="p-fig">${renderTndWindingSvg(p.svgSpec, { isPrint: true })}</div>` : "");
       return `${partBanner}
         <article class="p-sol-card">
           <div class="p-sol-head"><strong>Câu ${p.scbNum}.</strong> ${p.title}</div>
           ${p.svgSpec ? `
             <div class="p-tnd-row">
-              <div class="p-fig">${renderTndWindingSvg(p.svgSpec, { isPrint: true })}</div>
+              ${leftSolFig}
               <div class="p-fig">${renderTndClockSvg(p.svgSpec, { isPrint: true })}</div>
             </div>` : ""}
           <div class="p-sol-steps">${p.steps.map(s => `<div class="p-step">${s}</div>`).join("")}</div>
@@ -905,6 +918,11 @@ function buildEssayPrintHtml() {
   .p-prob-pts { color: #475569; font-weight: 600; font-size: 9.5pt; }
   .p-fig { display: flex; justify-content: center; margin: 6px 0; }
   .p-fig svg { max-width: 245px; width: 100%; height: auto; }
+  .scb-orig-img { display: block; max-width: 145px; max-height: 220px; width: auto; height: auto; object-fit: contain; }
+  .essay-tbl-wrap { margin: 6px 0 8px; overflow-x: auto; }
+  .essay-data-tbl { width: 100%; border-collapse: collapse; font-size: 10pt; font-family: 'Be Vietnam Pro', sans-serif; }
+  .essay-data-tbl th, .essay-data-tbl td { border: 0.8pt solid #64748b; padding: 4px 7px; text-align: center; }
+  .essay-data-tbl th { background: #f1f5f9; font-weight: 700; }
   .p-write { margin-top: 4px; }
   .p-draw-box {
     height: 44mm; border: 1.05pt dashed #64748b; border-radius: 5px; padding: 5px 9px; margin-bottom: 4px;
