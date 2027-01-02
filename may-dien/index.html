@@ -1023,29 +1023,25 @@
   [data-theme="dark"] .essay-banner .study-ch-chip:hover { border-color: #fbbf24; color: #fcd34d; background: rgba(251, 191, 36, 0.12); }
 
   .essay-view { max-width: 920px; margin: 0 auto; }
-  .essay-controls {
+
+  /* 3 Main Tabs: Công thức SCB · Luyện bài · Tài liệu in */
+  .essay-main-tabs {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
     background: var(--surface); border: 1px solid var(--border);
-    border-radius: 14px; padding: 15px 16px; margin-bottom: 18px; box-shadow: var(--shadow);
+    border-radius: 14px; padding: 6px; margin-bottom: 16px; box-shadow: var(--shadow);
   }
-  .essay-ctrl-top {
-    display: flex; align-items: flex-start; justify-content: space-between;
-    gap: 12px; flex-wrap: wrap; margin-bottom: 12px;
+  .essay-mtab {
+    border: 1px solid transparent; background: transparent; color: var(--muted);
+    border-radius: 10px; padding: 9px 10px; min-height: 40px;
+    font-family: var(--font-heading); font-size: 13px; font-weight: 700;
+    cursor: pointer; transition: .15s; text-align: center;
   }
-  .essay-page-h1 { margin: 0 0 3px; font-family: var(--font-heading); font-size: 18px; font-weight: 800; color: var(--text); }
-  .essay-page-sub { font-size: 12.5px; color: var(--muted); }
-  .essay-export-btns { display: flex; gap: 8px; flex-wrap: wrap; }
-  .essay-ctrl-row {
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 10px; flex-wrap: wrap; padding: 10px 0; border-top: 1px solid var(--border);
+  .essay-mtab:hover { background: var(--surface-2); color: var(--text); }
+  .essay-mtab.active {
+    background: var(--primary); color: #fff; border-color: var(--primary);
+    box-shadow: 0 2px 8px rgba(30, 64, 175, 0.22);
   }
-  .essay-line-ctrl { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .essay-ctrl-lbl { font-size: 12.5px; font-weight: 600; color: var(--muted); }
-  .essay-print-opts {
-    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-    padding-top: 10px; border-top: 1px solid var(--border);
-  }
-  .essay-print-summary { margin-left: auto; font-size: 12.5px; color: var(--muted); }
-  .essay-print-summary strong { color: var(--text); }
+  [data-theme="dark"] .essay-mtab.active { color: #0b1120; }
 
   .essay-section { margin-bottom: 24px; }
   .essay-sec-header {
@@ -1058,6 +1054,7 @@
   }
   .essay-sec-title { margin: 0; font-family: var(--font-heading); font-size: 16px; font-weight: 800; color: var(--text); }
 
+  /* Tab 1: Công thức SCB */
   .essay-scb-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
   .essay-scb-card {
     background: var(--surface); border: 1px solid var(--border); border-left: 3.5px solid var(--primary);
@@ -1079,19 +1076,28 @@
     border-left: 3px solid var(--flag); font-size: 13px; line-height: 1.5;
   }
 
-  .essay-lines-hint {
-    background: var(--primary-soft); border: 1px solid var(--primary); color: var(--primary);
-    border-radius: 10px; padding: 9px 13px; margin-bottom: 12px; font-size: 13px;
+  /* Tab 2: Luyện bài 4 dạng (chỉ Câu hỏi + Đáp án) */
+  .essay-practice-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 10px 14px; margin-bottom: 12px; box-shadow: var(--shadow);
+  }
+  .essay-practice-meta { font-size: 13px; color: var(--muted); }
+  .essay-practice-meta strong { color: var(--text); }
+  .essay-group-sep {
+    font-family: var(--font-heading); font-size: 13px; font-weight: 800;
+    color: var(--primary); text-transform: uppercase; letter-spacing: .04em;
+    margin: 18px 0 10px; padding-left: 10px; border-left: 3px solid var(--primary);
   }
   .essay-card {
     background: var(--surface); border: 1px solid var(--border); border-left: 3.5px solid var(--border);
-    border-radius: 14px; padding: 16px 18px; margin-bottom: 18px; box-shadow: var(--shadow);
+    border-radius: 14px; padding: 15px 17px; margin-bottom: 13px; box-shadow: var(--shadow);
   }
   .essay-card.is-done { border-left-color: var(--ok); }
   .essay-card.is-review { border-left-color: var(--flag); }
   .essay-card-head {
     display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-    margin-bottom: 4px;
+    margin-bottom: 8px;
   }
   .essay-card-num {
     display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
@@ -1108,33 +1114,18 @@
     padding: 2px 8px; border-radius: 999px;
   }
   .essay-pts { font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; }
-  .essay-src { font-size: 11.5px; color: var(--muted); margin-bottom: 6px; }
-  .essay-card-title { margin: 0 0 8px; font-family: var(--font-heading); font-size: 14.5px; font-weight: 700; color: var(--text); }
   .essay-prompt {
     font-family: var(--font-scb); font-size: calc(16px * var(--q-scale));
-    line-height: 1.65; color: var(--text); margin-bottom: 10px;
-  }
-
-  /* Blank Dashed Writing Lines & Drawing Frame */
-  .essay-write-zone { margin: 12px 0 6px; }
-  .essay-draw-box {
-    min-height: 148px; border: 1.5px dashed var(--muted); border-radius: 10px;
-    padding: 8px 12px; margin-bottom: 6px; background: var(--surface-2);
-    opacity: .85;
-  }
-  .essay-draw-box span { font-size: 12px; color: var(--muted); font-style: italic; }
-  .essay-dash-line {
-    height: 29px; width: 100%;
-    border-bottom: 1.5px dashed color-mix(in srgb, var(--muted) 58%, transparent);
+    line-height: 1.65; color: var(--text); margin-bottom: 8px;
   }
 
   /* Solution & SVG Diagrams */
   .essay-solution {
-    margin-top: 14px; padding: 13px 15px; border-radius: 11px;
+    margin-top: 12px; padding: 13px 15px; border-radius: 11px;
     background: var(--surface-2); border: 1px solid var(--border); border-left: 3.5px solid #0f766e;
   }
   .essay-sol-title {
-    font-family: var(--font-heading); font-size: 12.5px; font-weight: 800;
+    font-family: var(--font-heading); font-size: 12px; font-weight: 800;
     color: #0f766e; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 9px;
   }
   [data-theme="dark"] .essay-sol-title { color: #5eead4; }
@@ -1160,13 +1151,110 @@
     padding: 10px; text-align: center; margin: 8px 0;
   }
   .essay-tnd-grid .essay-fig-box { margin: 0; }
-  .tnd-svg { width: 100%; max-width: 260px; height: auto; display: block; margin: 0 auto; color: var(--text); }
+  .tnd-svg { width: 100%; max-width: 265px; height: auto; display: block; margin: 0 auto; color: var(--text); }
   .essay-fig-cap { font-size: 11.5px; color: var(--muted); margin-top: 5px; font-weight: 600; }
 
   .essay-card-foot {
-    margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border);
+    margin-top: 11px; padding-top: 10px; border-top: 1px solid var(--border);
     display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
   }
+
+  /* Tab 3: Tài liệu in A4 + Khung xem trước */
+  .print-builder-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 16px 18px; margin-bottom: 14px; box-shadow: var(--shadow);
+  }
+  .print-builder-head {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .print-est-pill {
+    background: var(--primary-soft); color: var(--primary);
+    border: 1px solid var(--primary); border-radius: 999px;
+    padding: 5px 12px; font-size: 12.5px; font-weight: 600; white-space: nowrap;
+  }
+  .print-block {
+    padding: 12px 0; border-top: 1px solid var(--border);
+  }
+  .print-lbl {
+    font-family: var(--font-heading); font-size: 12px; font-weight: 700;
+    color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 8px;
+  }
+  .print-presets { display: flex; gap: 8px; flex-wrap: wrap; }
+  .print-note { margin-top: 9px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+  .print-actions {
+    display: flex; gap: 10px; flex-wrap: wrap;
+    padding-top: 12px; border-top: 1px solid var(--border);
+  }
+  .print-actions .btn { min-height: 42px; padding: 9px 16px; font-size: 14px; }
+
+  .print-preview-wrap {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; overflow: hidden; box-shadow: var(--shadow);
+  }
+  .print-preview-sum {
+    list-style: none; cursor: pointer; padding: 12px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-family: var(--font-heading); font-size: 13.5px; font-weight: 700; color: var(--text);
+    user-select: none;
+  }
+  .print-preview-sum::-webkit-details-marker { display: none; }
+  .print-preview-wrap[open] .pv-chevron { transform: rotate(180deg); }
+  .print-preview-stage {
+    background: #cbd5e1; padding: 16px; border-top: 1px solid var(--border);
+  }
+  [data-theme="dark"] .print-preview-stage { background: #1e293b; }
+  .print-paper-mock {
+    max-width: 720px; margin: 0 auto; background: #ffffff; color: #0f172a;
+    border-radius: 4px; padding: 22px 24px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.22);
+    font-family: var(--font-scb); font-size: 14.5px; line-height: 1.55;
+  }
+  .pv-header {
+    border: 1.5px solid #1e293b; border-radius: 5px; padding: 9px 12px; margin-bottom: 12px;
+  }
+  .pv-uni { font-family: var(--font-ui); font-size: 11.5px; font-weight: 700; color: #1e3a8a; }
+  .pv-meta { font-size: 12.5px; color: #334155; margin-top: 4px; }
+  .pv-sec-tag {
+    font-family: var(--font-ui); font-size: 11.5px; font-weight: 800; color: #1e3a8a;
+    border-bottom: 1.5px solid #1e3a8a; padding-bottom: 3px; margin: 10px 0 8px;
+  }
+  .pv-scb-mini { display: grid; grid-template-columns: 1fr; gap: 6px; margin-bottom: 10px; }
+  .pv-scb-row {
+    border: 1px solid #cbd5e1; border-left: 3px solid #1e40af; border-radius: 4px;
+    padding: 6px 9px; font-size: 12.5px;
+  }
+  .pv-scb-eq { margin-top: 2px; color: #1e293b; line-height: 1.7; }
+  .pv-page-break {
+    margin: 14px 0; text-align: center; border-top: 1.5px dashed #94a3b8; position: relative; height: 12px;
+  }
+  .pv-page-break span {
+    position: relative; top: -10px; background: #fff; padding: 0 8px;
+    font-family: var(--font-ui); font-size: 11px; color: #64748b; font-weight: 600;
+  }
+  .pv-part-head {
+    font-family: var(--font-ui); font-size: 12.5px; font-weight: 700; color: #1e3a8a;
+    background: #f1f5f9; border-left: 3px solid #1e40af; padding: 4px 8px; margin: 10px 0 8px;
+  }
+  .pv-prob { margin-bottom: 14px; }
+  .pv-prob-title { margin-bottom: 5px; color: #0f172a; }
+  .pv-pts { font-size: 12px; color: #475569; }
+  .pv-fig { display: flex; justify-content: center; margin: 5px 0; }
+  .pv-fig svg { max-width: 230px; }
+  .pv-draw-box {
+    height: 115px; border: 1.4px dashed #64748b; border-radius: 5px;
+    padding: 6px 9px; margin: 5px 0 3px; background: #f8fafc;
+  }
+  .pv-draw-box span { font-family: var(--font-ui); font-size: 11px; color: #94a3b8; font-style: italic; }
+  .pv-dash { height: 22px; border-bottom: 1.3px dashed #64748b; width: 100%; }
+  .pv-empty { padding: 14px; text-align: center; color: #64748b; font-family: var(--font-ui); font-size: 13px; }
+  .pv-more-bar {
+    margin-top: 12px; padding: 9px 12px; border-radius: 8px;
+    background: #f1f5f9; border: 1px dashed #94a3b8;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    font-family: var(--font-ui); font-size: 12.5px; color: #334155;
+  }
+
   .essay-toast {
     position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(16px);
     z-index: 150; background: #0f172a; color: #f8fafc;
@@ -1177,22 +1265,19 @@
   .essay-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
   @media (max-width: 680px) {
-    .essay-banner, .essay-controls { padding: 14px 14px; }
-    .essay-card { padding: 14px 14px; }
-    .essay-print-summary { margin-left: 0; width: 100%; }
-    .essay-export-btns { width: 100%; }
-    .essay-export-btns .btn { flex: 1; justify-content: center; min-height: 38px; }
+    .essay-mtab { font-size: 12px; padding: 8px 6px; }
+    .essay-banner, .print-builder-card { padding: 14px; }
+    .essay-card { padding: 14px; }
+    .print-actions .btn { flex: 1; justify-content: center; }
+    .print-preview-stage { padding: 10px; }
+    .print-paper-mock { padding: 14px; font-size: 13.5px; }
     .essay-card-foot .btn-sm { min-height: 36px; }
   }
 
   @media print {
-    .topbar, .no-print, .mobile-fab, .mobile-exam-bar, .mobile-timer-badge, .essay-toast { display: none !important; }
+    .topbar, .no-print, .mobile-fab, .mobile-exam-bar, .mobile-timer-badge, .essay-toast, .essay-main-tabs { display: none !important; }
     body { background: #fff !important; color: #0f172a !important; }
     .container { max-width: none !important; margin: 0 !important; padding: 0 !important; }
-    .essay-card, .essay-scb-card { box-shadow: none !important; border-color: #cbd5e1 !important; }
-    .essay-card { break-inside: avoid; }
-    .essay-dash-line { border-bottom: 1.1pt dashed #64748b !important; height: 8.5mm !important; }
-    .essay-draw-box { border: 1.1pt dashed #64748b !important; background: #fff !important; min-height: 44mm !important; }
   }
 </style>
 </head>
@@ -1226,11 +1311,11 @@
   </form>
 </dialog>
 
-<script src="data.js?v=20270102a"></script>
-<script src="normalize.js?v=20270102a"></script>
-<script src="study-data.js?v=20270102a"></script>
-<script src="essay-data.js?v=20270102a"></script>
-<script src="../guide/guide.js?v=20270102a"></script>
+<script src="data.js?v=20270102b"></script>
+<script src="normalize.js?v=20270102b"></script>
+<script src="study-data.js?v=20270102b"></script>
+<script src="essay-data.js?v=20270102b"></script>
+<script src="../guide/guide.js?v=20270102b"></script>
 <script>
 const STORAGE_KEY = "maydien_hcmute_hub_v1";
 const SHARED_PREFS_KEY = "ute_quiz_shared_prefs_v1";
@@ -1896,21 +1981,21 @@ function renderHome() {
 
       <section class="essay-banner">
         <div class="study-banner-head" style="margin-bottom:8px;">
-          <h2 class="essay-banner-title">Tự luận Máy Điện · SCB &amp; Phiếu In</h2>
-          <span class="exam-count-muted">${essayStats.done}/${essayStats.total} bài (${essayStats.pct}%)${essayStats.review ? ` · ⚑ ${essayStats.review}` : ""}</span>
+          <h2 class="essay-banner-title">Tự luận Máy Điện · SCB K23</h2>
+          <span class="exam-count-muted">${essayStats.done}/${essayStats.total} câu (${essayStats.pct}%)${essayStats.review ? ` · ⚑ ${essayStats.review}` : ""}</span>
         </div>
         <div class="prog-track"><div class="prog-fill" style="width:${essayStats.pct}%"></div></div>
         <div class="study-ch-chips" style="margin-bottom:12px;">
-          <button class="study-ch-chip" onclick="openEssay('all', 'scb')">📖 Mục SCB</button>
-          <button class="study-ch-chip" onclick="openEssay('sample', 'all')">🎯 Đề mẫu CK (4)</button>
-          <button class="study-ch-chip" onclick="openEssay('tnd', 'problems')">1. Tổ nối dây (8)</button>
-          <button class="study-ch-chip" onclick="openEssay('mdmc', 'problems')">2. MĐMC (10)</button>
-          <button class="study-ch-chip" onclick="openEssay('mba', 'problems')">3. MBA (10)</button>
-          <button class="study-ch-chip" onclick="openEssay('kdb', 'problems')">4. MĐ KĐB (10)</button>
+          <button class="study-ch-chip" onclick="openEssay(null, 'scb')">📖 Công thức SCB</button>
+          <button class="study-ch-chip" onclick="openEssay('tnd', 'practice')">1. Tổ nối dây (16)</button>
+          <button class="study-ch-chip" onclick="openEssay('mdmc', 'practice')">2. MĐMC (16)</button>
+          <button class="study-ch-chip" onclick="openEssay('mba', 'practice')">3. MBA (16)</button>
+          <button class="study-ch-chip" onclick="openEssay('kdb', 'practice')">4. MĐ KĐB (16)</button>
+          <button class="study-ch-chip" onclick="openEssay('sample', 'practice')">🎯 Đề mẫu CK (4)</button>
         </div>
         <div class="exam-actions">
-          <button class="btn btn-sm btn-amber" onclick="openEssay('all', 'all')">✍️ Vào Tự luận</button>
-          <button class="btn btn-sm" onclick="printEssaySheet()">🖨 In / Tải PDF</button>
+          <button class="btn btn-sm btn-amber" onclick="openEssay('tnd', 'practice')">📝 Luyện bài (4 dạng)</button>
+          <button class="btn btn-sm" onclick="openEssay(null, 'print')">🖨 Tài liệu in</button>
         </div>
       </section>
 
@@ -3116,7 +3201,7 @@ document.addEventListener("keydown", e => {
 });
 
 </script>
-<script src="essay.js?v=20270102a"></script>
+<script src="essay.js?v=20270102b"></script>
 <script>
 applyTheme();
 applyFontScale();
